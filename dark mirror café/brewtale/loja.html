@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loja – Dark Mirror Café</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #1a1410;
+      color: #d4c5b2;
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    .uv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(26, 20, 16, 0.95);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      padding: 12px 28px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #4a2f1f;
+      flex-wrap: wrap;
+    }
+
+    .uv-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-header {
+      height: 60px;
+      border-radius: 8px;
+    }
+
+    .uv-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: #d4c5b2;
+      letter-spacing: 1px;
+    }
+
+    .accent {
+      color: #b8864b;
+    }
+
+    .uv-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .uv-nav a {
+      text-decoration: none;
+      color: #c4b5a2;
+      font-weight: 400;
+      transition: color 0.3s ease;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    .uv-nav a:hover,
+    .uv-nav a.active {
+      color: #b8864b;
+      font-weight: 500;
+    }
+
+    .uv-nav button {
+      background: #b8864b;
+      color: #1a1410;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .uv-nav button:hover {
+      background: #d4a06a;
+      transform: scale(1.03);
+    }
+
+    /* MAIN */
+    main {
+      display: flex;
+      max-width: 1600px;
+      margin: 40px auto;
+      padding: 0 24px;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1000px) {
+      main {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    /* ÁREA PRINCIPAL DA LOJA */
+    .store-main {
+      flex: 1.8;
+      background: #241d18;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      padding: 28px;
+      border: 1px solid #3a2a1e;
+      animation: fadeIn 0.7s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .store-main h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 20px;
+      color: #d4c5b2;
+      letter-spacing: 1px;
+    }
+
+    .store-main h2 span {
+      color: #b8864b;
+    }
+
+    .store-controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 20px;
+      justify-content: center;
+    }
+
+    .store-controls input,
+    .store-controls select {
+      padding: 10px 18px;
+      border: 2px solid #3a2a1e;
+      border-radius: 30px;
+      background: #1a1410;
+      color: #d4c5b2;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      transition: border-color 0.3s;
+    }
+
+    .store-controls input:focus,
+    .store-controls select:focus {
+      outline: none;
+      border-color: #b8864b;
+    }
+
+    .store-controls input::placeholder {
+      color: #6b5b4a;
+    }
+
+    .store-controls input {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .parts-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      justify-content: center;
+    }
+
+    .parts-tab {
+      padding: 8px 20px;
+      border-radius: 30px;
+      border: 2px solid #3a2a1e;
+      background: transparent;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #a89886;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .parts-tab:hover {
+      border-color: #b8864b;
+      color: #b8864b;
+      background: rgba(184, 134, 75, 0.1);
+    }
+
+    .parts-tab.active {
+      background: #b8864b;
+      border-color: #b8864b;
+      color: #1a1410;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 24px;
+      margin: 20px 0;
+    }
+
+    .prod-card {
+      background: #1a1410;
+      border-radius: 16px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+      border: 1px solid #2a1e16;
+    }
+
+    .prod-card:hover {
+      transform: translateY(-6px);
+      border-color: #b8864b;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+    }
+
+    .prod-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 1;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-new {
+      background: #27ae60;
+      color: #fff;
+    }
+
+    .badge-sale {
+      background: #c0392b;
+      color: #fff;
+    }
+
+    .badge-preorder {
+      background: #f39c12;
+      color: #1a1410;
+    }
+
+    .badge-limited {
+      background: #8e44ad;
+      color: #fff;
+    }
+
+    .badge-cosplay {
+      background: #b8864b;
+      color: #1a1410;
+      right: 12px;
+      left: auto;
+    }
+
+    .prod-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: #2a201a;
+      display: block;
+    }
+
+    .prod-body {
+      padding: 16px;
+    }
+
+    .prod-category {
+      font-size: 0.65rem;
+      color: #b8864b;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .prod-name {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #d4c5b2;
+      margin-bottom: 8px;
+      line-height: 1.3;
+      min-height: 45px;
+    }
+
+    .prod-price-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .prod-price {
+      font-weight: 700;
+      color: #b8864b;
+      font-size: 1.05rem;
+    }
+
+    .prod-price.cosplay-price {
+      color: #b8864b;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .prod-old {
+      font-size: 0.8rem;
+      color: #6b5b4a;
+      text-decoration: line-through;
+    }
+
+    .btn-add {
+      width: 100%;
+      background: #b8864b;
+      color: #1a1410;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s;
+    }
+
+    .btn-add:hover {
+      background: #d4a06a;
+      transform: scale(1.02);
+    }
+
+    .btn-add.cosplay-btn {
+      background: #b8864b;
+      color: #1a1410;
+    }
+
+    .btn-add.cosplay-btn:hover {
+      background: #d4a06a;
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 24px 0;
+      flex-wrap: wrap;
+    }
+
+    .pg-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 2px solid #3a2a1e;
+      background: transparent;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #a89886;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .pg-btn:hover {
+      border-color: #b8864b;
+      color: #b8864b;
+    }
+
+    .pg-btn.active {
+      background: #b8864b;
+      border-color: #b8864b;
+      color: #1a1410;
+    }
+
+    .pg-info {
+      font-size: 0.85rem;
+      color: #6b5b4a;
+      padding: 0 12px;
+      font-weight: 300;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+      color: #6b5b4a;
+      font-size: 1rem;
+      grid-column: 1/-1;
+    }
+
+    .empty-state span {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    /* CARRINHO */
+    .carrinho {
+      flex: 0.8;
+      background: #241d18;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      padding: 24px;
+      position: sticky;
+      top: 90px;
+      height: fit-content;
+      max-height: calc(100vh - 110px);
+      overflow-y: auto;
+      border: 1px solid #3a2a1e;
+    }
+
+    .carrinho::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .carrinho::-webkit-scrollbar-track {
+      background: #1a1410;
+    }
+
+    .carrinho::-webkit-scrollbar-thumb {
+      background: #b8864b;
+      border-radius: 4px;
+    }
+
+    .carrinho h3 {
+      font-family: 'Playfair Display', serif;
+      color: #d4c5b2;
+      margin-bottom: 14px;
+      font-size: 1.4rem;
+    }
+
+    .carrinho h3 span {
+      color: #b8864b;
+      font-size: 1rem;
+    }
+
+    .cart-items {
+      max-height: 300px;
+      overflow-y: auto;
+      margin-bottom: 16px;
+    }
+
+    .cart-items::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .cart-items::-webkit-scrollbar-track {
+      background: #1a1410;
+    }
+
+    .cart-items::-webkit-scrollbar-thumb {
+      background: #b8864b;
+      border-radius: 4px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding: 10px;
+      background: #1a1410;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      border: 1px solid #2a1e16;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-name {
+      font-weight: 500;
+      color: #d4c5b2;
+      font-size: 0.85rem;
+    }
+
+    .cart-item-price {
+      color: #a89886;
+      font-size: 0.8rem;
+    }
+
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cart-item-controls span {
+      color: #d4c5b2;
+      font-size: 0.8rem;
+      font-weight: 500;
+      min-width: 50px;
+      text-align: right;
+    }
+
+    .cart-item-controls button {
+      background: #b8864b;
+      color: #1a1410;
+      border: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .cart-item-controls button:hover {
+      background: #d4a06a;
+      transform: scale(1.1);
+    }
+
+    .cart-item-controls .remove {
+      background: #8b2f2f;
+      color: #fff;
+    }
+
+    .cart-item-controls .remove:hover {
+      background: #a93226;
+    }
+
+    .cart-total {
+      border-top: 2px solid #4a2f1f;
+      padding-top: 12px;
+      margin-top: 12px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #b8864b;
+      text-align: right;
+    }
+
+    .carrinho label {
+      display: block;
+      font-size: 0.85rem;
+      margin-top: 12px;
+      color: #a89886;
+    }
+
+    .carrinho input,
+    .carrinho select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #3a2a1e;
+      background: #1a1410;
+      color: #d4c5b2;
+      margin-top: 4px;
+      font-family: 'Poppins', sans-serif;
+      transition: border-color 0.3s;
+    }
+
+    .carrinho input:focus,
+    .carrinho select:focus {
+      outline: none;
+      border-color: #b8864b;
+    }
+
+    .carrinho input::placeholder {
+      color: #6b5b4a;
+    }
+
+    .carrinho select option {
+      background: #1a1410;
+      color: #d4c5b2;
+    }
+
+    .btns {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btns button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s;
+    }
+
+    .primary {
+      background: #b8864b;
+      border: none;
+      color: #1a1410;
+    }
+
+    .primary:hover {
+      background: #d4a06a;
+      transform: scale(1.02);
+    }
+
+    .ghost {
+      background: transparent;
+      border: 2px solid #b8864b;
+      color: #b8864b;
+    }
+
+    .ghost:hover {
+      background: #4a2f1f;
+      transform: scale(1.02);
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 20px;
+      color: #6b5b4a;
+      font-size: 0.9rem;
+      font-weight: 300;
+    }
+
+    /* MODAL */
+    #productModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: #241d18;
+      border-radius: 24px;
+      padding: 32px;
+      max-width: 900px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 8px 60px rgba(0, 0, 0, 0.8);
+      animation: popUp 0.35s ease;
+      border: 1px solid #3a2a1e;
+    }
+
+    .modal-content::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .modal-content::-webkit-scrollbar-track {
+      background: #1a1410;
+    }
+
+    .modal-content::-webkit-scrollbar-thumb {
+      background: #b8864b;
+      border-radius: 4px;
+    }
+
+    @keyframes popUp {
+      from {
+        transform: scale(0.9) translateY(20px);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      gap: 15px;
+    }
+
+    .modal-header h3 {
+      color: #d4c5b2;
+      flex: 1;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      line-height: 1.2;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      font-size: 36px;
+      color: #a89886;
+      cursor: pointer;
+      line-height: 1;
+      transition: color 0.3s;
+      padding: 0 8px;
+    }
+
+    .close-btn:hover {
+      color: #b8864b;
+    }
+
+    .modal-body {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .modal-image-wrapper {
+      flex: 1 1 400px;
+      min-width: 280px;
+      max-width: 100%;
+      background: #1a1410;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #2a1e16;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    .modal-product-image {
+      width: 100%;
+      height: auto;
+      max-height: 500px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #1a1410;
+      display: block;
+    }
+
+    .modal-product-info {
+      flex: 1 1 280px;
+      min-width: 200px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-product-category {
+      font-size: 0.75rem;
+      color: #b8864b;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .modal-price-section {
+      background: #1a1410;
+      padding: 15px;
+      border-radius: 12px;
+      margin: 12px 0;
+      border-left: 4px solid #b8864b;
+    }
+
+    .modal-price-current {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #b8864b;
+    }
+
+    .modal-price-old {
+      font-size: 1rem;
+      color: #6b5b4a;
+      text-decoration: line-through;
+      margin-left: 10px;
+    }
+
+    .modal-product-description {
+      color: #a89886;
+      font-weight: 300;
+      margin: 10px 0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .modal-product-code {
+      color: #6b5b4a;
+      font-size: 0.8rem;
+      margin-top: 4px;
+    }
+
+    .modal-actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .modal-actions button {
+      flex: 1;
+      min-width: 140px;
+      padding: 14px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1rem;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s;
+    }
+
+    .btn-add-cart {
+      background: #b8864b;
+      color: #1a1410;
+      border: none;
+    }
+
+    .btn-add-cart:hover {
+      background: #d4a06a;
+      transform: scale(1.02);
+    }
+
+    .btn-rent {
+      background: #6b5b4a;
+      color: #d4c5b2;
+      border: none;
+    }
+
+    .btn-rent:hover {
+      background: #8a7a6a;
+      transform: scale(1.02);
+    }
+
+    .btn-close-modal {
+      background: transparent;
+      border: 2px solid #3a2a1e;
+      color: #a89886;
+    }
+
+    .btn-close-modal:hover {
+      border-color: #b8864b;
+      color: #b8864b;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #27ae60;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 10px;
+      z-index: 9999;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .cosplay-badge {
+      background: #6b5b4a;
+      color: #d4c5b2;
+      padding: 2px 12px;
+      border-radius: 12px;
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: inline-block;
+      margin-left: 8px;
+    }
+
+    @media (max-width: 700px) {
+      .uv-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+
+      .uv-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .uv-title {
+        font-size: 1.3rem;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .prod-img {
+        height: 160px;
+      }
+
+      .modal-body {
+        flex-direction: column;
+      }
+
+      .modal-image-wrapper {
+        flex: 1 1 auto;
+        max-height: 350px;
+      }
+
+      .modal-product-image {
+        max-height: 350px;
+      }
+
+      .modal-content {
+        padding: 20px;
+      }
+
+      .modal-header h3 {
+        font-size: 1.3rem;
+      }
+
+      .carrinho {
+        position: relative;
+        top: 0;
+        max-height: none;
+      }
+
+      .store-controls {
+        flex-direction: column;
+      }
+
+      .store-controls input {
+        min-width: unset;
+        width: 100%;
+      }
+
+      .parts-tabs {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="uv-header">
+    <div class="uv-left">
+      <img src="imagem/espelhodomal.png" alt="Logo" class="logo-header" onerror="this.style.display='none'">
+      <h1 class="uv-title"><span class="accent">Dark</span> Mirror Café</h1>
+    </div>
+    <nav class="uv-nav">
+      <a href="home.html">Home</a>
+      <a href="cafeteria.html">Cafeteria</a>
+      <a href="livraria.html">Livraria</a>
+      <a href="characters.html">Personagens</a>
+      <a href="loja.html" class="active">Loja</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="game.html">Jogo</a>
+      <a href="contato.html">Contato</a>
+      <a href="perfil.html">Perfil</a>
+      <button onclick="handleLogout()">Sair</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="store-main">
+      <h2><span>✦</span> Loja Encantada <span>✦</span></h2>
+
+      <div class="store-controls">
+        <input type="search" id="loja-search" placeholder="Buscar produto..." oninput="renderGrid()">
+        <select id="loja-sort" onchange="renderGrid()">
+          <option value="">Ordenar por...</option>
+          <option value="nome">Nome (A–Z)</option>
+          <option value="preco-asc">Menor preço</option>
+          <option value="preco-desc">Maior preço</option>
+          <option value="new">Novidades</option>
+          <option value="sale">Promoções</option>
+        </select>
+      </div>
+
+      <div class="parts-tabs" id="parts-tabs"></div>
+
+      <div class="products-grid" id="products-grid">
+        <div class="empty-state"> Carregando produtos...</div>
+      </div>
+
+      <div class="pagination" id="pagination"></div>
+    </section>
+
+    <aside class="carrinho">
+      <h3><center>Carrinho</center><span id="cartCount"></span></h3>
+      <div class="cart-items" id="cartItems">
+        <div class="empty-cart">O espelho está vazio...</div>
+      </div>
+      <label> Endereço de Entrega
+        <input id="cartAddress" placeholder="Rua, número, bairro">
+      </label>
+      <label> Tipo de Entrega
+        <select id="cartDelivery">
+          <option value="delivery">Delivery</option>
+          <option value="pickup">Retirar na loja</option>
+        </select>
+      </label>
+      <label> Pagamento
+        <select id="cartPayment">
+          <option value="Pix">Pix</option>
+          <option value="Cartão">Cartão</option>
+          <option value="Dinheiro">Dinheiro</option>
+        </select>
+      </label>
+      <div class="btns">
+        <button class="primary" onclick="finalizarPedido()"> Finalizar</button>
+        <button class="ghost" onclick="limparCarrinho()"> Limpar</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- MODAL -->
+  <div id="productModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Produto</h3>
+        <button class="close-btn" onclick="closeModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-image-wrapper">
+          <img id="modalImage" class="modal-product-image" src="" alt="Produto">
+        </div>
+        <div class="modal-product-info">
+          <div class="modal-product-category" id="modalCategory"></div>
+          <div class="modal-price-section" id="modalPriceSection">
+            <span class="modal-price-current" id="modalPrice">R$ 0,00</span>
+            <span class="modal-price-old" id="modalOldPrice"></span>
+          </div>
+          <p class="modal-product-description" id="modalDescription"></p>
+          <p class="modal-product-code"><strong> Código:</strong> #<span id="modalId"></span></p>
+          <div class="modal-actions" id="modalActions">
+            <button class="btn-add-cart" id="modalAddBtn" onclick="addToCartFromModal()"> Adicionar ao Carrinho</button>
+            <button class="btn-close-modal" onclick="closeModal()"> Fechar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================
+    // CARRINHO COMPARTILHADO
+    // ============================================
+    const CART_KEY = 'cartLivros';
+
+    function getCart() {
+      try {
+        return JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      updateCartUI();
+    }
+
+    function addToCart(item) {
+      const user = getCurrentUser();
+      if (!user) {
+        toast('Faça login para adicionar itens!', 'info');
+        setTimeout(() => window.location.href = 'login.html', 1500);
+        return;
+      }
+
+      let cart = getCart();
+      const existing = cart.find(i => i.id === item.id && i.tipo === 'loja');
+
+      if (existing) {
+        existing.qty = (existing.qty || 1) + 1;
+      } else {
+        cart.push({
+          id: item.id,
+          name: item.nome,
+          price: Number(item.preco),
+          qty: 1,
+          tipo: 'loja',
+          categoria: item.categoria || 'Produto'
+        });
+      }
+
+      saveCart(cart);
+      toast(`${item.nome} adicionado ao carrinho!`, 'success');
+    }
+
+    function changeQty(idx, delta) {
+      const cart = getCart();
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart(cart);
+    }
+
+    function removeFromCart(idx) {
+      const cart = getCart();
+      cart.splice(idx, 1);
+      saveCart(cart);
+      toast("Item removido", 'info');
+    }
+
+    function limparCarrinho() {
+      if (confirm('Limpar todo o carrinho?')) {
+        saveCart([]);
+        toast('Carrinho limpo', 'info');
+      }
+    }
+
+    function updateCartUI() {
+      const container = document.getElementById('cartItems');
+      const cart = getCart();
+      container.innerHTML = '';
+
+      if (!cart.length) {
+        container.innerHTML = '<div class="empty-cart">O espelho está vazio...</div>';
+        document.getElementById('cartCount').textContent = '';
+        return;
+      }
+
+      let total = 0;
+      cart.forEach((item, idx) => {
+        total += item.price * item.qty;
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-price">R$ ${item.price.toFixed(2)} ×${item.qty}</div>
+          </div>
+          <div class="cart-item-controls">
+            <span>R$ ${(item.price * item.qty).toFixed(2)}</span>
+            <button onclick="window.changeQty(${idx},1)">+</button>
+            <button onclick="window.changeQty(${idx},-1)">-</button>
+            <button class="remove" onclick="window.removeFromCart(${idx})">×</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      const totalDiv = document.createElement('div');
+      totalDiv.className = 'cart-total';
+      totalDiv.textContent = `Total: R$ ${total.toFixed(2)}`;
+      container.appendChild(totalDiv);
+
+      const qtdTotal = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cartCount').textContent = `(${qtdTotal})`;
+    }
+
+    function finalizarPedido() {
+      const cart = getCart();
+      if (!cart.length) { toast("Carrinho vazio", 'info'); return; }
+
+      const user = getCurrentUser();
+      if (!user) { toast("Faça login para finalizar", 'info'); setTimeout(() => window.location.href = 'login.html', 1000); return; }
+
+      const delivery = document.getElementById('cartDelivery').value;
+      const address = document.getElementById('cartAddress').value;
+      const payment = document.getElementById('cartPayment').value;
+
+      if (delivery === 'delivery' && !address.trim()) { toast("Endereço obrigatório para delivery", 'info'); return; }
+
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+      let pedidos = [];
+      try {
+        const saved = localStorage.getItem('pedidos');
+        if (saved) pedidos = JSON.parse(saved);
+      } catch (e) { }
+
+      const novoPedido = {
+        id: Date.now(),
+        usuario_id: user.id,
+        cliente: user.nome,
+        nome_cliente: user.nome,
+        email_cliente: user.email || '',
+        tipo_entrega: delivery === 'delivery' ? 'delivery' : 'retirada',
+        endereco: address || null,
+        pagamento: payment,
+        itens: cart.map(i => ({
+          id: i.id,
+          nome: i.name,
+          quantidade: i.qty,
+          preco_unit: i.price,
+          tipo: i.tipo || 'loja'
+        })),
+        total: total,
+        status: 'pendente',
+        createdAt: new Date().toISOString(),
+      };
+
+      pedidos.push(novoPedido);
+      localStorage.setItem('pedidos', JSON.stringify(pedidos));
+
+      saveCart([]);
+      document.getElementById('cartAddress').value = '';
+
+      toast(`✅ Pedido #${novoPedido.id} realizado! Total: R$ ${total.toFixed(2)}`, 'success');
+
+      setTimeout(() => {
+        if (confirm('Pedido realizado com sucesso! Deseja ver seus pedidos?')) {
+          window.location.href = 'perfil.html';
+        }
+      }, 500);
+    }
+
+    // ============================================
+    // FUNÇÕES AUXILIARES
+    // ============================================
+    function toast(msg, type) {
+      document.querySelectorAll('.toast').forEach(e => e.remove());
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    function getCurrentUser() {
+      try {
+        const s = sessionStorage.getItem('user') || localStorage.getItem('currentUser');
+        return s ? JSON.parse(s) : null;
+      } catch { return null; }
+    }
+
+    function handleLogout() {
+      if (confirm('Deseja realmente sair?')) {
+        sessionStorage.clear();
+        localStorage.removeItem('currentUser');
+        window.location.href = 'login.html';
+      }
+    }
+
+    // ============================================
+    // FUNÇÕES PARA COSPLAY
+    // ============================================
+    function solicitarOrcamentoCosplay() {
+      if (!currentModalProduct) return;
+      const user = getCurrentUser();
+      if (!user) {
+        toast('Faça login para solicitar um orçamento!', 'info');
+        setTimeout(() => window.location.href = 'login.html', 1500);
+        return;
+      }
+
+      const produtoNome = currentModalProduct.nome;
+      const mensagem = `Olá! Gostaria de solicitar um orçamento para o cosplay: ${produtoNome}. Meu nome é ${user.nome || 'cliente'}.`;
+      const numeroWhatsApp = '5518988236389';
+      const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
+
+      window.open(url, '_blank');
+      closeModal();
+      toast('Solicitação de orçamento enviada!', 'success');
+    }
+
+    function solicitarAluguelCosplay() {
+      if (!currentModalProduct) return;
+      const user = getCurrentUser();
+      if (!user) {
+        toast('Faça login para solicitar um aluguel!', 'info');
+        setTimeout(() => window.location.href = 'login.html', 1500);
+        return;
+      }
+
+      const produtoNome = currentModalProduct.nome;
+      const mensagem = `Olá! Tenho interesse em alugar o cosplay: ${produtoNome}. Meu nome é ${user.nome || 'cliente'}. Gostaria de saber sobre prazos e valores.`;
+      const numeroWhatsApp = '5518988236389';
+      const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
+
+      window.open(url, '_blank');
+      closeModal();
+      toast('Solicitação de aluguel enviada!', 'success');
+    }
+
+    // ============================================
+    // PRODUTOS DA LOJA
+    // ============================================
+    const PRODUTOS_KEY = 'admin_produtos_loja';
+
+    function getDefaultProdutos() {
+      return [
+        { id: 1, nome: "Overblots Disney Twisted Wonderland T-Shirts", categoria: "Camisetas", preco: 24.68, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2481/3e954764-affa-4c24-a5a0-baccd7f1516f.jpg", badge: "new", disponivel: true },
+        { id: 2, nome: "Twisted-Wonderland Housewardens Group Disney T-Shirts", categoria: "Camisetas", preco: 24.38, precoAntigo: 26.00, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2472/c49f3365-6151-4507-8643-eac4ce110bcc.jpg", badge: "sale", disponivel: true },
+        { id: 3, nome: "Alice in Wonderland Disney Twisted Wonderland T-Shirts", categoria: "Camisetas", preco: 32.20, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2496/9744a53a-c2f0-4d0a-9411-3478890f9308.jpg", badge: null, disponivel: true },
+        { id: 4, nome: "Disney Twisted Wonderland - Savanaclaw T-Shirt", categoria: "Camisetas", preco: 24.38, precoAntigo: 26.00, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/1095/ssrcoclassic_teemens10101001c5ca27c6front_altsquare_product600x600-23.jpg", badge: "sale", disponivel: true },
+        { id: 5, nome: "Disney Twisted Wonderland - Vil Schoenheit Poison Apple Pie T-Shirt", categoria: "Camisetas", preco: 32.20, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/1054/ssrcoclassic_teemensdenim_heatherfront_altsquare_product600x600-1.jpg", badge: "new", disponivel: true },
+        { id: 6, nome: "Disney Villains Princess And The Frog Twisted Wonderland T-Shirts", categoria: "Camisetas", preco: 32.20, precoAntigo: 35.00, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2493/conversions/26ef30fb-3e88-498a-a451-e6f62713e1f4-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 7, nome: "Vintage Alice In Wonderland Tea Cup Stack Disney T-Shirts", categoria: "Camisetas", preco: 24.38, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2490/conversions/daf0e350-1b51-4e69-b937-27ea109b911f-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 8, nome: "Vintage Alice in Wonderland Disney T-Shirts", categoria: "Camisetas", preco: 24.38, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2487/conversions/94ae1053-8e11-4ae4-b068-fffe306416a5-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 9, nome: "Diasomnia Twisted Wonderland T-Shirts", categoria: "Camisetas", preco: 24.38, precoAntigo: 28.06, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2484/conversions/efc8334c-8b50-45a1-bcbe-ab94fc23a735-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 10, nome: "Diasmonia Disney Twisted Wonderland T-Shirts", categoria: "Camisetas", preco: 24.38, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2478/conversions/21318989-022c-40c4-83ee-05ea12801e19-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 11, nome: "Twisted-Wonderland Chibi Housewardens T-Shirts", categoria: "Camisetas", preco: 24.38, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2475/conversions/5709d948-1469-44c5-b334-1cd9a9d10434-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 12, nome: "Twisted-Wonderland Housewardens Pose T-Shirts", categoria: "Camisetas", preco: 24.38, precoAntigo: 28.06, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2469/conversions/547c1674-af51-4910-bb7d-11b33c6c74f1-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 13, nome: "Octavinelle Dorm Anime Fan Twisted Wonderland T-Shirts", categoria: "Camisetas", preco: 24.38, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2465/conversions/d4619f9e-c7a1-4ebe-abdf-1fd42aea8be4-small.png?w=250&h=250", badge: "new", disponivel: true },
+        { id: 14, nome: "Diasomnia Dorm Anime Fan Twisted Wonderland T-Shirts", categoria: "Camisetas", preco: 24.38, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2462/conversions/79044710-476e-4095-b8fd-9ddca5be1b51-small.png?w=250&h=250", badge: null, disponivel: true },
+        { id: 15, nome: "Ignihyde Dorm Anime Fan Twisted Wonderland T-Shirts", categoria: "Camisetas", preco: 24.38, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2459/conversions/4a850d73-4803-4514-bbc9-8f96ebaec91b-small.png?w=250&h=250", badge: "new", disponivel: true },
+        { id: 16, nome: "Night Raven College Diasomnia Twisted Wonderland T-Shirts", categoria: "Camisetas", preco: 24.38, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2457/conversions/404f9bbb-fbc7-4e26-89d6-0bd7175f77c5-small.png?w=250&h=250", badge: null, disponivel: true },
+        { id: 17, nome: "Chibi Graphic Twisted Wonderland T-Shirts", categoria: "Camisetas", preco: 24.38, precoAntigo: 28.06, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2445/conversions/debba01f-2e48-4daa-9bde-757b670b167a-small.webp?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 18, nome: "Disney Twisted Wonderland Camisas - Grim", categoria: "Camisetas", preco: 26.50, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/1136/conversions/ssrcoclassic_teemensfafafaca443f4786front_altsquare_product600x600-23-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 19, nome: "Disney Twisted Wonderland Camisas - Mozus Trein e Lucius", categoria: "Camisetas", preco: 26.50, precoAntigo: 28.00, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/1133/conversions/ssrcoclassic_teemensfafafaca443f4786front_altsquare_product600x600-24-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 20, nome: "Disney Twisted Wonderland Camisas - Silver Vanrouge", categoria: "Camisetas", preco: 26.50, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/1123/conversions/ssrcoclassic_teemensfafafaca443f4786front_altsquare_product600x600-22-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 21, nome: "Disney Twisted Wonderland Camisas - Overblot!Riddle", categoria: "Camisetas", preco: 26.50, precoAntigo: 28.00, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/1121/conversions/ssrcoclassic_teemensfafafaca443f4786front_altsquare_product600x600-18-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 22, nome: "Disney Twisted Wonderland T-Shirts - Overblot!Leona", categoria: "Camisetas", preco: 26.50, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/1117/conversions/ssrcoclassic_teemensfafafaca443f4786front_altsquare_product600x600-19-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 23, nome: "Disney Twisted Wonderland Camisas - Leona Kingscholar", categoria: "Camisetas", preco: 26.50, precoAntigo: 28.00, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/1114/conversions/ssrcoclassic_teemensfafafaca443f4786front_altsquare_product600x600-17-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 24, nome: "Disney Twisted Wonderland T-Shirts - Azul Ashengrotto", categoria: "Camisetas", preco: 26.50, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/1109/conversions/ssrcoclassic_teemens9ec0d50d26d5c715front_altsquare_product600x600-1-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 25, nome: "Disney Twisted Wonderland Camisas - Ás de Corações - Ace", categoria: "Camisetas", preco: 26.50, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/1099/conversions/ssrcoclassic_teemens10101001c5ca27c6front_altsquare_product600x600-25-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 26, nome: "Disney Twisted Wonderland Camisas - Jade Leech Retro Estética", categoria: "Camisetas", preco: 26.50, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/1092/conversions/ssrcoclassic_teemens10101001c5ca27c6front_altsquare_product600x600-24-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 27, nome: "Disney Twisted Wonderland Camisas - Idia Shroud Ramen", categoria: "Camisetas", preco: 26.50, precoAntigo: 28.00, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/1090/conversions/ssrcoclassic_teemens10101001c5ca27c6front_altsquare_product600x600-21-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 28, nome: "Disney Twisted Wonderland T-shirts - Cctavinelle", categoria: "Camisetas", preco: 26.50, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/1082/conversions/ssrcoclassic_teemens10101001c5ca27c6front_altsquare_product600x600-18-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 29, nome: "Disney Twisted Wonderland T-Shirts - Floyd Leech", categoria: "Camisetas", preco: 26.50, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/1061/conversions/ssrcoclassic_teemens10101001c5ca27c6front_altsquare_product600x600-15-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 30, nome: "Disney Twisted Wonderland T-shirts - Jamil Viper", categoria: "Camisetas", preco: 26.50, precoAntigo: 28.00, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/1060/conversions/ssrcoclassic_teemens10101001c5ca27c6front_altsquare_product600x600-13-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 31, nome: "Disney Twisted Wonderland Camisas - Floyd Leech & Jade Leech", categoria: "Camisetas", preco: 26.50, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/1053/conversions/ssrcoclassic_teemensfafafaca443f4786front_altsquare_product600x600-14-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 32, nome: "Disney Twisted Wonderland T-shirts - Dire Crowley", categoria: "Camisetas", preco: 26.50, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/1043/conversions/ssrcoclassic_teemensfafafaca443f4786front_altsquare_product600x600-10-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 33, nome: "Twisted Wonderland - Savanaclaw Students", categoria: "Canecas", preco: 23.00, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2361/conversions/43499_20260128_121525_mockup-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 34, nome: "Twisted Wonderland - Characters", categoria: "Canecas", preco: 23.00, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2329/conversions/43478_20260128_120407_mockup-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 35, nome: "Twisted Wonderland - Riddle Rosehearts", categoria: "Canecas", preco: 23.00, precoAntigo: 26.68, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2290/conversions/43451_20260128_115014_mockup-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 36, nome: "Twisted Wonderland - Dark Fantasy Storyline", categoria: "Canecas", preco: 23.00, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/1832/conversions/9464_20251119_102232_mockup-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 37, nome: "Disney Twisted Wonderland Mugs - Azul Ashengrotto", categoria: "Canecas", preco: 25.00, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/478/conversions/mugstandardx334right-pad600x600f8f8f8-5-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 38, nome: "Disney Twisted Wonderland Mugs - Dorm Leader Squad", categoria: "Canecas", preco: 25.00, precoAntigo: 29.00, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/474/conversions/mugstandardx334right-pad600x600f8f8f8-3-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 39, nome: "Disney Twisted Wonderland Mugs - Overblot!Vil", categoria: "Canecas", preco: 25.00, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/404/conversions/mugstandardx334right-pad600x600f8f8f8-17-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 40, nome: "Disney Twisted Wonderland Mugs - Halloween Grim", categoria: "Canecas", preco: 25.00, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/425/conversions/mugstandardx334right-pad600x600f8f8f8-28-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 41, nome: "Disney Twisted Wonderland Mugs - Overblot!Jamil", categoria: "Canecas", preco: 25.00, precoAntigo: 29.00, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/495/conversions/mugstandardx334right-pad600x600f8f8f8-12-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 42, nome: "Twisted Wonderland - Magical Night Raven College", categoria: "Canecas", preco: 25.00, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/1770/conversions/9426_20251119_101050_mockup-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 43, nome: "Disney Twisted Wonderland Mugs - Overblot!Leona", categoria: "Canecas", preco: 25.00, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/499/conversions/mugstandardx334right-pad600x600f8f8f8-15-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 44, nome: "Disney Twisted Wonderland Mugs - Overblot!Azul", categoria: "Canecas", preco: 25.00, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/493/conversions/mugstandardx334right-pad600x600f8f8f8-13-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 45, nome: "Disney Twisted Wonderland Mugs - Silver Vanrouge", categoria: "Canecas", preco: 25.00, precoAntigo: 29.00, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/488/conversions/mugstandardx334right-pad600x600f8f8f8-11-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 46, nome: "Disney Twisted Wonderland Mugs - Trey Clover", categoria: "Canecas", preco: 25.00, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/428/conversions/mugstandardx334right-pad600x600f8f8f8-29-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 47, nome: "Disney Twisted Wonderland Mugs - Ace Trappola", categoria: "Canecas", preco: 25.00, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/426/conversions/mugstandardx334right-pad600x600f8f8f8-27-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 48, nome: "Disney Twisted Wonderland Mugs - Cheka Kingscholar", categoria: "Canecas", preco: 25.00, precoAntigo: 29.00, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/422/conversions/mugstandardx334right-pad600x600f8f8f8-25-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 49, nome: "Disney Twisted Wonderland Mugs - Jade Leech", categoria: "Canecas", preco: 25.00, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/419/conversions/mugstandardx334right-pad600x600f8f8f8-26-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 50, nome: "Disney Twisted Wonderland Mugs - Floyd Leech", categoria: "Canecas", preco: 25.00, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/420/conversions/mugstandardx334right-pad600x600f8f8f8-23-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 51, nome: "Disney Twisted Wonderland Mugs - Vil Schoenheit", categoria: "Canecas", preco: 0, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/416/conversions/mugstandardx334right-pad600x600f8f8f8-24-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 52, nome: "Disney Twisted Wonderland Mugs - Lilia Vanrouge", categoria: "Canecas", preco: 0, precoAntigo: 0, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/415/conversions/mugstandardx334right-pad600x600f8f8f8-21-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 53, nome: "Disney Twisted Wonderland Mugs - Sebek Zigvolt", categoria: "Canecas", preco: 0, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/414/conversions/mugstandardx334right-pad600x600f8f8f8-22-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 54, nome: "Disney Twisted Wonderland Mugs - Grim", categoria: "Canecas", preco: 0, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/408/conversions/mugstandardx334right-pad600x600f8f8f8-18-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 55, nome: "Disney Twisted Wonderland Mugs - Sam", categoria: "Canecas", preco: 0, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/407/conversions/mugstandardx334right-pad600x600f8f8f8-19-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 56, nome: "Disney Twisted Wonderland Mugs - Ashton Vargas", categoria: "Canecas", preco: 0, precoAntigo: 0, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/406/conversions/mugstandardx334right-pad600x600f8f8f8-20-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 57, nome: "Disney Twisted Wonderland Mugs - Overblot!Riddle", categoria: "Canecas", preco: 0, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/405/conversions/mugstandardx334right-pad600x600f8f8f8-16-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 58, nome: "Disney Twisted Wonderland Mugs - Mozus Trein and Lucius", categoria: "Canecas", preco: 0, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/398/conversions/mugstandardx334right-pad600x600f8f8f8-14-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 59, nome: "Disney Twisted Wonderland Mugs - Malleus Draconia", categoria: "Canecas", preco: 0, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/469/conversions/mugstandardx334right-pad600x600f8f8f8-1-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 60, nome: "Twisted Wonderland - Ace & Deuce", categoria: "Canecas", preco: 0, precoAntigo: 0, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/1895/conversions/9502_20251119_103418_mockup-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 61, nome: "Disney Twisted Wonderland Mugs - Night Raven College", categoria: "Canecas", preco: 0, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/492/conversions/mugstandardx334right-pad600x600f8f8f8-9-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 62, nome: "Disney Twisted Wonderland Mugs - Leona & Epel", categoria: "Canecas", preco: 0, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/491/conversions/mugstandardx334right-pad600x600f8f8f8-10-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 63, nome: "Disney Twisted Wonderland Mugs - TW Chibis", categoria: "Canecas", preco: 0, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/484/conversions/mugstandardx334right-pad600x600f8f8f8-6-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 64, nome: "Disney Twisted Wonderland Mugs - Divus Crewel", categoria: "Canecas", preco: 0, precoAntigo: 0, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/476/conversions/mugstandardx334right-pad600x600f8f8f8-2-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 65, nome: "Chibi Twisted Wonderland Hoodies", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2447/conversions/d452ce8e-6e48-4eee-acb4-34c195b2d453-small.webp?w=250&h=250", badge: "new", disponivel: true },
+        { id: 66, nome: "Twisted Wonderland - Savanaclaw Students Hoodies", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2382/conversions/43512_20260128_122210_mockup-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 67, nome: "Twisted Wonderland - Characters Hoodies", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2350/conversions/43491_20260128_121102_mockup-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 68, nome: "Twisted Wonderland - Riddle Rosehearts Twisted Wonderland Hoodies", categoria: "Moletons", preco: 39.51, precoAntigo: 45.95, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2318/conversions/43470_20260128_115951_mockup-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 69, nome: "Disney Twisted Wonderland Hoodies! Night Raven", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/1710/conversions/unus-annus.store-(62)-small.png?w=250&h=250", badge: "new", disponivel: true },
+        { id: 70, nome: "Disney Twisted Wonderland Hoodies! Jade Leech", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/962/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-46-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 71, nome: "Disney Twisted Wonderland Hoodies! Deuce Spade", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/953/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-21-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 72, nome: "Disney Twisted Wonderland Hoodies! Malleus Draconia", categoria: "Moletons", preco: 39.51, precoAntigo: 0, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/952/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-22-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 73, nome: "Disney Twisted Wonderland Hoodies! Ortho Shroud", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/951/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-19-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 74, nome: "Disney Twisted Wonderland Hoodies! Rook Hunt", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/945/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-20-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 75, nome: "Disney Twisted Wonderland Hoodies! Epel Felmier", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/944/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-18-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 76, nome: "Disney Twisted Wonderland Hoodies! Ace Trappola", categoria: "Moletons", preco: 39.51, precoAntigo: 0, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/938/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-16-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 77, nome: "Disney Twisted Wonderland Hoodies! Jade Leech", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/937/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-17-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 78, nome: "Disney Twisted Wonderland Hoodies! Halloween Grim", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/930/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-15-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 79, nome: "Disney Twisted Wonderland Hoodies! Silver Vanrouge", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/929/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-12-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 80, nome: "Disney Twisted Wonderland Hoodies! Grim", categoria: "Moletons", preco: 39.51, precoAntigo: 0, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/923/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-13-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 81, nome: "Disney Twisted Wonderland Hoodies! Overblot!Riddle", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/922/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-9-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 82, nome: "Disney Twisted Wonderland Hoodies! Overblot!Leona", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/921/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-10-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 83, nome: "Disney Twisted Wonderland Hoodies! Sam", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/916/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-11-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 84, nome: "Disney Twisted Wonderland Hoodies! Overblot!Vil", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/914/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-8-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 85, nome: "Disney Twisted Wonderland Hoodies! Mozus Trein", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/908/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-7-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 86, nome: "Disney Twisted Wonderland Hoodies! Overblot!Azul", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/907/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-5-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 87, nome: "Disney Twisted Wonderland Hoodies! Overblot!Jamil", categoria: "Moletons", preco: 39.51, precoAntigo: 0, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/897/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-4-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 88, nome: "Disney Twisted Wonderland Hoodies! Starsending Robes! Trey Clover", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/873/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-44-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 89, nome: "Disney Twisted Wonderland Hoodies! Chenya", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/867/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-41-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 90, nome: "Disney Twisted Wonderland Hoodies! Starsending Robes! Deuce Spade", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/865/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-42-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 91, nome: "Disney Twisted Wonderland Hoodies! Starsending Robes! Ortho Shroud", categoria: "Moletons", preco: 39.51, precoAntigo: 0, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/863/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-43-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 92, nome: "Disney Twisted Wonderland Hoodies! Trey Clover", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/857/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-38-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 93, nome: "Disney Twisted Wonderland Hoodies! Starsending Robes! Idia Shroud", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/854/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-39-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 94, nome: "Disney Twisted Wonderland Hoodies! Kalim Al-Asim", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/853/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-40-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 95, nome: "Disney Twisted Wonderland Hoodies! Ruggie Bucchi", categoria: "Moletons", preco: 39.51, precoAntigo: 0, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/852/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-36-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 96, nome: "Disney Twisted Wonderland Hoodies! Azul Ashengrotto", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/850/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-37-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 97, nome: "Disney Twisted Wonderland Hoodies! Jamil Viper", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/842/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-32-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 98, nome: "Disney Twisted Wonderland Hoodies! Sebek Zigvolt", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/839/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-33-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 99, nome: "Disney Twisted Wonderland Hoodies! Floyd Leech", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/838/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-34-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 100, nome: "Disney Twisted Wonderland Hoodies! Vil Schoenheit", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/837/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-35-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 101, nome: "Disney Twisted Wonderland Hoodies! Lilia Vanrouge", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/835/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-30-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 102, nome: "Disney Twisted Wonderland Hoodies! Leona Kingscholar", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/828/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-31-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 103, nome: "Disney Twisted Wonderland Hoodies! Riddle Rosehearts", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/824/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-28-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 104, nome: "Disney Twisted Wonderland Hoodies! Ashton Vargas", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/821/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-29-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 105, nome: "Disney Twisted Wonderland Hoodies! Cater Diamond", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/822/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-25-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 106, nome: "Disney Twisted Wonderland Hoodies! Jack Howl", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/819/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-26-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 107, nome: "Disney Twisted Wonderland Hoodies! Divus Crewel", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/813/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-27-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 108, nome: "Disney Twisted Wonderland Hoodies! Dire Crowley", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/807/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-24-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 109, nome: "Disney Twisted Wonderland Hoodies! Idia Shroud", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/787/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 110, nome: "Disney Twisted Wonderland Hoodies! Night Raven College & Dorms", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/782/conversions/ssrcomhoodiemensfafafaca443f4786frontsquare_productx600-bgf8f8f8.1-1-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 111, nome: "Disney Twisted Wonderland Hoodies! Night Raven College", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/795/conversions/ssrcomhoodiemens10101001c5ca27c6frontsquare_productx600-bgf8f8f8.1-5-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 112, nome: "Disney Twisted Wonderland Hoodies! Night Raven College & Dorms", categoria: "Moletons", preco: 39.51, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/789/conversions/ssrcomhoodiemens10101001c5ca27c6frontsquare_productx600-bgf8f8f8.1-1-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 113, nome: "Twisted Wonderland Posters! Savanaclaw Students", categoria: "Posters", preco: 18.21, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2370/conversions/43504_20260128_121757_mockup-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 114, nome: "Twisted Wonderland Posters! Characters", categoria: "Posters", preco: 18.21, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2338/conversions/43483_20260128_120640_mockup-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 115, nome: "Twisted Wonderland Posters! Riddle Rosehearts", categoria: "Posters", preco: 18.21, precoAntigo: 42.22, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2306/conversions/43462_20260128_115550_mockup-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 116, nome: "Twisted Wonderland Posters! Heartslabyul & Savanaclaw", categoria: "Posters", preco: 18.21, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2274/conversions/43441_20260128_114501_mockup-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 117, nome: "Twisted Wonderland Posters! Leona Kingscholar", categoria: "Posters", preco: 18.21, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/2241/conversions/43419_20260128_113323_mockup-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 118, nome: "Twisted Wonderland Posters! Deuce & Ace", categoria: "Posters", preco: 18.21, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/1905/conversions/9508_20251119_103609_mockup-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 119, nome: "Twisted Wonderland Posters! Riddle Rosehearts", categoria: "Posters", preco: 18.21, precoAntigo: 42.22, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/1873/conversions/9489_20251119_103013_mockup-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 120, nome: "Twisted Wonderland Posters! Dark Fantasy Storyline", categoria: "Posters", preco: 18.21, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/1842/conversions/9470_20251119_102424_mockup-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 121, nome: "Twisted Wonderland Posters! Entrance Ceremony", categoria: "Posters", preco: 18.21, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/1780/conversions/9432_20251119_101246_mockup-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 122, nome: "Twisted Wonderland Posters! Overblot!Leona", categoria: "Posters", preco: 18.21, precoAntigo: 42.22, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/247/conversions/poster504x498f8f8f8-pad600x600f8f8f8-16-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 123, nome: "Twisted Wonderland Posters! Overblot!Azul", categoria: "Posters", preco: 18.21, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/246/conversions/poster504x498f8f8f8-pad600x600f8f8f8-17-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 124, nome: "Twisted Wonderland Posters! Overblot!Jamil", categoria: "Posters", preco: 18.21, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/245/conversions/poster504x498f8f8f8-pad600x600f8f8f8-18-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 125, nome: "Twisted Wonderland Posters! Leona Kingscholar", categoria: "Posters", preco: 18.21, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/242/conversions/poster504x498f8f8f8-pad600x600f8f8f8-14-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 126, nome: "Twisted Wonderland Posters! Overblot!Riddle", categoria: "Posters", preco: 18.21, precoAntigo: 42.22, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/239/conversions/poster504x498f8f8f8-pad600x600f8f8f8-15-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 127, nome: "Twisted Wonderland Posters! Chibis", categoria: "Posters", preco: 18.21, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/237/conversions/poster504x498f8f8f8-pad600x600f8f8f8-12-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 128, nome: "Twisted Wonderland Posters! octavinelle", categoria: "Posters", preco: 19.80, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/224/conversions/poster504x498f8f8f8-pad600x600f8f8f8-8-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 129, nome: "Twisted Wonderland Posters! Ruggie Bucchi", categoria: "Posters", preco: 19.80, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/217/conversions/poster504x498f8f8f8-pad600x600f8f8f8-5-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 130, nome: "Twisted Wonderland Posters! Jamil Viper", categoria: "Posters", preco: 19.80, precoAntigo: 45.90, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/214/conversions/poster504x498f8f8f8-pad600x600f8f8f8-6-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 131, nome: "Twisted Wonderland Posters! Heartslabyul", categoria: "Posters", preco: 19.80, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/204/conversions/poster504x498f8f8f8-pad600x600f8f8f8-7-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 132, nome: "Twisted Wonderland Posters! Fairy Gala Kalim Al-Asim", categoria: "Posters", preco: 19.80, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/199/conversions/poster504x498f8f8f8-pad600x600f8f8f8-4-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 133, nome: "Twisted Wonderland Posters! Leona Kingscholar", categoria: "Posters", preco: 19.80, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/193/conversions/poster504x498f8f8f8-pad600x600f8f8f8-1-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 134, nome: "Twisted Wonderland Posters! Idia Shroud", categoria: "Posters", preco: 19.80, precoAntigo: 45.90, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/190/conversions/poster504x498f8f8f8-pad600x600f8f8f8-2-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 135, nome: "Twisted Wonderland Posters! Malleus Draconia", categoria: "Posters", preco: 19.80, precoAntigo: 45.90, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/202/conversions/poster504x498f8f8f8-pad600x600f8f8f8-3-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 136, nome: "Twisted Wonderland Posters! Villains", categoria: "Posters", preco: 19.80, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/177/conversions/poster504x498f8f8f8-pad600x600f8f8f8-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 137, nome: "Twisted Wonderland Posters! Leona Kingscholar", categoria: "Posters", preco: 19.80, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/65/conversions/poster504x498f8f8f8-pad600x600f8f8f8-26-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 138, nome: "Twisted Wonderland Posters! Jamil Viper", categoria: "Posters", preco: 19.80, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/64/conversions/poster504x498f8f8f8-pad600x600f8f8f8-27-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 139, nome: "Twisted Wonderland Posters! Sam", categoria: "Posters", preco: 19.80, precoAntigo: 45.90, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/62/conversions/poster504x498f8f8f8-pad600x600f8f8f8-25-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 140, nome: "Twisted Wonderland Posters! Silver Vanrouge", categoria: "Posters", preco: 19.80, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/60/conversions/poster504x498f8f8f8-pad600x600f8f8f8-23-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 141, nome: "Twisted Wonderland Posters! Overblot!Vil", categoria: "Posters", preco: 19.80, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/57/conversions/poster504x498f8f8f8-pad600x600f8f8f8-24-small.jpg?w=250&h=250", badge: "new", disponivel: true },
+        { id: 142, nome: "Twisted Wonderland Posters! Grim", categoria: "Posters", preco: 19.80, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/56/conversions/poster504x498f8f8f8-pad600x600f8f8f8-21-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        { id: 143, nome: "Twisted Wonderland Posters! Leona & Epel", categoria: "Posters", preco: 19.80, precoAntigo: 45.90, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/52/conversions/poster504x498f8f8f8-pad600x600f8f8f8-19-small.jpg?w=250&h=250", badge: "sale", disponivel: true },
+        { id: 144, nome: "Twisted Wonderland Posters! Night Raven College", categoria: "Posters", preco: 19.80, precoAntigo: null, imagem: "https://lunar-merch.b-cdn.net/twistedwonderland.store/media/50/conversions/poster504x498f8f8f8-pad600x600f8f8f8-20-small.jpg?w=250&h=250", badge: null, disponivel: true },
+        // COSPLAYS - Sob encomenda (sem badges de novo/oferta)
+        { id: 145, nome: "Cosplay Vil Schoenheit - Pomefiore", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/1200x/3e/a1/39/3ea139f7615a28915d1060e8ce7e45cc.jpg", badge: null, disponivel: true },
+        { id: 146, nome: "Cosplay Veste Cerimonial", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/736x/48/77/05/4877053bf4ab9a5b26b4edf781bdda30.jpg", badge: null, disponivel: true },
+        { id: 147, nome: "Cosplay Leona Kingscholar - Savanaclaw", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/1200x/f1/55/d1/f155d13f6804c5ccde9c3bbf65700c16.jpg", badge: null, disponivel: true },
+        { id: 148, nome: "Cosplay Idia Shroud - Ignihyde", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/1200x/58/31/eb/5831eb5ec343c744324fab5a9c50a78d.jpg", badge: null, disponivel: true },
+        { id: 149, nome: "Cosplay Riddle Rosehearts - Overblot", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/736x/38/19/0a/38190a337ed4e7dfdb3e9ffe0436adee.jpg", badge: null, disponivel: true },
+        { id: 150, nome: "Cosplay Riddle Rosehearts - Heartslabyul", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/1200x/5b/82/7b/5b827b91857084892efc8366f14c51dd.jpg", badge: null, disponivel: true },
+        { id: 151, nome: "Cosplay Kalim Al-Asim - Scarabia", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/736x/e6/87/79/e68779afa79a6a181adb1fac42994683.jpg", badge: null, disponivel: true },
+        { id: 152, nome: "Cosplay Ace & Deuce - Roupa e Peruca", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/1200x/52/d3/1f/52d31f28cc8787c2eb36e6c64988a52f.jpg", badge: null, disponivel: true },
+        { id: 153, nome: "Cosplay Ace & Deuce - Roupa e Peruca", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/736x/8e/5a/84/8e5a84cd88b47eaf8eeb1263068ec0eb.jpg", badge: null, disponivel: true },
+        { id: 154, nome: "Cosplay Rook Hunt - Pomefiore - Roupa e Peruca", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/1200x/ba/bf/76/babf76b67127d8a3dcddf031f406eb9c.jpg", badge: null, disponivel: true },
+        { id: 155, nome: "Cosplay Azul Ashengrotto - Octavinelle", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/736x/78/12/97/7812977ae5183c69fc998cfd71f8d448.jpg", badge: null, disponivel: true },
+        { id: 157, nome: "Cosplay Ace Trappola - Heartslabyul - Roupa e Peruca", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/1200x/7e/5f/93/7e5f93d5f58c33b6c37052230df7844e.jpg", badge: null, disponivel: true },
+        { id: 158, nome: "Cosplay Vil Schoenheit - Pomefiore - Roupa e Peruca", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/1200x/f9/51/89/f95189a175abe41a7c5865cd184bbc49.jpg", badge: null, disponivel: true },
+        { id: 159, nome: "Cosplay Dire Crowley - Roupa e Peruca", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/1200x/06/f0/08/06f008f7555190411fc417ec928924ee.jpg", badge: null, disponivel: true },
+        { id: 160, nome: "Cosplay Idia Shroud - Ignihyde - Roupa e Peruca", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/1200x/fe/c9/c7/fec9c7029d556bc0b3e28b0de783f2bd.jpg", badge: null, disponivel: true },
+        { id: 161, nome: "Cosplay Savanaclaw Pirata - Roupa e Peruca", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/1200x/e8/a9/a8/e8a9a890dbebe8f3a6fe605e58a254c4.jpg", badge: null, disponivel: true },
+        { id: 162, nome: "Cosplay Heartslabyul - Roupa e Peruca", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/1200x/bd/61/f9/bd61f9dfa7d635d1559ef883ce506319.jpg", badge: null, disponivel: true },
+        { id: 163, nome: "Cosplay Octavinelle - Roupa e Peruca", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/1200x/9c/11/f7/9c11f7dd8f6269d3ac0c5c8c0fb1ed62.jpg", badge: null, disponivel: true },
+        { id: 164, nome: "Cosplay Scarabia - Roupa e Peruca", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/1200x/b6/a6/14/b6a614bcc2b64e957fc12c6b9dd391a7.jpg", badge: null, disponivel: true },
+        { id: 165, nome: "Cosplay Twisted Halloween - Octavinelle - Roupa e Peruca", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/1200x/e5/0a/8b/e50a8b6703ebd8791f4dee8d1ddae241.jpg", badge: null, disponivel: true },
+        { id: 166, nome: "Cosplay Sebek & Silver - Roupa e Cosplay", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/736x/f8/cc/c2/f8ccc2b6af9b680611a8fa8e873c7081.jpg", badge: null, disponivel: true },
+        { id: 167, nome: "Cosplay Fairy Gala Silver & Dorm Silver - Roupa e Peruca", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/1200x/36/96/46/369646b03d06bf5e9523857e03660ed3.jpg", badge: null, disponivel: true },
+        { id: 168, nome: "Cosplay Malleus $ Lilia - Roupa e Peruca", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/736x/3e/14/c6/3e14c68ce8edbb1418d6a30191c2a5fe.jpg", badge: null, disponivel: true },
+        { id: 169, nome: "Cosplay Cosplay Leona Kingscholar - Savanaclaw - Roupa e Peruca", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/736x/c7/b0/82/c7b0828d45ae43a808c685234c3375d6.jpg", badge: null, disponivel: true },
+        { id: 170, nome: "Cosplay Epel Felmier - Pomefiore - Roupa e Peruca", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/1200x/5c/91/90/5c9190aa218d6d81ac7ae3b0ef1c716c.jpg", badge: null, disponivel: true },
+        { id: 171, nome: "Cosplay Ruggie Bucchi - Savanaclaw - Roupa e Peruca", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/1200x/d9/68/0c/d9680c20425c536b2ad62f6fec8cd7f6.jpg", badge: null, disponivel: true },
+        { id: 172, nome: "Cosplay Lilia Vanrouge - Diasomnia - Ropa e Peruca", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://img1.miccostumes.com/path-products/image-CTW005DM2-1.jpg/&width=600&height=880&original=77s8AgZSGN6A", badge: null, disponivel: true },
+        { id: 173, nome: "Cosplay Deuce Spade - Heartslabyul - Roupa e Peruca", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/736x/4f/82/b4/4f82b42ae3ef74b6395482e965371600.jpg", badge: null, disponivel: true },
+        { id: 175, nome: "Cosplay Floyd Leech Cerimonial - Octavinelle - Roupa e Peruca", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/1200x/6e/e9/ab/6ee9aba781d4fefcd91a2ec57e8b9e2d.jpg", badge: null, disponivel: true },
+        { id: 176, nome: "Cosplay Ortho Shroud - Ignihyde - Roupa e Peruca", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/736x/4c/fe/bb/4cfebb6797b5f96f8649992858ec6c9f.jpg", badge: null, disponivel: true },
+        { id: 177, nome: "Cosplay Lilia Vanrouge - Twisted Halloween - Roupa e Peruca", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://i.pinimg.com/1200x/3d/46/2a/3d462a5a9fb858586728a822a63d3d7f.jpg", badge: null, disponivel: true },
+        { id: 178, nome: "Cosplay Trey Clover - Heartslabyul - Roupa e Peruca", categoria: "Cosplay", preco: 0, precoAntigo: null, imagem: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjdwKwDotSxy_NNzmdapy_x1G0mvZC2M1Akg&s", badge: null, disponivel: true },
+        // MANGAS DE TWISTED WONDERLAND
+        { id: 179, nome: "Disney Twisted-wonderland: o mangá – livro de heartslabyul – 3", categoria: "Mangá", preco: 39.90, precoAntigo: null, imagem: "https://m.media-amazon.com/images/I/71xqTsc-jaL.jpg", badge: null, disponivel: true },
+        { id: 180, nome: "Disney Twisted-Wonderland: O mangá – Livro de Heartslabyul – 2- Edição com brinde", categoria: "Mangá", preco: 49.90, precoAntigo: null, imagem: "https://images-na.ssl-images-amazon.com/images/I/71NbUXU2y6L._AC_UL210_SR210,210_.jpg", badge: null, disponivel: true },
+        { id: 181, nome: "Disney Twisted-Wonderland: O mangá – Livro de Heartslabyul – 1", categoria: "Mangá", preco: 49.90, precoAntigo: null, imagem: "https://m.media-amazon.com/images/I/71FP20G3DJL.jpg", badge: null, disponivel: true },
+        { id: 182, nome: "PRÉ-VENDA - Box Disney Twisted-Wonderland: O mangá – Livro de Heartslabyul - Edição com brinde!", categoria: "Mangá", preco: 189.90, precoAntigo: null, imagem: "https://cdn.awsli.com.br/300x300/1576/1576093/produto/402244575/d76c9cad5d6540eb81b580a3002663d2-d213mlwslj.jpg", badge: null, disponivel: true },
+        { id: 183, nome: "PRÉ-VENDA - Disney Twisted-Wonderland: O Mangá – Antologia Vol. 2", categoria: "Mangá", preco: 49.90, precoAntigo: null, imagem: "https://cdn.awsli.com.br/300x300/1576/1576093/produto/402234662/91e66d66f4cf4f888d2268edc8ae590b-slsp7lw7z0.jpg", badge: null, disponivel: true },
+        { id: 184, nome: "Disney Twisted-Wonderland: O mangá – Antologia vol. 1", categoria: "Mangá", preco: 49.90, precoAntigo: null, imagem: "https://m.media-amazon.com/images/I/810l+RsaSjL._AC_UF1000,1000_QL80_.jpg", badge: null, disponivel: true },
+        { id: 185, nome: "Disney Twisted-Wonderland: O Mangá – Livro de Heartslabyul – 4- Edição com brinde", categoria: "Mangá", preco: 49.90, precoAntigo: null, imagem: "https://images-na.ssl-images-amazon.com/images/I/71eCKNF8m5L._AC_UL210_SR210,210_.jpg", badge: null, disponivel: true },
+      ];
+    }
+
+    function getProdutos() {
+      try {
+        const saved = localStorage.getItem(PRODUTOS_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.length) return parsed;
+        }
+      } catch (e) {
+        console.warn('Erro ao ler produtos do localStorage:', e);
+      }
+      return getDefaultProdutos();
+    }
+
+    // ============================================
+    // RENDER GRID
+    // ============================================
+    let allProdutos = [];
+    let partes = [];
+    let activePart = null;
+    let currentPage = 1;
+    let currentModalProduct = null;
+    const PER_PAGE = 24;
+
+    function init() {
+      allProdutos = getProdutos();
+      partes = [...new Set(allProdutos.map(p => p.categoria || 'Geral'))];
+      buildPartsTabs();
+      renderGrid();
+      updateCartUI();
+    }
+
+    function buildPartsTabs() {
+      const wrap = document.getElementById('parts-tabs');
+      const totalCount = allProdutos.filter(p => p.disponivel !== false).length;
+      wrap.innerHTML = `<button class="parts-tab active" onclick="setPart(null,this)"> Todos (${totalCount})</button>`;
+
+      partes.forEach(part => {
+        const count = allProdutos.filter(p => (p.categoria || 'Geral') === part && p.disponivel !== false).length;
+        wrap.innerHTML += `<button class="parts-tab" onclick="setPart('${part.replace(/'/g, "\\'")}',this)">${part} (${count})</button>`;
+      });
+    }
+
+    function setPart(part, btn) {
+      activePart = part;
+      currentPage = 1;
+      document.querySelectorAll('.parts-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const q = document.getElementById('loja-search').value.toLowerCase().trim();
+      const sort = document.getElementById('loja-sort').value;
+
+      let lista = allProdutos.filter(p => p.disponivel !== false);
+
+      if (activePart) {
+        lista = lista.filter(p => (p.categoria || 'Geral') === activePart);
+      }
+
+      if (q) {
+        lista = lista.filter(p =>
+          p.nome.toLowerCase().includes(q) ||
+          (p.categoria || '').toLowerCase().includes(q)
+        );
+      }
+
+      if (sort === 'nome') {
+        lista.sort((a, b) => a.nome.localeCompare(b.nome));
+      } else if (sort === 'preco-asc') {
+        lista.sort((a, b) => a.preco - b.preco);
+      } else if (sort === 'preco-desc') {
+        lista.sort((a, b) => b.preco - a.preco);
+      } else if (sort === 'new') {
+        lista = lista.filter(p => p.badge === 'new').concat(lista.filter(p => p.badge !== 'new'));
+      } else if (sort === 'sale') {
+        lista = lista.filter(p => p.badge === 'sale').concat(lista.filter(p => p.badge !== 'sale'));
+      }
+
+      const totalPages = Math.ceil(lista.length / PER_PAGE);
+      if (currentPage > totalPages && totalPages > 0) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+
+      const slice = lista.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
+
+      const grid = document.getElementById('products-grid');
+      if (!slice.length) {
+        grid.innerHTML = '<div class="empty-state"><span></span> Nenhum produto encontrado no espelho...</div>';
+        document.getElementById('pagination').innerHTML = '';
+        return;
+      }
+
+      grid.innerHTML = slice.map(p => {
+        const isCosplay = (p.categoria || '').toLowerCase() === 'cosplay';
+        // Cosplays não têm badges de novo/oferta
+        const badgeHtml = p.badge === 'new' ? '<span class="prod-badge badge-new"> Novo</span>' :
+          p.badge === 'sale' ? '<span class="prod-badge badge-sale"> Oferta</span>' :
+            p.badge === 'preorder' ? '<span class="prod-badge badge-preorder"> Pré-venda</span>' :
+              p.badge === 'limited' ? '<span class="prod-badge badge-limited"> Limitado</span>' : '';
+
+        const imgSrc = p.imagem && p.imagem.trim() !== '' ? p.imagem : 'https://placehold.co/400x400/2a201a/6b5b4a?text=Sem+Imagem';
+
+        // Cosplays só mostram a badge "Sob Encomenda" e não mostram outras badges
+        const cosplayBadge = isCosplay ? '<span class="prod-badge badge-cosplay"> Sob Encomenda</span>' : '';
+
+        return `
+          <div class="prod-card" onclick="openModal(${p.id})">
+            ${isCosplay ? cosplayBadge : badgeHtml}
+            <img class="prod-img" src="${imgSrc}" alt="${p.nome}" loading="lazy" onerror="this.src='https://placehold.co/400x400/2a201a/6b5b4a?text=Sem+Imagem'">
+            <div class="prod-body">
+              <div class="prod-category">${p.categoria || 'Produto'}</div>
+              <div class="prod-name">${p.nome}</div>
+              <div class="prod-price-row">
+                ${isCosplay ? 
+                  `<span class="prod-price cosplay-price"> Sob Encomenda</span>` : 
+                  `<span class="prod-price">R$ ${Number(p.preco).toFixed(2)}</span>`
+                }
+                ${p.precoAntigo && !isCosplay ? `<span class="prod-old">R$ ${Number(p.precoAntigo).toFixed(2)}</span>` : ''}
+              </div>
+              ${isCosplay ? 
+                `<button class="btn-add cosplay-btn" onclick="event.stopPropagation(); openModal(${p.id})"> Solicitar Orçamento</button>` :
+                `<button class="btn-add" onclick="event.stopPropagation(); addToCart({id:${p.id}, nome:'${p.nome.replace(/'/g, "\\'")}', preco:${p.preco}, categoria:'${(p.categoria || 'Produto').replace(/'/g, "\\'")}'})"> Adicionar</button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      renderPagination(totalPages, lista.length);
+    }
+
+    function renderPagination(totalPages, totalItems) {
+      const pg = document.getElementById('pagination');
+      if (totalPages <= 1) {
+        pg.innerHTML = '';
+        return;
+      }
+
+      let html = '';
+      if (currentPage > 1) {
+        html += `<button class="pg-btn" onclick="goPage(${currentPage - 1})">← Anterior</button>`;
+      }
+
+      const start = Math.max(1, currentPage - 3);
+      const end = Math.min(totalPages, start + 6);
+
+      for (let i = start; i <= end; i++) {
+        html += `<button class="pg-btn${i === currentPage ? ' active' : ''}" onclick="goPage(${i})">${i}</button>`;
+      }
+
+      if (currentPage < totalPages) {
+        html += `<button class="pg-btn" onclick="goPage(${currentPage + 1})">Próxima →</button>`;
+      }
+
+      html += `<span class="pg-info">${totalItems} produtos</span>`;
+      pg.innerHTML = html;
+    }
+
+    function goPage(n) {
+      currentPage = n;
+      renderGrid();
+      window.scrollTo({ top: document.querySelector('.parts-tabs')?.offsetTop - 80 || 0, behavior: 'smooth' });
+    }
+
+    // ============================================
+    // MODAL - VERSÃO MELHORADA COM COSPLAY
+    // ============================================
+    function openModal(id) {
+      const product = allProdutos.find(p => p.id === id);
+      if (!product) return;
+
+      currentModalProduct = product;
+      const isCosplay = (product.categoria || '').toLowerCase() === 'cosplay';
+
+      document.getElementById('modalTitle').textContent = product.nome;
+      document.getElementById('modalCategory').textContent = (product.categoria || 'Produto').toUpperCase();
+      document.getElementById('modalId').textContent = product.id;
+
+      const descricao = product.descricao || `Produto da categoria ${product.categoria || 'Geral'} da Dark Mirror Café.`;
+      document.getElementById('modalDescription').textContent = descricao;
+
+      const img = product.imagem && product.imagem.trim() !== '' ? product.imagem : 'https://placehold.co/600x600/2a201a/6b5b4a?text=Sem+Imagem';
+      const modalImg = document.getElementById('modalImage');
+      modalImg.src = img;
+      modalImg.onerror = function () {
+        this.src = 'https://placehold.co/600x600/2a201a/6b5b4a?text=Sem+Imagem';
+      };
+
+      const priceSection = document.getElementById('modalPriceSection');
+      const addToCartBtn = document.getElementById('modalAddBtn');
+      const modalActions = document.getElementById('modalActions');
+
+      // Remove botão de aluguel antigo se existir
+      const oldRentBtn = document.getElementById('alugarCosplayBtn');
+      if (oldRentBtn) oldRentBtn.remove();
+
+      if (isCosplay) {
+        // Esconde a seção de preço
+        if (priceSection) priceSection.style.display = 'none';
+
+        // Muda o botão principal
+        addToCartBtn.textContent = ' Solicitar Orçamento';
+        addToCartBtn.className = 'btn-add-cart';
+        addToCartBtn.onclick = solicitarOrcamentoCosplay;
+
+        // Adiciona botão de aluguel
+        const alugarBtn = document.createElement('button');
+        alugarBtn.id = 'alugarCosplayBtn';
+        alugarBtn.className = 'btn-rent';
+        alugarBtn.textContent = ' Opção de Aluguel';
+        alugarBtn.onclick = solicitarAluguelCosplay;
+        modalActions.insertBefore(alugarBtn, addToCartBtn);
+
+        // Adiciona badge no título
+        const titleBadge = document.createElement('span');
+        titleBadge.className = 'cosplay-badge';
+        titleBadge.textContent = ' Sob Encomenda';
+        const titleEl = document.getElementById('modalTitle');
+        // Remove badge antigo se existir
+        const oldBadge = titleEl.querySelector('.cosplay-badge');
+        if (oldBadge) oldBadge.remove();
+        titleEl.appendChild(titleBadge);
+
+      } else {
+        // Comportamento normal para outras categorias
+        if (priceSection) priceSection.style.display = 'block';
+        document.getElementById('modalPrice').textContent = `R$ ${Number(product.preco).toFixed(2)}`;
+
+        const oldPriceEl = document.getElementById('modalOldPrice');
+        if (product.precoAntigo && Number(product.precoAntigo) > 0) {
+          oldPriceEl.textContent = `R$ ${Number(product.precoAntigo).toFixed(2)}`;
+          oldPriceEl.style.display = 'inline';
+        } else {
+          oldPriceEl.style.display = 'none';
+        }
+
+        addToCartBtn.textContent = ' Adicionar ao Carrinho';
+        addToCartBtn.className = 'btn-add-cart';
+        addToCartBtn.onclick = addToCartFromModal;
+
+        // Remove badge do título se existir
+        const titleEl = document.getElementById('modalTitle');
+        const oldBadge = titleEl.querySelector('.cosplay-badge');
+        if (oldBadge) oldBadge.remove();
+      }
+
+      document.getElementById('productModal').style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('productModal').style.display = 'none';
+      document.body.style.overflow = 'auto';
+      currentModalProduct = null;
+    }
+
+    function addToCartFromModal() {
+      if (currentModalProduct) {
+        addToCart(currentModalProduct);
+        closeModal();
+      }
+    }
+
+    // Expor funções globais
+    window.setPart = setPart;
+    window.goPage = goPage;
+    window.addToCart = addToCart;
+    window.openModal = openModal;
+    window.closeModal = closeModal;
+    window.addToCartFromModal = addToCartFromModal;
+    window.handleLogout = handleLogout;
+    window.renderGrid = renderGrid;
+    window.changeQty = changeQty;
+    window.removeFromCart = removeFromCart;
+    window.limparCarrinho = limparCarrinho;
+    window.finalizarPedido = finalizarPedido;
+    window.solicitarOrcamentoCosplay = solicitarOrcamentoCosplay;
+    window.solicitarAluguelCosplay = solicitarAluguelCosplay;
+
+    // Inicialização
+    document.addEventListener('DOMContentLoaded', () => {
+      init();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+
+</html>

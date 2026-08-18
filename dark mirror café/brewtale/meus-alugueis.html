@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Aluguéis - Dark Mirror Café</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #1a1410;
+            color: #d4c5b2;
+            min-height: 100vh;
+        }
+
+        .uv-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(26, 20, 16, 0.95);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 12px 28px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #4a2f1f;
+            flex-wrap: wrap;
+        }
+
+        .uv-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-header {
+            height: 60px;
+            border-radius: 8px;
+        }
+
+        .uv-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: #d4c5b2;
+            letter-spacing: 1px;
+        }
+
+        .accent {
+            color: #b8864b;
+        }
+
+        .uv-nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .uv-nav a {
+            text-decoration: none;
+            color: #c4b5a2;
+            font-weight: 400;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        .uv-nav a:hover,
+        .uv-nav a.active {
+            color: #b8864b;
+            font-weight: 500;
+        }
+
+        .uv-nav button {
+            background: #b8864b;
+            color: #1a1410;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .uv-nav button:hover {
+            background: #d4a06a;
+            transform: scale(1.03);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 24px;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: #d4c5b2;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+
+        h2 span {
+            color: #b8864b;
+        }
+
+        .back-link {
+            color: #a89886;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            font-weight: 300;
+        }
+
+        .back-link:hover {
+            color: #b8864b;
+        }
+
+        .aluguel-card {
+            background: #241d18;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            transition: transform 0.2s, border-color 0.3s;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            border: 1px solid #2a1e16;
+        }
+
+        .aluguel-card:hover {
+            transform: translateY(-3px);
+            border-color: #4a2f1f;
+        }
+
+        .aluguel-cover {
+            width: 100px;
+            height: 140px;
+            background: #1a1410;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            flex-shrink: 0;
+            border: 1px solid #2a1e16;
+        }
+
+        .aluguel-info {
+            flex: 1;
+        }
+
+        .aluguel-titulo {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #d4c5b2;
+            margin-bottom: 4px;
+        }
+
+        .aluguel-autor {
+            color: #a89886;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            font-weight: 300;
+        }
+
+        .aluguel-datas {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+            color: #a89886;
+            font-weight: 300;
+        }
+
+        .aluguel-status {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .status-ativo {
+            background: rgba(46, 204, 113, 0.15);
+            color: #2ecc71;
+            border: 1px solid rgba(46, 204, 113, 0.3);
+        }
+
+        .status-vencido {
+            background: rgba(231, 76, 60, 0.15);
+            color: #e74c3c;
+            border: 1px solid rgba(231, 76, 60, 0.3);
+        }
+
+        .status-devolvido {
+            background: rgba(149, 165, 166, 0.15);
+            color: #95a5a6;
+            border: 1px solid rgba(149, 165, 166, 0.3);
+        }
+
+        .aluguel-preco {
+            font-weight: 700;
+            color: #b8864b;
+            margin-top: 12px;
+        }
+
+        .btn-devolver {
+            background: #b8864b;
+            color: #1a1410;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-devolver:hover {
+            background: #d4a06a;
+            transform: scale(1.03);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: #241d18;
+            border-radius: 16px;
+            border: 1px solid #2a1e16;
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            color: #6b5b4a;
+            font-weight: 300;
+        }
+
+        .btn-primary {
+            background: #b8864b;
+            color: #1a1410;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-primary:hover {
+            background: #d4a06a;
+            transform: scale(1.03);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 14px 24px;
+            border-radius: 10px;
+            color: #1a1410;
+            font-weight: 600;
+            z-index: 9999;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            animation: slideIn 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .toast.success {
+            background: #2ecc71;
+        }
+
+        .toast.error {
+            background: #e74c3c;
+            color: #fff;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .uv-header {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .uv-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .uv-title {
+                font-size: 1.3rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+                flex-wrap: wrap;
+            }
+
+            .aluguel-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .aluguel-datas {
+                justify-content: center;
+            }
+
+            .aluguel-cover {
+                width: 80px;
+                height: 110px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="uv-header">
+        <div class="uv-left">
+            <img src="imagem/espelhodomal.png" alt="Logo" class="logo-header"
+                onerror="this.style.display='none'">
+            <h1 class="uv-title"><span class="accent">Dark</span> Mirror Café</h1>
+        </div>
+        <nav class="uv-nav">
+            <a href="home.html">Home</a>
+            <a href="cafeteria.html">Cafeteria</a>
+            <a href="livraria.html">Livraria</a>
+            <a href="characters.html">Personagens</a>
+            <a href="loja.html">Loja</a>
+            <a href="galeria.html">Galeria</a>
+            <a href="game.html">Jogo</a>
+            <a href="contato.html">Contato</a>
+            <a href="perfil.html" class="active">Perfil</a>
+            <button onclick="handleLogout()">Sair</button>
+        </nav>
+    </header>
+
+    <main>
+        <h2>
+            <a href="perfil.html" class="back-link">← Voltar</a>
+            📚 Meus <span>Aluguéis</span>
+        </h2>
+        <div id="alugueisList"></div>
+    </main>
+
+    <script>
+        let currentUser = null;
+
+        function loadUser() {
+            const userStr = sessionStorage.getItem('user') || localStorage.getItem('currentUser');
+            if (!userStr) {
+                window.location.href = 'login.html';
+                return null;
+            }
+            currentUser = JSON.parse(userStr);
+            return currentUser;
+        }
+
+        function handleLogout() {
+            sessionStorage.clear();
+            localStorage.removeItem('currentUser');
+            window.location.href = 'login.html';
+        }
+
+        function getAlugueis() {
+            return JSON.parse(localStorage.getItem('adminRentals') || '[]');
+        }
+
+        function showToast(message, type = 'success') {
+            const existing = document.querySelector('.toast');
+            if (existing) existing.remove();
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function formatDate(date) {
+            if (!date) return '—';
+            const d = new Date(date);
+            if (isNaN(d)) return date;
+            return d.toLocaleDateString('pt-BR');
+        }
+
+        function isVencido(dataDevolucao) {
+            if (!dataDevolucao) return false;
+            const hoje = new Date();
+            hoje.setHours(0, 0, 0, 0);
+            const dev = new Date(dataDevolucao);
+            return dev < hoje;
+        }
+
+        function devolverLivro(aluguelId) {
+            if (!confirm('Confirmar devolução deste livro?')) return;
+            const alugueis = getAlugueis();
+            const index = alugueis.findIndex(a => a.id == aluguelId);
+            if (index > -1) {
+                alugueis[index].status = 'devolvido';
+                alugueis[index].dataDevolucaoReal = new Date().toISOString();
+                localStorage.setItem('adminRentals', JSON.stringify(alugueis));
+                showToast('📤 Livro devolvido com sucesso!', 'success');
+                renderAlugueis();
+            }
+        }
+
+        function renderAlugueis() {
+            const container = document.getElementById('alugueisList');
+            const alugueis = getAlugueis();
+            const uid = String(currentUser?.id || '');
+            const meusAlugueis = alugueis.filter(a =>
+                String(a.usuario_id) === uid ||
+                a.cliente === currentUser?.nome ||
+                a.nome_cliente === currentUser?.nome
+            );
+
+            // Atualizar status de vencidos
+            meusAlugueis.forEach(a => {
+                if (a.status === 'ativo' && isVencido(a.dataDevolucaoPrevista || a.data_devolucao_prev)) {
+                    a.status = 'vencido';
+                }
+            });
+
+            if (meusAlugueis.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">📖</div>
+                        <p>O espelho está vazio... Você ainda não alugou nenhum livro.</p>
+                        <a href="livraria.html" class="btn-primary">📚 Explorar livros</a>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = meusAlugueis.map(a => `
+                <div class="aluguel-card">
+                    <div class="aluguel-cover">📚</div>
+                    <div class="aluguel-info">
+                        <div class="aluguel-titulo">${a.titulo || a.livro_titulo || 'Livro'}</div>
+                        <div class="aluguel-autor">${a.autor || a.livro_autor || 'Autor desconhecido'}</div>
+                        <div class="aluguel-datas">
+                            <span>📅 Retirada: ${formatDate(a.dataRetirada || a.data_retirada)}</span>
+                            <span>📅 Devolução: ${formatDate(a.dataDevolucaoPrevista || a.data_devolucao_prev)}</span>
+                            ${(a.dataDevolucaoReal || a.data_devolucao_real) ? `<span>✅ Devolvido: ${formatDate(a.dataDevolucaoReal || a.data_devolucao_real)}</span>` : ''}
+                        </div>
+                        <div>
+                            <span class="aluguel-status status-${a.status}">
+                                ${a.status === 'ativo' ? '📖 Em andamento' : a.status === 'vencido' ? '⚠️ Atrasado' : '✅ Devolvido'}
+                            </span>
+                        </div>
+                        <div class="aluguel-preco">💰 R$ ${Number(a.valorPago || a.valor_pago || a.precoAluguel || 0).toFixed(2)}</div>
+                        ${a.status === 'ativo' || a.status === 'vencido' ?
+                    `<button class="btn-devolver" onclick="devolverLivro(${a.id})">📤 Devolver</button>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!loadUser()) return;
+            renderAlugueis();
+        });
+    </script>
+</body>
+
+</html>

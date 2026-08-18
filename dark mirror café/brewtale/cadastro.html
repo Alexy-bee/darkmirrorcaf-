@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro – Dark Mirror Café</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #1a1410;
+      color: #d4c5b2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Fundo com efeito de espelho decorativo */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(184, 134, 75, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(184, 134, 75, 0.05) 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 100%, rgba(184, 134, 75, 0.06) 0%, transparent 40%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Partículas decorativas */
+    body::after {
+      content: '✦ ✦ ✦ ✦ ✦';
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(184, 134, 75, 0.15);
+      font-size: 1.2rem;
+      letter-spacing: 15px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .cadastro-container {
+      max-width: 480px;
+      width: 100%;
+      background: #241d18;
+      padding: 44px 40px 36px;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      text-align: center;
+      animation: fadeIn 0.8s ease;
+      border: 1px solid #3a2a1e;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Brilho decorativo no topo */
+    .cadastro-container::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #b8864b, transparent);
+      border-radius: 0 0 50% 50%;
+    }
+
+    .logo-container {
+      margin-bottom: 28px;
+    }
+
+    .logo-container .icon {
+      font-size: 3.5rem;
+      display: block;
+      margin-bottom: 8px;
+      color: #b8864b;
+    }
+
+    .logo-container img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 12px;
+      border: 2px solid #3a2a1e;
+      object-fit: cover;
+    }
+
+    .cadastro-container h2 {
+      color: #d4c5b2;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+
+    .cadastro-container h2 .accent {
+      color: #b8864b;
+    }
+
+    .cadastro-container .subtitle {
+      color: #a89886;
+      margin-bottom: 28px;
+      font-size: 0.9rem;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: #a89886;
+      margin-bottom: 6px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group label .icon-label {
+      margin-right: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #3a2a1e;
+      border-radius: 10px;
+      background: #1a1410;
+      font-size: 1rem;
+      color: #d4c5b2;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #b8864b;
+      box-shadow: 0 0 0 4px rgba(184, 134, 75, 0.15);
+      background: #1a1410;
+    }
+
+    .form-group input::placeholder {
+      color: #6b5b4a;
+    }
+
+    .password-strength {
+      font-size: 0.75rem;
+      margin-top: 6px;
+      height: 20px;
+      font-weight: 300;
+    }
+
+    .password-strength.weak {
+      color: #e74c3c;
+    }
+
+    .password-strength.medium {
+      color: #f39c12;
+    }
+
+    .password-strength.strong {
+      color: #2ecc71;
+    }
+
+    .btn-cadastro {
+      width: 100%;
+      padding: 14px;
+      background: #b8864b;
+      color: #1a1410;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-cadastro:hover {
+      background: #d4a06a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(184, 134, 75, 0.3);
+    }
+
+    .btn-cadastro:active {
+      transform: translateY(0);
+    }
+
+    .links {
+      margin-top: 20px;
+      color: #6b5b4a;
+      font-size: 0.9rem;
+      font-weight: 300;
+    }
+
+    .links a {
+      color: #b8864b;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .links a:hover {
+      color: #d4a06a;
+      text-decoration: underline;
+    }
+
+    .divider {
+      margin: 24px 0 18px;
+      text-align: center;
+      position: relative;
+    }
+
+    .divider::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: #3a2a1e;
+    }
+
+    .divider span {
+      background: #241d18;
+      padding: 0 14px;
+      position: relative;
+      color: #6b5b4a;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    #message {
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      display: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    #message.show {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    #message.error {
+      background: rgba(192, 57, 43, 0.15);
+      color: #e74c3c;
+      border: 1px solid rgba(192, 57, 43, 0.3);
+    }
+
+    #message.success {
+      background: rgba(39, 174, 96, 0.15);
+      color: #2ecc71;
+      border: 1px solid rgba(39, 174, 96, 0.3);
+    }
+
+    .back-home {
+      margin-top: 16px;
+      display: inline-block;
+      color: #6b5b4a;
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.3s;
+      font-weight: 300;
+    }
+
+    .back-home:hover {
+      color: #b8864b;
+    }
+
+    .back-home .arrow {
+      margin-right: 6px;
+    }
+
+    /* Checkbox de termos (opcional) */
+    .terms-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 12px 0 4px;
+      text-align: left;
+    }
+
+    .terms-group input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      margin-top: 2px;
+      accent-color: #b8864b;
+      cursor: pointer;
+      background: #1a1410;
+      border: 2px solid #3a2a1e;
+      border-radius: 4px;
+    }
+
+    .terms-group label {
+      font-size: 0.8rem;
+      color: #a89886;
+      font-weight: 300;
+      cursor: pointer;
+    }
+
+    .terms-group label a {
+      color: #b8864b;
+      text-decoration: none;
+    }
+
+    .terms-group label a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .cadastro-container {
+        padding: 32px 24px 28px;
+      }
+
+      .cadastro-container h2 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cadastro-container">
+    <div class="logo-container">
+      <span class="icon"></span>
+      <img src="imagem/espelhodomal.png" alt="Logo" onerror="this.style.display='none'">
+      <h2>Crie sua <span class="accent">Conta</span></h2>
+      <p class="subtitle">Registre-se para refletir seus pedidos</p>
+    </div>
+
+    <div id="message"></div>
+
+    <form id="cadastroForm">
+      <div class="form-group">
+        <label for="nome"><span class="icon-label"></span> Nome Completo</label>
+        <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email"><span class="icon-label"></span> E-mail</label>
+        <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="usuario"><span class="icon-label"></span> Nome de Usuário</label>
+        <input type="text" id="usuario" name="usuario" placeholder="Escolha um nome de usuário" required minlength="3">
+      </div>
+
+      <div class="form-group">
+        <label for="senha"><span class="icon-label"></span> Senha</label>
+        <input type="password" id="senha" name="senha" placeholder="Mínimo 6 caracteres" required minlength="6">
+        <div class="password-strength" id="passwordStrength"></div>
+      </div>
+
+      <div class="terms-group">
+        <input type="checkbox" id="terms" required>
+        <label for="terms">Concordo com os <a href="#">Termos de Uso</a> e <a href="#">Política de
+            Privacidade</a></label>
+      </div>
+
+      <button type="submit" class="btn-cadastro">Cadastrar</button>
+    </form>
+
+    <div class="links">
+      <p>Já tem conta? <a href="login.html">Entre aqui</a></p>
+    </div>
+
+    <div class="divider">
+      <span>✦ Bem-vindo ao espelho ✦</span>
+    </div>
+
+    <a href="home.html" class="back-home"><span class="arrow">←</span> Voltar para a Home</a>
+  </div>
+
+  <script>
+    // ============================================
+    // SISTEMA DE CADASTRO
+    // ============================================
+
+    // Validação de senha em tempo real
+    document.getElementById('senha').addEventListener('input', function (e) {
+      const senha = e.target.value;
+      const strengthEl = document.getElementById('passwordStrength');
+
+      if (senha.length === 0) {
+        strengthEl.textContent = '';
+        strengthEl.className = 'password-strength';
+        return;
+      }
+
+      let strength = 0;
+      if (senha.length >= 6) strength++;
+      if (senha.length >= 8) strength++;
+      if (/[A-Z]/.test(senha)) strength++;
+      if (/[0-9]/.test(senha)) strength++;
+      if (/[^A-Za-z0-9]/.test(senha)) strength++;
+
+      if (strength <= 2) {
+        strengthEl.textContent = '⚠️ Senha fraca';
+        strengthEl.className = 'password-strength weak';
+      } else if (strength <= 3) {
+        strengthEl.textContent = '✓ Senha média';
+        strengthEl.className = 'password-strength medium';
+      } else {
+        strengthEl.textContent = '✓✓ Senha forte';
+        strengthEl.className = 'password-strength strong';
+      }
+    });
+
+    function showMessage(text, type) {
+      const msg = document.getElementById('message');
+      msg.textContent = text;
+      msg.className = 'show ' + type;
+
+      if (type === 'success') {
+        setTimeout(() => {
+          msg.classList.remove('show');
+        }, 4000);
+      }
+    }
+
+    function hideMessage() {
+      const msg = document.getElementById('message');
+      msg.className = '';
+      msg.textContent = '';
+    }
+
+    // Submissão do formulário
+    document.getElementById('cadastroForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      hideMessage();
+
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const usuario = document.getElementById('usuario').value.trim();
+      const senha = document.getElementById('senha').value;
+      const terms = document.getElementById('terms').checked;
+
+      if (!nome || !email || !usuario || !senha) {
+        showMessage('Preencha todos os campos.', 'error');
+        return;
+      }
+
+      if (senha.length < 6) {
+        showMessage('A senha deve ter no mínimo 6 caracteres.', 'error');
+        return;
+      }
+
+      if (!terms) {
+        showMessage('Você precisa aceitar os termos para continuar.', 'error');
+        return;
+      }
+
+      // Verifica se usuário já existe
+      const users = JSON.parse(localStorage.getItem('brewtale_users') || '[]');
+      if (users.some(u => u.usuario.toLowerCase() === usuario.toLowerCase())) {
+        showMessage('Nome de usuário já está em uso.', 'error');
+        return;
+      }
+      if (users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+        showMessage('Este e-mail já está cadastrado.', 'error');
+        return;
+      }
+
+      // Cria novo usuário
+      const newUser = {
+        id: Date.now(),
+        nome: nome,
+        email: email,
+        usuario: usuario,
+        senha: senha,
+        role: 'cliente',
+        avatar: '👤',
+        dataCriacao: new Date().toISOString()
+      };
+
+      users.push(newUser);
+      localStorage.setItem('brewtale_users', JSON.stringify(users));
+
+      // Salva sessão
+      const sessionUser = {
+        id: newUser.id,
+        nome: newUser.nome,
+        email: newUser.email,
+        role: newUser.role,
+        avatar: newUser.avatar,
+        logado: true
+      };
+      sessionStorage.setItem('user', JSON.stringify(sessionUser));
+      localStorage.setItem('currentUser', JSON.stringify(sessionUser));
+
+      showMessage('Cadastro realizado com sucesso! Redirecionando...', 'success');
+
+      setTimeout(() => {
+        window.location.href = 'home.html';
+      }, 1500);
+    });
+
+    // Limpa mensagem ao digitar
+    document.querySelectorAll('input').forEach(input => {
+      input.addEventListener('input', hideMessage);
+    });
+
+    // Verifica se já está logado
+    function checkSession() {
+      try {
+        const user = sessionStorage.getItem('user') || localStorage.getItem('currentUser');
+        if (user) {
+          const parsed = JSON.parse(user);
+          if (parsed.logado) {
+            window.location.href = 'home.html';
+          }
+        }
+      } catch (e) { }
+    }
+
+    // Inicialização
+    document.addEventListener('DOMContentLoaded', checkSession);
+  </script>
+</body>
+
+</html>

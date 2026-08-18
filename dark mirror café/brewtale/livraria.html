@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Livraria – Dark Mirror Café</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #1a1410;
+      color: #d4c5b2;
+      min-height: 100vh;
+    }
+
+    /* HEADER — mesmo estilo das outras páginas */
+    .uv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(26, 20, 16, 0.95);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      padding: 12px 28px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #4a2f1f;
+      flex-wrap: wrap;
+    }
+
+    .uv-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-header {
+      height: 60px;
+      border-radius: 8px;
+    }
+
+    .uv-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: #d4c5b2;
+      letter-spacing: 1px;
+    }
+
+    .accent {
+      color: #b8864b;
+    }
+
+    .uv-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .uv-nav a {
+      text-decoration: none;
+      color: #c4b5a2;
+      font-weight: 400;
+      transition: color 0.3s ease;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    .uv-nav a:hover,
+    .uv-nav a.active {
+      color: #b8864b;
+      font-weight: 500;
+    }
+
+    .uv-nav button {
+      background: #b8864b;
+      color: #1a1410;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .uv-nav button:hover {
+      background: #d4a06a;
+      transform: scale(1.03);
+    }
+
+    /* MAIN */
+    main {
+      display: flex;
+      max-width: 1600px;
+      margin: 40px auto;
+      padding: 0 24px;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1000px) {
+      main {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    /* ÁREA DOS LIVROS */
+    .livros-area {
+      flex: 1.8;
+      background: #241d18;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      padding: 28px;
+      border: 1px solid #3a2a1e;
+      animation: fadeIn 0.7s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .livros-area h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #d4c5b2;
+      letter-spacing: 1px;
+    }
+
+    .livros-area h2 span {
+      color: #b8864b;
+    }
+
+    /* CATEGORIAS TABS */
+    .categorias-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      justify-content: center;
+    }
+
+    .categorias-tabs button {
+      background: #2a201a;
+      border: 1px solid #4a2f1f;
+      padding: 8px 20px;
+      border-radius: 30px;
+      color: #a89886;
+      cursor: pointer;
+      font-weight: 400;
+      transition: all 0.3s;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+    }
+
+    .categorias-tabs button.active,
+    .categorias-tabs button:hover {
+      background: #b8864b;
+      color: #1a1410;
+      border-color: #b8864b;
+      font-weight: 600;
+    }
+
+    /* FILTER BAR */
+    .filter-bar {
+      margin-bottom: 24px;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 10px;
+      max-width: 450px;
+      margin: 0 auto;
+    }
+
+    .search-box input {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1.5px solid #3a2a1e;
+      background: #1a1410;
+      color: #d4c5b2;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      transition: border-color 0.3s;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: #b8864b;
+    }
+
+    .search-box input::placeholder {
+      color: #6b5b4a;
+    }
+
+    .search-box button {
+      padding: 12px 24px;
+      background: #b8864b;
+      color: #1a1410;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .search-box button:hover {
+      background: #d4a06a;
+      transform: scale(1.03);
+    }
+
+    /* BOOKS GRID */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 24px;
+    }
+
+    .book-card {
+      background: #1a1410;
+      border-radius: 16px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      text-align: center;
+      padding: 14px;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+      border: 1px solid #2a1e16;
+    }
+
+    .book-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+      border-color: #b8864b;
+    }
+
+    .book-cover {
+      height: 240px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #2a201a, #1a1410);
+    }
+
+    .book-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+      display: block;
+    }
+
+    .book-card:hover .book-cover img {
+      transform: scale(1.05);
+    }
+
+    .book-category {
+      font-size: 0.7rem;
+      color: #b8864b;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .book-info h3 {
+      font-size: 1rem;
+      color: #d4c5b2;
+      margin-bottom: 6px;
+      min-height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+    }
+
+    .book-info p {
+      font-size: 0.85rem;
+      color: #a89886;
+      margin: 3px 0;
+      font-weight: 300;
+    }
+
+    .book-info .price {
+      color: #b8864b;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 8px 0;
+    }
+
+    .book-info .btn {
+      margin-top: 10px;
+      padding: 8px 14px;
+      background: #b8864b;
+      color: #1a1410;
+      border-radius: 8px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      font-size: 0.85rem;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s;
+    }
+
+    .book-info .btn:hover {
+      background: #d4a06a;
+      transform: scale(1.02);
+    }
+
+    /* CARRINHO */
+    .carrinho {
+      flex: 0.8;
+      background: #241d18;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      padding: 24px;
+      position: sticky;
+      top: 90px;
+      height: fit-content;
+      max-height: calc(100vh - 110px);
+      overflow-y: auto;
+      border: 1px solid #3a2a1e;
+    }
+
+    .carrinho::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .carrinho::-webkit-scrollbar-track {
+      background: #1a1410;
+    }
+
+    .carrinho::-webkit-scrollbar-thumb {
+      background: #b8864b;
+      border-radius: 4px;
+    }
+
+    .carrinho h3 {
+      font-family: 'Playfair Display', serif;
+      color: #d4c5b2;
+      margin-bottom: 14px;
+      font-size: 1.4rem;
+    }
+
+    .carrinho h3 span {
+      color: #b8864b;
+      font-size: 1rem;
+    }
+
+    .cart-items {
+      max-height: 300px;
+      overflow-y: auto;
+      margin-bottom: 16px;
+    }
+
+    .cart-items::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .cart-items::-webkit-scrollbar-track {
+      background: #1a1410;
+    }
+
+    .cart-items::-webkit-scrollbar-thumb {
+      background: #b8864b;
+      border-radius: 4px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding: 10px;
+      background: #1a1410;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      border: 1px solid #2a1e16;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-name {
+      font-weight: 500;
+      color: #d4c5b2;
+      font-size: 0.85rem;
+    }
+
+    .cart-item-price {
+      color: #a89886;
+      font-size: 0.8rem;
+    }
+
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cart-item-controls span {
+      color: #d4c5b2;
+      font-size: 0.8rem;
+      font-weight: 500;
+      min-width: 50px;
+      text-align: right;
+    }
+
+    .cart-item-controls button {
+      background: #b8864b;
+      color: #1a1410;
+      border: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .cart-item-controls button:hover {
+      background: #d4a06a;
+      transform: scale(1.1);
+    }
+
+    .cart-item-controls .remove {
+      background: #8b2f2f;
+      color: #fff;
+    }
+
+    .cart-item-controls .remove:hover {
+      background: #a93226;
+    }
+
+    .cart-total {
+      border-top: 2px solid #4a2f1f;
+      padding-top: 12px;
+      margin-top: 12px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #b8864b;
+      text-align: right;
+    }
+
+    .carrinho label {
+      display: block;
+      font-size: 0.85rem;
+      margin-top: 12px;
+      color: #a89886;
+    }
+
+    .carrinho input,
+    .carrinho select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #3a2a1e;
+      background: #1a1410;
+      color: #d4c5b2;
+      margin-top: 4px;
+      font-family: 'Poppins', sans-serif;
+      transition: border-color 0.3s;
+    }
+
+    .carrinho input:focus,
+    .carrinho select:focus {
+      outline: none;
+      border-color: #b8864b;
+    }
+
+    .carrinho input::placeholder {
+      color: #6b5b4a;
+    }
+
+    .carrinho select option {
+      background: #1a1410;
+      color: #d4c5b2;
+    }
+
+    .btns {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btns button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s;
+    }
+
+    .primary {
+      background: #b8864b;
+      border: none;
+      color: #1a1410;
+    }
+
+    .primary:hover {
+      background: #d4a06a;
+      transform: scale(1.02);
+    }
+
+    .ghost {
+      background: transparent;
+      border: 2px solid #b8864b;
+      color: #b8864b;
+    }
+
+    .ghost:hover {
+      background: #4a2f1f;
+      transform: scale(1.02);
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 20px;
+      color: #6b5b4a;
+      font-size: 0.9rem;
+      font-weight: 300;
+    }
+
+    /* MODAL */
+    #bookModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(6px);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+
+    .modal-content {
+      background: #241d18;
+      border-radius: 20px;
+      padding: 32px;
+      max-width: 720px;
+      width: 92%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+      animation: popUp 0.35s ease;
+      border: 1px solid #3a2a1e;
+    }
+
+    .modal-content::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .modal-content::-webkit-scrollbar-track {
+      background: #1a1410;
+    }
+
+    .modal-content::-webkit-scrollbar-thumb {
+      background: #b8864b;
+      border-radius: 4px;
+    }
+
+    @keyframes popUp {
+      from {
+        transform: scale(0.9);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      gap: 15px;
+    }
+
+    .modal-header h3 {
+      color: #d4c5b2;
+      flex: 1;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      font-size: 32px;
+      color: #a89886;
+      cursor: pointer;
+      line-height: 1;
+      transition: color 0.3s;
+    }
+
+    .close-btn:hover {
+      color: #b8864b;
+    }
+
+    .modal-body {
+      clear: both;
+    }
+
+    .modal-book-image {
+      width: 180px;
+      float: left;
+      margin-right: 20px;
+      margin-bottom: 15px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-body p {
+      color: #a89886;
+      margin-bottom: 10px;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .modal-body strong {
+      color: #d4c5b2;
+      font-weight: 500;
+    }
+
+    .frase-destaque {
+      font-style: italic;
+      color: #b8864b;
+      font-size: 1.05rem;
+      margin: 15px 0;
+      padding: 12px 16px;
+      background: #1a1410;
+      border-left: 4px solid #b8864b;
+      border-radius: 5px;
+    }
+
+    .modal-actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      clear: both;
+    }
+
+    .modal-actions button {
+      flex: 1;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1rem;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s;
+    }
+
+    .btn-comprar {
+      background: #b8864b;
+      color: #1a1410;
+      border: none;
+    }
+
+    .btn-comprar:hover {
+      background: #d4a06a;
+      transform: scale(1.02);
+    }
+
+    .btn-alugar {
+      background: transparent;
+      color: #b8864b;
+      border: 2px solid #b8864b;
+    }
+
+    .btn-alugar:hover {
+      background: #4a2f1f;
+      transform: scale(1.02);
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #27ae60;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 10px;
+      z-index: 9999;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 700px) {
+      .uv-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+
+      .uv-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .uv-title {
+        font-size: 1.3rem;
+      }
+
+      .modal-book-image {
+        float: none;
+        display: block;
+        margin: 0 auto 15px;
+        width: 150px;
+      }
+
+      .search-box {
+        max-width: 100%;
+        flex-direction: column;
+      }
+
+      .books-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      }
+
+      .livros-area {
+        padding: 16px;
+      }
+
+      .carrinho {
+        position: relative;
+        top: 0;
+        max-height: none;
+      }
+
+      .categorias-tabs {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="uv-header">
+    <div class="uv-left">
+      <img src="imagem/espelhodomal.png" alt="Logo" class="logo-header" onerror="this.style.display='none'">
+      <h1 class="uv-title"><span class="accent">Dark</span> Mirror Café</h1>
+    </div>
+    <nav class="uv-nav">
+      <a href="home.html">Home</a>
+      <a href="cafeteria.html">Cafeteria</a>
+      <a href="livraria.html" class="active">Livraria</a>
+      <a href="characters.html">Personagens</a>
+      <a href="loja.html">Loja</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="game.html">Jogo</a>
+      <a href="contato.html">Contato</a>
+      <a href="perfil.html">Perfil</a>
+      <button onclick="handleLogout()">Sair</button>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <section class="livros-area">
+      <h2><span>✦</span> Livraria Encantada <span>✦</span></h2>
+      <div class="categorias-tabs" id="categoriasTabs"></div>
+      <div class="filter-bar">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Buscar por título ou autor...">
+          <button onclick="buscarLivros()">Buscar</button>
+        </div>
+      </div>
+      <div class="books-grid" id="booksGrid"></div>
+    </section>
+
+    <aside class="carrinho">
+      <h3><center>Carrinho</center><span id="cartCount"></span></h3>
+      <div class="cart-items" id="cartItems">
+        <div class="empty-cart">O espelho está vazio...</div>
+      </div>
+      <label> Endereço de Entrega
+        <input id="cartAddress" placeholder="Rua, número, bairro">
+      </label>
+      <label> Tipo de Entrega
+        <select id="cartDelivery">
+          <option value="delivery">Delivery</option>
+          <option value="pickup">Retirar na loja</option>
+        </select>
+      </label>
+      <label> Pagamento
+        <select id="cartPayment">
+          <option value="Pix">Pix</option>
+          <option value="Cartão">Cartão</option>
+          <option value="Dinheiro">Dinheiro</option>
+        </select>
+      </label>
+      <div class="btns">
+        <button class="primary" onclick="checkoutLivros()"> Finalizar</button>
+        <button class="ghost" onclick="clearCartLivros()"> Limpar</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- MODAL -->
+  <div id="bookModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="bookTitle">Título</h3>
+        <button class="close-btn" onclick="fecharModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <img id="bookImage" class="modal-book-image" src="" alt="Capa">
+        <p><strong> Autor:</strong> <span id="bookAuthor"></span></p>
+        <p><strong> Tipo:</strong> <span id="bookType"></span></p>
+        <div class="frase-destaque" id="bookFrase"></div>
+        <p id="bookDesc"></p>
+        <p><strong> Preço:</strong> <span style="color:#b8864b;font-size:1.2rem;font-weight:700;">R$ <span
+              id="bookPrice"></span></span></p>
+        <p><strong>Aluguel:</strong> R$ <span id="bookRent"></span> / 7 dias</p>
+        <p id="bookStock"></p>
+        <div class="modal-actions">
+          <button class="btn-comprar" onclick="comprarLivroCart()">Adicionar ao Carrinho</button>
+          <button class="btn-alugar" onclick="alugarLivro()">Alugar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================
+    // DADOS PADRÃO (FALLBACK - usado apenas se localStorage estiver vazio)
+    // ============================================
+    const LIVROS_PADRAO = [
+      { id: 1, titulo: 'Orgulho e Preconceito', autor: 'Jane Austen', categoria: 'romance', tipo: 'Romance clássico', preco_venda: 14.90, preco_aluguel: 5.00, descricao: 'Um dos maiores romances da literatura inglesa, que explora temas de orgulho, preconceito e amor verdadeiro na sociedade do século XIX.', frase_curta: '"Quando o orgulho e o preconceito se encontram, nasce o amor."', imagem: 'https://m.media-amazon.com/images/I/719esIW3D7L._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 2, titulo: 'A Culpa é das Estrelas', autor: 'John Green', categoria: 'romance', tipo: 'Romance jovem adulto', preco_venda: 24.99, preco_aluguel: 8.00, descricao: 'A história emocionante de Hazel e Augustus, dois adolescentes que se conhecem em um grupo de apoio para pacientes com câncer.', frase_curta: '"Um amor intenso que desafia o tempo e a dor."', imagem: 'https://m.media-amazon.com/images/I/811ivBP1rsL._UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 3, titulo: 'O Pequeno Príncipe', autor: 'Antoine de Saint-Exupéry', categoria: 'fantasia', tipo: 'Fábula / Filosófico', preco_venda: 64.90, preco_aluguel: 20.00, descricao: 'Uma fábula poética sobre amor, amizade e a busca pelo sentido da vida através dos olhos de um pequeno príncipe.', frase_curta: '"O essencial é invisível aos olhos."', imagem: 'https://upload.wikimedia.org/wikipedia/pt/4/47/O-pequeno-pr%C3%ADncipe.jpg', estoque: 50, disponivel: true },
+      { id: 4, titulo: 'Divergente', autor: 'Veronica Roth', categoria: 'fantasia', tipo: 'Ficção científica / Distopia', preco_venda: 78.32, preco_aluguel: 25.00, descricao: 'Em um futuro distópico, Beatrice deve escolher entre permanecer com sua família ou ser quem ela realmente é.', frase_curta: '"Ela não pertence a nenhuma facção — e isso a torna perigosa."', imagem: 'https://m.media-amazon.com/images/I/81MyH0x3VYL._UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 5, titulo: 'A Rainha Vermelha', autor: 'Victoria Aveyard', categoria: 'fantasia', tipo: 'Fantasia / Distopia', preco_venda: 101.84, preco_aluguel: 30.00, descricao: 'Mare Barrow descobre que possui um poder mortal que pode mudar o equilíbrio de um mundo dividido pela cor do sangue.', frase_curta: '"Sangue prateado ou vermelho — o poder decide quem sobrevive."', imagem: 'https://m.media-amazon.com/images/I/718rKQisF7L._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 6, titulo: 'O Ladrão de Raios', autor: 'Rick Riordan', categoria: 'fantasia', tipo: 'Fantasia / Mitologia grega', preco_venda: 24.90, preco_aluguel: 8.00, descricao: 'Percy Jackson descobre que é filho de Poseidon e precisa impedir uma guerra entre os deuses do Olimpo.', frase_curta: '"Um semideus descobre seu destino e precisa salvar o Olimpo."', imagem: 'https://m.media-amazon.com/images/I/61JenSx3wKL._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 7, titulo: 'O Mar de Monstros', autor: 'Rick Riordan', categoria: 'fantasia', tipo: 'Fantasia / Mitologia grega', preco_venda: 59.90, preco_aluguel: 18.00, descricao: 'Percy e seus amigos embarcam em uma jornada perigosa pelo Mar de Monstros para salvar o Acampamento Meio-Sangue.', frase_curta: '"O mar guarda mais perigos do que qualquer monstro."', imagem: 'https://upload.wikimedia.org/wikipedia/pt/f/ff/O_Mar_de_Monstros.jpg', estoque: 50, disponivel: true },
+      { id: 8, titulo: 'A Maldição do Titã', autor: 'Rick Riordan', categoria: 'fantasia', tipo: 'Fantasia / Mitologia grega', preco_venda: 59.90, preco_aluguel: 18.00, descricao: 'Os heróis enfrentam a profecia e lutam contra o despertar dos Titãs.', frase_curta: '"O dever de um herói pode custar a própria vida."', imagem: 'https://m.media-amazon.com/images/I/71ps3x0cJ9L._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 9, titulo: 'A Batalha do Labirinto', autor: 'Rick Riordan', categoria: 'fantasia', tipo: 'Fantasia / Mitologia grega', preco_venda: 59.90, preco_aluguel: 18.00, descricao: 'Percy deve navegar pelo labirinto de Dédalo para impedir uma invasão ao acampamento.', frase_curta: '"O labirinto cresce e ameaça engolir o mundo dos deuses."', imagem: 'https://m.media-amazon.com/images/I/A12XRUTsLbL._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 10, titulo: 'O Último Olimpiano', autor: 'Rick Riordan', categoria: 'fantasia', tipo: 'Fantasia / Mitologia grega', preco_venda: 59.90, preco_aluguel: 18.00, descricao: 'A batalha final entre os semideuses e as forças de Cronos pelo destino do Olimpo.', frase_curta: '"A batalha final decidirá o destino do Olimpo."', imagem: 'https://m.media-amazon.com/images/I/61Yjvfi0obL._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 11, titulo: 'Harry Potter e a Pedra Filosofal', autor: 'J.K. Rowling', categoria: 'fantasia', tipo: 'Fantasia juvenil', preco_venda: 38.00, preco_aluguel: 12.00, descricao: 'Harry Potter descobre que é um bruxo no seu 11º aniversário e entra para a Escola de Magia e Bruxaria de Hogwarts.', frase_curta: '"Um menino descobre que é um bruxo e encontra seu destino."', imagem: 'https://m.media-amazon.com/images/I/61jgm6ooXzL.jpg', estoque: 50, disponivel: true },
+      { id: 12, titulo: 'Harry Potter e a Câmara Secreta', autor: 'J.K. Rowling', categoria: 'fantasia', tipo: 'Fantasia juvenil', preco_venda: 54.99, preco_aluguel: 17.00, descricao: 'Harry retorna a Hogwarts e enfrenta um mistério mortal escondido nas profundezas do castelo.', frase_curta: '"O perigo ronda Hogwarts, e um segredo mortal é revelado."', imagem: 'https://m.media-amazon.com/images/I/71NsVQ5MlwL._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 13, titulo: 'Harry Potter e o Prisioneiro de Azkaban', autor: 'J.K. Rowling', categoria: 'fantasia', tipo: 'Fantasia juvenil', preco_venda: 51.18, preco_aluguel: 16.00, descricao: 'Um perigoso prisioneiro escapa de Azkaban e pode estar caçando Harry Potter.', frase_curta: '"Um fugitivo perigoso e um passado sombrio se cruzam."', imagem: 'https://m.media-amazon.com/images/I/81QnqHwRiUL._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 14, titulo: 'Harry Potter e o Cálice de Fogo', autor: 'J.K. Rowling', categoria: 'fantasia', tipo: 'Fantasia juvenil', preco_venda: 76.98, preco_aluguel: 24.00, descricao: 'Harry é misteriosamente escolhido para competir no perigoso Torneio Tribruxo.', frase_curta: '"Três escolas, um torneio mortal e uma profecia em jogo."', imagem: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDazICD8Bh2Dt31lh5bfpEER9jDoZPfkHy7w&s', estoque: 50, disponivel: true },
+      { id: 15, titulo: 'Harry Potter e a Ordem da Fênix', autor: 'J.K. Rowling', categoria: 'fantasia', tipo: 'Fantasia juvenil', preco_venda: 98.91, preco_aluguel: 30.00, descricao: 'Harry e seus amigos formam uma resistência secreta contra o retorno de Voldemort.', frase_curta: '"A resistência se ergue contra as trevas."', imagem: 'https://m.media-amazon.com/images/I/81RI+iGwPGL.jpg', estoque: 50, disponivel: true },
+      { id: 16, titulo: 'Harry Potter e o Enigma do Príncipe', autor: 'J.K. Rowling', categoria: 'fantasia', tipo: 'Fantasia juvenil', preco_venda: 57.30, preco_aluguel: 18.00, descricao: 'Harry descobre os segredos do passado de Voldemort enquanto a guerra se aproxima.', frase_curta: '"Amizade, amor e sacrifício em tempos sombrios."', imagem: 'https://m.media-amazon.com/images/I/81-jvnt+hgL._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 17, titulo: 'Harry Potter e as Relíquias da Morte', autor: 'J.K. Rowling', categoria: 'fantasia', tipo: 'Fantasia juvenil', preco_venda: 46.00, preco_aluguel: 15.00, descricao: 'A batalha final entre Harry Potter e Lord Voldemort pelo destino do mundo bruxo.', frase_curta: '"O fim da jornada e o confronto final com o mal."', imagem: 'https://m.media-amazon.com/images/I/81rvO7xcJOL.jpg', estoque: 50, disponivel: true },
+      { id: 18, titulo: 'A Seleção', autor: 'Kiera Cass', categoria: 'romance', tipo: 'Distopia / Romance YA', preco_venda: 45.45, preco_aluguel: 14.00, descricao: 'America Singer participa de uma competição para conquistar o coração do Príncipe Maxon.', frase_curta: '"Uma competição real onde o coração é o prêmio."', imagem: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkLAWYQcT8dVM-fblGfFEkQ_D7jIPoZqo8lQ&s', estoque: 50, disponivel: true },
+      { id: 19, titulo: 'Six of Crows', autor: 'Leigh Bardugo', categoria: 'fantasia', tipo: 'Fantasia / Aventura YA', preco_venda: 130.32, preco_aluguel: 40.00, descricao: 'Seis criminosos improváveis se unem para realizar o roubo impossível que pode mudar suas vidas.', frase_curta: '"Seis criminosos, um golpe impossível e altos riscos."', imagem: 'https://m.media-amazon.com/images/I/91v7vX+P9SL._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 20, titulo: 'O Príncipe Cruel', autor: 'Holly Black', categoria: 'fantasia', tipo: 'Fantasia sombria / YA', preco_venda: 59.90, preco_aluguel: 18.00, descricao: 'Jude, uma mortal, deve navegar pela corte das fadas onde traição e intriga são comuns.', frase_curta: '"Entre humanos e fadas, o poder é a maior tentação."', imagem: 'https://m.media-amazon.com/images/I/81FH6q0EqYS._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 21, titulo: 'Eleanor & Park', autor: 'Rainbow Rowell', categoria: 'romance', tipo: 'Romance contemporâneo / YA', preco_venda: 49.90, preco_aluguel: 15.00, descricao: 'Dois adolescentes marginalizados encontram amor e conexão em meio às dificuldades da vida.', frase_curta: '"Primeiro amor, música e coragem para ser diferente."', imagem: 'https://m.media-amazon.com/images/I/51-ki8g+Q0L._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 22, titulo: 'A Corrida do Labirinto', autor: 'James Dashner', categoria: 'suspense', tipo: 'Distopia / Aventura', preco_venda: 59.90, preco_aluguel: 18.00, descricao: 'Thomas acorda em um elevador sem memória, cercado por um labirinto mortal que muda todas as noites.', frase_curta: '"Acordar sem memória foi só o começo."', imagem: 'https://m.media-amazon.com/images/I/61Bmp42GxZL._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 23, titulo: 'Procurando Alaska', autor: 'John Green', categoria: 'romance', tipo: 'Drama / Romance YA', preco_venda: 39.90, preco_aluguel: 12.00, descricao: 'Miles conhece Alaska Young e sua vida muda para sempre em um internato no Alabama.', frase_curta: '"Amizade, perdas e o mistério da vida."', imagem: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTozPXlmQ70x5E76u4IRhWYrlIXPhYGj6U48w&s', estoque: 50, disponivel: true },
+      { id: 24, titulo: 'Treze Razões Pelas Quais', autor: 'Jay Asher', categoria: 'suspense', tipo: 'Drama psicológico / YA', preco_venda: 44.90, preco_aluguel: 14.00, descricao: 'Clay Jensen recebe uma caixa misteriosa contendo gravações de Hannah Baker explicando por que tirou sua vida.', frase_curta: '"Cada fita revela um motivo — e uma verdade dolorosa."', imagem: 'https://m.media-amazon.com/images/I/91XE1NjuDeL._UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 25, titulo: 'O Orfanato da Srta. Peregrine', autor: 'Ransom Riggs', categoria: 'fantasia', tipo: 'Fantasia / Mistério YA', preco_venda: 69.90, preco_aluguel: 22.00, descricao: 'Jacob descobre um orfanato em ruínas habitado por crianças peculiares com habilidades extraordinárias.', frase_curta: '"Fotos antigas e crianças com dons extraordinários."', imagem: 'https://m.media-amazon.com/images/I/81UsH2q8WqL._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 26, titulo: 'Sempre em Frente (Carry On)', autor: 'Rainbow Rowell', categoria: 'fantasia', tipo: 'Fantasia / Romance YA', preco_venda: 59.90, preco_aluguel: 18.00, descricao: 'Simon Snow deve salvar o mundo mágico enquanto lida com seus sentimentos por seu rival Baz.', frase_curta: '"Feitiços, destino e amor em uma escola mágica."', imagem: 'https://m.media-amazon.com/images/I/91-5ZgD4WNL._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 27, titulo: 'Um Milhão de Finais Felizes', autor: 'Vitor Martins', categoria: 'romance', tipo: 'Romance contemporâneo / YA brasileiro', preco_venda: 39.90, preco_aluguel: 12.00, descricao: 'Jonas escreve fanfics românticas e descobre que o amor da vida real pode ser melhor que a ficção.', frase_curta: '"O amor pode ser o final feliz que ele sempre quis escrever."', imagem: 'https://m.media-amazon.com/images/I/919V+3y46KL._UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 28, titulo: 'Antes de Dezembro', autor: 'Joana Marcus', categoria: 'romance', tipo: 'Romance jovem adulto', preco_venda: 49.90, preco_aluguel: 15.00, descricao: 'Emma conhece um garoto misterioso que pode mudar sua vida antes do fim do ano.', frase_curta: '"Um novo amor inesperado muda tudo."', imagem: 'https://m.media-amazon.com/images/I/51WHuc28tpL._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 29, titulo: 'Céu Sem Estrelas', autor: 'Iris Figueiredo', categoria: 'romance', tipo: 'Romance jovem adulto brasileiro', preco_venda: 44.90, preco_aluguel: 14.00, descricao: 'A história tocante de superação e amor em meio às dificuldades da vida.', frase_curta: '"Entre o amor e a dor, há um universo inteiro a descobrir."', imagem: 'https://m.media-amazon.com/images/I/81UFVuz8LDL._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 30, titulo: 'A Elite', autor: 'Kiera Cass', categoria: 'romance', tipo: 'Distopia / Romance YA', preco_venda: 45.45, preco_aluguel: 14.00, descricao: 'America continua na competição, dividida entre seus sentimentos por Maxon e seu ex-namorado Aspen.', frase_curta: '"Uma competição real onde o coração é o prêmio."', imagem: 'https://m.media-amazon.com/images/I/91ILPH1tDSL.jpg', estoque: 50, disponivel: true },
+      { id: 31, titulo: 'A Escolha', autor: 'Kiera Cass', categoria: 'romance', tipo: 'Distopia / Romance YA', preco_venda: 45.45, preco_aluguel: 14.00, descricao: 'O clímax da competição: ameaças rebeldes crescem e America precisa lutar pelo futuro que deseja.', frase_curta: '"Uma competição real onde o coração é o prêmio."', imagem: 'https://m.media-amazon.com/images/I/81htmSSRhXL._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 32, titulo: 'A Herdeira', autor: 'Kiera Cass', categoria: 'romance', tipo: 'Distopia / Romance YA', preco_venda: 45.45, preco_aluguel: 14.00, descricao: 'A princesa Eadlyn é obrigada a realizar sua própria Seleção para encontrar um marido e conter a instabilidade em Illéa.', frase_curta: '"Uma competição real onde o coração é o prêmio."', imagem: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBTQSTHOZUZKB6LcnzIABBsqqnan-meQNxkA&s', estoque: 50, disponivel: true },
+      { id: 33, titulo: 'Felizes Para Sempre', autor: 'Kiera Cass', categoria: 'romance', tipo: 'Distopia / Romance YA', preco_venda: 45.45, preco_aluguel: 14.00, descricao: 'Quatro novelas inéditas contadas pelos pontos de vista de Maxon, Amberly, Aspen e Celeste.', frase_curta: '"Uma nova visão vinda de outros personagens."', imagem: 'https://m.media-amazon.com/images/I/91lx3pbKyKL._UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 34, titulo: 'A Coroa', autor: 'Kiera Cass', categoria: 'romance', tipo: 'Distopia / Romance YA', preco_venda: 45.45, preco_aluguel: 14.00, descricao: 'Eadlyn enfrenta o desafio de equilibrar as responsabilidades de futura rainha e as emoções despertadas pela competição.', frase_curta: '"Uma competição real onde o coração é o prêmio."', imagem: 'https://m.media-amazon.com/images/I/81RWJslDdDL.jpg', estoque: 50, disponivel: true },
+      { id: 35, titulo: 'The Modern Faerie Tales', autor: 'Holly Black', categoria: 'fantasia', tipo: 'Fantasia sombria / YA', preco_venda: 59.90, preco_aluguel: 18.00, descricao: 'Kaye e Valerie são arrastadas para o mundo traiçoeiro das fadas, onde a magia é perigosa e os reinos rivais lutam por poder.', frase_curta: '"Entre humanos e fadas, o poder é a maior tentação."', imagem: 'https://m.media-amazon.com/images/I/81rGV9KB86L._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 36, titulo: 'The Darkest Part of the Forest', autor: 'Holly Black', categoria: 'fantasia', tipo: 'Fantasia sombria / YA', preco_venda: 59.90, preco_aluguel: 18.00, descricao: 'Hazel e Ben vivem em uma cidade onde humanos e fadas convivem, até que um garoto de chifres desperta de um caixão de vidro.', frase_curta: '"Entre humanos e fadas, o poder é a maior tentação."', imagem: 'https://m.media-amazon.com/images/I/91YGu37igiL._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 37, titulo: 'The Lost Sisters', autor: 'Holly Black', categoria: 'fantasia', tipo: 'Fantasia sombria / YA', preco_venda: 59.90, preco_aluguel: 18.00, descricao: 'Uma carta de Taryn para Jude revelando sua perspectiva sobre os acontecimentos e o relacionamento com Locke.', frase_curta: '"Entre humanos e fadas, o poder é a maior tentação."', imagem: 'https://m.media-amazon.com/images/I/91p6DutKwZL._UF894,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 38, titulo: 'O Rei Perverso', autor: 'Holly Black', categoria: 'fantasia', tipo: 'Fantasia sombria / YA', preco_venda: 59.90, preco_aluguel: 18.00, descricao: 'Jude manipula o Rei Cardan para proteger seu irmão Oak, em uma relação intensa e perigosa entre os dois.', frase_curta: '"Entre humanos e fadas, o poder é a maior tentação."', imagem: 'https://m.media-amazon.com/images/I/91N9kjbqxWS.jpg', estoque: 50, disponivel: true },
+      { id: 39, titulo: 'The Queen of Nothing', autor: 'Holly Black', categoria: 'fantasia', tipo: 'Fantasia sombria / YA', preco_venda: 59.90, preco_aluguel: 18.00, descricao: 'Após ser exilada por Cardan, Jude precisa voltar a Elfhame para salvar Taryn e enfrentar uma perigosa maldição.', frase_curta: '"Entre humanos e fadas, o poder é a maior tentação."', imagem: 'https://m.media-amazon.com/images/I/718ZAnHUCKL._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 40, titulo: 'Venha o que vier', autor: 'Rainbow Rowell', categoria: 'fantasia', tipo: 'Fantasia / Romance YA', preco_venda: 59.90, preco_aluguel: 18.00, descricao: 'Simon, Baz, Penelope e Agatha tentam seguir em frente após eventos traumáticos, lidando com questionamentos pessoais e o futuro.', frase_curta: '"Feitiços, destino e amor em uma escola mágica."', imagem: 'https://cdl-static.s3-sa-east-1.amazonaws.com/covers/gg/9788555341601/venha-o-que-vier.jpg', estoque: 50, disponivel: true },
+      { id: 41, titulo: 'O Filho Rebelde', autor: 'Rainbow Rowell', categoria: 'fantasia', tipo: 'Fantasia / Romance YA', preco_venda: 59.90, preco_aluguel: 18.00, descricao: 'Simon, Baz e Penelope embarcam em uma polêmica viagem de carro pelos Estados Unidos após Simon perder toda a sua magia.', frase_curta: '"Feitiços, destino e amor em uma escola mágica."', imagem: 'https://m.media-amazon.com/images/I/91tYhyLZTzL.jpg', estoque: 50, disponivel: true },
+      { id: 42, titulo: 'O Morro dos Ventos Uivantes', autor: 'Emily Brontë', categoria: 'romance', tipo: 'Romance gótico clássico', preco_venda: 29.90, preco_aluguel: 9.00, descricao: 'A história sombria e apaixonada de Heathcliff e Catherine, marcada por amor obsessivo, vingança e tragédia nos páramos ingleses.', frase_curta: '"Um amor tão selvagem quanto os ventos que uivam no morro."', imagem: 'https://m.media-amazon.com/images/I/81JIaujrTTL._UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 43, titulo: 'Jane Eyre', autor: 'Charlotte Brontë', categoria: 'romance', tipo: 'Romance clássico / Gótico', preco_venda: 34.90, preco_aluguel: 10.00, descricao: 'Uma jovem governanta independente enfrenta segredos sombrios na mansão de seu empregador, o enigmático Sr. Rochester.', frase_curta: '"Ela era pobre e simples — mas tinha alma de rainha."', imagem: 'https://m.media-amazon.com/images/I/91zU70Aw9IS._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 44, titulo: 'Anna Karenina', autor: 'Liev Tolstói', categoria: 'romance', tipo: 'Romance clássico russo', preco_venda: 49.90, preco_aluguel: 15.00, descricao: 'A tragédia de uma mulher da alta sociedade russa que abandona tudo por amor, desafiando as convenções da época.', frase_curta: '"O amor que liberta pode ser o mesmo que destrói."', imagem: 'https://m.media-amazon.com/images/I/71z-a9gKZ4L._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 46, titulo: 'It Ends with Us', autor: 'Colleen Hoover', categoria: 'romance', tipo: 'Romance adulto / Drama', preco_venda: 54.90, preco_aluguel: 17.00, descricao: 'Lily encontra o amor dos sonhos em Ryle, mas começa a perceber padrões assustadoramente familiares que testam seus limites.', frase_curta: '"Às vezes o amor mais corajoso é saber quando parar."', imagem: 'https://m.media-amazon.com/images/I/91CqNElQaKL._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 47, titulo: 'Verity', autor: 'Colleen Hoover', categoria: 'suspense', tipo: 'Thriller psicológico / Romance', preco_venda: 59.90, preco_aluguel: 18.00, descricao: 'Lowen Ashby encontra um manuscrito perturbador enquanto trabalha na casa de uma autora famosa acamada — e não sabe se o que leu é ficção ou confissão.', frase_curta: '"Algumas verdades são mais perigosas do que as mentiras."', imagem: 'https://m.media-amazon.com/images/I/91SDZ2eUj+L.jpg', estoque: 50, disponivel: true },
+      { id: 48, titulo: 'Novembro de Nós', autor: 'Vitor Martins', categoria: 'romance', tipo: 'Romance contemporâneo / YA brasileiro', preco_venda: 42.90, preco_aluguel: 13.00, descricao: 'Ben e Mia se conhecem em um avião e passam a escrever cartas um para o outro, descobrindo que as palavras podem curar feridas invisíveis.', frase_curta: '"Às vezes um estranho entende melhor do que ninguém."', imagem: 'https://m.media-amazon.com/images/I/91YbRs+x+cL.jpg', estoque: 50, disponivel: true },
+      { id: 49, titulo: 'Simplesmente Acontece', autor: 'Vitor Martins', categoria: 'romance', tipo: 'Romance contemporâneo / YA brasileiro', preco_venda: 39.90, preco_aluguel: 12.00, descricao: 'Davi e Felipe se reencontram depois de anos e percebem que o sentimento nunca foi embora — mas a vida seguiu em frente.', frase_curta: '"Alguns amores voltam porque nunca foram embora de verdade."', imagem: 'https://br.web.img3.acsta.net/pictures/14/12/11/15/29/051042.jpg', estoque: 50, disponivel: true },
+
+      // ── FANTASIA ─────────────────────────────────────────────────────────────
+      { id: 50, titulo: 'A Corte de Rosas e Espinhos', autor: 'Sarah J. Maas', categoria: 'fantasia', tipo: 'Fantasia adulta / Romance', preco_venda: 69.90, preco_aluguel: 22.00, descricao: 'Feyre é levada para o mundo dos Fae depois de matar um lobo na floresta e descobre que a guerra entre os reinos é real e mortal.', frase_curta: '"O mundo das fadas é lindo e cruel — e ela ama os dois lados."', imagem: 'https://static.cedet.com.br/produtos_imagem_principal_large/19532-525x791.jpg?v=1750275923', estoque: 50, disponivel: true },
+      { id: 51, titulo: 'A Corte de Névoa e Fúria', autor: 'Sarah J. Maas', categoria: 'fantasia', tipo: 'Fantasia adulta / Romance', preco_venda: 69.90, preco_aluguel: 22.00, descricao: 'Feyre retorna à corte das fadas com uma missão secreta, enquanto segredos sobre si mesma e sobre o mundo mágico são revelados.', frase_curta: '"Ela voltou com uma missão — e um coração dividido."', imagem: 'https://static.cedet.com.br/produtos_imagem_principal_large/19534-525x791.jpg?v=1750275923', estoque: 50, disponivel: true },
+      { id: 52, titulo: 'Cidade de Ossos', autor: 'Cassandra Clare', categoria: 'fantasia', tipo: 'Fantasia urbana / YA', preco_venda: 49.90, preco_aluguel: 15.00, descricao: 'Clary Fray descobre que é uma Caçadora de Sombras e precisa enfrentar demônios, vampiros e segredos sobre sua própria família.', frase_curta: '"O mundo das sombras sempre esteve à sua volta — ela é parte dele."', imagem: 'https://m.media-amazon.com/images/I/91MWcXJPigL.jpg', estoque: 50, disponivel: true },
+      { id: 53, titulo: 'Cidade de Cinzas', autor: 'Cassandra Clare', categoria: 'fantasia', tipo: 'Fantasia urbana / YA', preco_venda: 49.90, preco_aluguel: 15.00, descricao: 'Clary e seus aliados enfrentam uma nova ameaça enquanto segredos dolorosos sobre sua família são revelados.', frase_curta: '"O inimigo tem rosto conhecido — e isso muda tudo."', imagem: 'https://m.media-amazon.com/images/I/91J4mKAnBoL.jpg', estoque: 50, disponivel: true },
+      { id: 54, titulo: 'O Nome do Vento', autor: 'Patrick Rothfuss', categoria: 'fantasia', tipo: 'Fantasia épica', preco_venda: 79.90, preco_aluguel: 25.00, descricao: 'Kvothe, o lendário mago, conta sua própria história — desde a infância humilde até se tornar o homem mais temido e admirado do mundo.', frase_curta: '"Lendas são feitas de escolhas que ninguém viu."', imagem: 'https://m.magazineluiza.com.br/a-static/420x420/livro-o-nome-do-vento-a-cronica-do-matador-do-rei-livro-1-editora-arqueiro/authenticlivros/429295/6d9d8a783f466410dd7c49110326352e.jpeg', estoque: 50, disponivel: true },
+      { id: 55, titulo: 'O Hobbit', autor: 'J.R.R. Tolkien', categoria: 'fantasia', tipo: 'Fantasia épica clássica', preco_venda: 44.90, preco_aluguel: 14.00, descricao: 'Bilbo Bolseiro é convocado pelo mago Gandalf para uma aventura inesperada junto a treze anões rumo à Montanha Solitária.', frase_curta: '"A maior aventura começa com um passo fora de casa."', imagem: 'https://m.media-amazon.com/images/I/91M9xPIf10L.jpg', estoque: 50, disponivel: true },
+      { id: 56, titulo: 'O Senhor dos Anéis: A Sociedade', autor: 'J.R.R. Tolkien', categoria: 'fantasia', tipo: 'Fantasia épica clássica', preco_venda: 89.90, preco_aluguel: 28.00, descricao: 'Frodo Bolseiro herda um anel mágico e precisa destruí-lo antes que o Senhor das Trevas use seu poder para dominar o mundo.', frase_curta: '"Um anel para governar todos — um hobbit para destruí-lo."', imagem: 'https://br.web.img3.acsta.net/medias/nmedia/18/92/91/32/20224832.jpg', estoque: 50, disponivel: true },
+      { id: 57, titulo: 'Lua de Sangue', autor: 'Victoria Aveyard', categoria: 'fantasia', tipo: 'Fantasia / Distopia', preco_venda: 59.90, preco_aluguel: 18.00, descricao: 'Continuação de A Rainha Vermelha: Mare Barrow foge e se junta aos Vermelhos em uma guerra cada vez mais brutal.', frase_curta: '"A revolução tem um preço — e ela está disposta a pagar."', imagem: 'https://m.media-amazon.com/images/I/81YWES31RuL.jpg', estoque: 50, disponivel: true },
+      { id: 58, titulo: 'Prisão do Rei', autor: 'Victoria Aveyard', categoria: 'fantasia', tipo: 'Fantasia / Distopia', preco_venda: 59.90, preco_aluguel: 18.00, descricao: 'Mare precisa navegar por traições e alianças impossíveis enquanto a guerra entre Vermelhos e Prata chega ao ponto crítico.', frase_curta: '"Confiar pode ser mais perigoso do que lutar."', imagem: 'https://m.media-amazon.com/images/I/81fI4WtbO4S.jpg', estoque: 50, disponivel: true },
+      { id: 59, titulo: 'A Filha da Lua', autor: 'Leigh Bardugo', categoria: 'fantasia', tipo: 'Fantasia épica / YA', preco_venda: 74.90, preco_aluguel: 23.00, descricao: 'Alina Starkov descobre ter um poder lendário e é levada para uma corte mágica onde nada é o que parece.', frase_curta: '"Ela nunca se imaginou poderosa — até que o mundo precisou dela."', imagem: 'https://m.media-amazon.com/images/I/71iE3lkKL2L._UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 60, titulo: 'Crooked Kingdom', autor: 'Leigh Bardugo', categoria: 'fantasia', tipo: 'Fantasia / Aventura YA', preco_venda: 130.32, preco_aluguel: 40.00, descricao: 'Kaz Brekker e sua equipe voltam a Ketterdam com um plano de vingança tão intrincado quanto perigoso.', frase_curta: '"A vingança é uma arte — e ele é o mestre."', imagem: 'https://m.media-amazon.com/images/I/91JLRCeFvfL.jpg', estoque: 50, disponivel: true },
+
+      // ── SUSPENSE ─────────────────────────────────────────────────────────────
+      { id: 61, titulo: 'Garota Exemplar', autor: 'Gillian Flynn', categoria: 'suspense', tipo: 'Thriller psicológico', preco_venda: 54.90, preco_aluguel: 17.00, descricao: 'O desaparecimento de Amy no aniversário de casamento lança suspeitas sobre o marido Nick em uma história de manipulação e segredos.', frase_curta: '"Nem toda história de amor tem um final feliz — e alguns nem são amor."', imagem: 'https://www.papodecinema.com.br/wp-content/uploads/2014/09/20210129-garota-exemplar-papo-de-cinema-cartaz.webp', estoque: 50, disponivel: true },
+      { id: 62, titulo: 'O Código Da Vinci', autor: 'Dan Brown', categoria: 'suspense', tipo: 'Thriller / Mistério', preco_venda: 39.90, preco_aluguel: 12.00, descricao: 'O professor Robert Langdon é arrastado para um mistério que envolve assassinatos, símbolos secretos e uma conspiração religiosa milenar.', frase_curta: '"A maior conspiração da história está escondida à vista de todos."', imagem: 'https://m.media-amazon.com/images/I/91QSDmqQdaL.jpg', estoque: 50, disponivel: true },
+      { id: 63, titulo: 'Inferno', autor: 'Dan Brown', categoria: 'suspense', tipo: 'Thriller / Aventura', preco_venda: 44.90, preco_aluguel: 14.00, descricao: 'Robert Langdon acorda sem memória em Florença e precisa decifrar pistas baseadas na obra de Dante antes que uma catástrofe global aconteça.', frase_curta: '"O apocalipse está escrito em versos — e o relógio corre."', imagem: 'https://upload.wikimedia.org/wikipedia/pt/7/78/Inferno_livro.jpg', estoque: 50, disponivel: true },
+      { id: 64, titulo: 'A Menina no Trem', autor: 'Paula Hawkins', categoria: 'suspense', tipo: 'Thriller psicológico', preco_venda: 49.90, preco_aluguel: 15.00, descricao: 'Rachel, uma mulher perturbada, torna-se envolvida no desaparecimento de uma mulher que ela observava da janela do trem todos os dias.', frase_curta: '"Ela via tudo da janela — mas não via a verdade."', imagem: 'https://br.web.img3.acsta.net/pictures/16/08/16/21/02/177564.jpg', estoque: 50, disponivel: true },
+      { id: 65, titulo: 'Correr ou Morrer', autor: 'James Dashner', categoria: 'suspense', tipo: 'Distopia / Aventura', preco_venda: 59.90, preco_aluguel: 18.00, descricao: 'Thomas acorda em um elevador sem memória, cercado por um grupo de jovens presos em um labirinto mortal que muda toda noite. Para sobreviver, ele precisa descobrir o segredo do Labirinto.', frase_curta: '"Acordar sem memória foi só o começo."', imagem: 'https://m.media-amazon.com/images/I/81UuGTd7RuL._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+
+      // ── CLÁSSICOS ─────────────────────────────────────────────────────────────
+      { id: 66, titulo: 'Dom Casmurro', autor: 'Machado de Assis', categoria: 'clássico', tipo: 'Romance clássico brasileiro', preco_venda: 19.90, preco_aluguel: 6.00, descricao: 'Bentinho narra obsessivamente a história de seu amor por Capitu e a dúvida que destruiu seu casamento — mas será que podemos confiar em suas palavras?', frase_curta: '"Capitu traiu? Só ela — e o leitor — sabem a resposta."', imagem: 'https://m.media-amazon.com/images/I/61x1ZHomWUL._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 67, titulo: 'Memórias Póstumas de Brás Cubas', autor: 'Machado de Assis', categoria: 'clássico', tipo: 'Romance clássico brasileiro', preco_venda: 19.90, preco_aluguel: 6.00, descricao: 'Narrado por um defunto, o romance satiriza a sociedade brasileira do século XIX com ironia impiedosa e humor negro.', frase_curta: '"Só um morto teria a coragem de dizer tanta verdade."', imagem: 'https://m.media-amazon.com/images/I/71OL9RU2tJL.jpg', estoque: 50, disponivel: true },
+      { id: 68, titulo: 'Cem Anos de Solidão', autor: 'Gabriel García Márquez', categoria: 'clássico', tipo: 'Realismo mágico', preco_venda: 59.90, preco_aluguel: 18.00, descricao: 'A saga da família Buendía em Macondo atravessa gerações, misturando fantasia e realidade em uma das maiores obras da literatura mundial.', frase_curta: '"Macondo nasce, vive e morre carregando os segredos de seis gerações."', imagem: 'https://m.media-amazon.com/images/I/816Yy5v+S5L._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 69, titulo: 'O Retrato de Dorian Gray', autor: 'Oscar Wilde', categoria: 'clássico', tipo: 'Romance gótico / Filosófico', preco_venda: 34.90, preco_aluguel: 10.00, descricao: 'Dorian Gray vende sua alma para que um retrato envelheca em seu lugar, enquanto ele permanece jovem — mas a beleza tem um preço horrível.', frase_curta: '"A beleza que não envelhece pode corromper para sempre."', imagem: 'https://m.media-amazon.com/images/I/91ZEEdj0cCL._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 70, titulo: '1984', autor: 'George Orwell', categoria: 'clássico', tipo: 'Distopia clássica', preco_venda: 39.90, preco_aluguel: 12.00, descricao: 'Winston Smith vive em um estado totalitário controlado pelo Grande Irmão, onde o pensamento é crime e a história é reescrita a cada dia.', frase_curta: '"O Grande Irmão está te observando."', imagem: 'https://m.media-amazon.com/images/I/61t0bwt1s3L._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 71, titulo: 'A Revolução dos Bichos', autor: 'George Orwell', categoria: 'clássico', tipo: 'Fábula política / Distopia', preco_venda: 29.90, preco_aluguel: 9.00, descricao: 'Os animais de uma fazenda se rebelam contra o dono humano, mas descobrem que a liberdade pode ser traída por aqueles que a prometeram.', frase_curta: '"Todos os animais são iguais — mas alguns são mais iguais que outros."', imagem: 'https://m.media-amazon.com/images/I/91BsZhxCRjL.jpg', estoque: 50, disponivel: true },
+
+      // ── AUTOAJUDA / NÃO-FICÇÃO ────────────────────────────────────────────────
+      { id: 72, titulo: 'O Poder do Hábito', autor: 'Charles Duhigg', categoria: 'não-ficção', tipo: 'Autoajuda / Psicologia', preco_venda: 49.90, preco_aluguel: 15.00, descricao: 'Como os hábitos funcionam na mente humana, nas empresas e na sociedade — e como transformá-los para mudar sua vida.', frase_curta: '"Mude um hábito e você muda sua vida."', imagem: 'https://m.media-amazon.com/images/I/815iPX0SgkL.jpg', estoque: 50, disponivel: true },
+      { id: 73, titulo: 'Mindset: A Nova Psicologia do Sucesso', autor: 'Carol S. Dweck', categoria: 'não-ficção', tipo: 'Autoajuda / Psicologia', preco_venda: 44.90, preco_aluguel: 14.00, descricao: 'A psicóloga Carol Dweck explica como a mentalidade de crescimento pode transformar a forma como aprendemos e enfrentamos desafios.', frase_curta: '"A diferença entre o sucesso e o fracasso está na sua mentalidade."', imagem: 'https://m.media-amazon.com/images/I/81D1T67ZflL._UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+      { id: 74, titulo: 'Sapiens', autor: 'Yuval Noah Harari', categoria: 'não-ficção', tipo: 'História / Ciência', preco_venda: 69.90, preco_aluguel: 22.00, descricao: 'Uma visão ampla e provocativa da história da humanidade — de como Homo sapiens passou de caçador a senhor do planeta.', frase_curta: '"A história da humanidade resumida com coragem e inteligência."', imagem: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMgon8xSt47dYdBUNxEV3fSE6ABehLe4MQYw&s', estoque: 50, disponivel: true },
+      { id: 75, titulo: 'O Homem em Busca de Sentido', autor: 'Viktor Frankl', categoria: 'não-ficção', tipo: 'Psicologia / Filosofia', preco_venda: 34.90, preco_aluguel: 10.00, descricao: 'Sobrevivente do Holocausto, Frankl relata sua experiência nos campos de concentração e desenvolve a logoterapia, baseada na busca por sentido.', frase_curta: '"Mesmo no sofrimento extremo, o ser humano pode encontrar um propósito."', imagem: 'https://m.media-amazon.com/images/I/51c+CkGCk7L._AC_UF1000,1000_QL80_.jpg', estoque: 50, disponivel: true },
+    ];
+
+    // ============================================
+    // FUNÇÃO PRINCIPAL - CARREGA LIVROS DO localStorage
+    // ============================================
+    function getLivros() {
+      try {
+        const saved = localStorage.getItem('admin_livros');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            console.log('Livros carregados do localStorage:', parsed.length);
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('Erro ao ler localStorage:', e);
+      }
+      console.log('Usando livros padrão (nenhum dado salvo)');
+      return LIVROS_PADRAO;
+    }
+
+    // ============================================
+    // ESTADO GLOBAL
+    // ============================================
+    const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==';
+    const PLACEHOLDER = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='240' viewBox='0 0 180 240'%3E%3Crect width='180' height='240' fill='%232a201a'/%3E%3Ctext x='90' y='125' text-anchor='middle' font-family='sans-serif' font-size='11' fill='%236b5b4a'%3ESem imagem%3C/text%3E%3C/svg%3E`;
+    let currentBook = null;
+    let catAtual = 'Todos';
+
+    // ============================================
+    // FUNÇÕES AUXILIARES
+    // ============================================
+    function resolveImageUrl(url) {
+      if (!url || url === 'COLE_AQUI') return null;
+      const gdrive = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+      if (gdrive) return `https://drive.google.com/uc?export=view&id=${gdrive[1]}`;
+      return url;
+    }
+
+    function smartLoadImage(imgEl, originalUrl) {
+      const resolved = resolveImageUrl(originalUrl);
+      if (!resolved) { imgEl.src = PLACEHOLDER; return; }
+      imgEl.src = resolved;
+      imgEl.onerror = function () { imgEl.src = PLACEHOLDER; };
+    }
+
+    function showToast(msg) {
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2800);
+    }
+
+    // ============================================
+    // CATEGORIAS
+    // ============================================
+    function buildCategoriasTabs() {
+      const livros = getLivros();
+      const uniq = ['Todos', ...new Set(livros.map(l => l.categoria))];
+      const tabs = document.getElementById('categoriasTabs');
+      tabs.innerHTML = '';
+      uniq.forEach((cat, i) => {
+        const btn = document.createElement('button');
+        btn.textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
+        if (i === 0) btn.classList.add('active');
+        btn.addEventListener('click', () => {
+          tabs.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          catAtual = cat;
+          document.getElementById('searchInput').value = '';
+          const todos = getLivros();
+          renderLivros(cat === 'Todos' ? todos : todos.filter(l => l.categoria === cat));
+        });
+        tabs.appendChild(btn);
+      });
+    }
+
+    // ============================================
+    // RENDER LIVROS
+    // ============================================
+    function renderLivros(livros) {
+      const grid = document.getElementById('booksGrid');
+      grid.innerHTML = '';
+      if (!livros || !livros.length) {
+        grid.innerHTML = '<p style="text-align:center;color:#6b5b4a;padding:30px;">Nenhum livro encontrado no espelho...</p>';
+        return;
+      }
+      livros.forEach(livro => {
+        const card = document.createElement('div');
+        card.className = 'book-card';
+        card.onclick = () => abrirModal(livro);
+        card.innerHTML = `
+      <div class="book-cover">
+        <img src="${BLANK}" alt="${livro.titulo}">
+      </div>
+      <div class="book-info">
+        <div class="book-category">${livro.categoria}</div>
+        <h3>${livro.titulo}</h3>
+        <p>${livro.autor}</p>
+        <p class="price">R$ ${livro.preco_venda.toFixed(2)}</p>
+        <button class="btn" onclick="event.stopPropagation();abrirModal(getLivros().find(l=>l.id===${livro.id}))"> Ver detalhes</button>
+      </div>`;
+        grid.appendChild(card);
+        smartLoadImage(card.querySelector('img'), livro.imagem);
+      });
+    }
+
+    function buscarLivros() {
+      const termo = document.getElementById('searchInput').value.toLowerCase().trim();
+      const todos = getLivros();
+      const base = catAtual === 'Todos' ? todos : todos.filter(l => l.categoria === catAtual);
+      renderLivros(termo ? base.filter(l =>
+        l.titulo.toLowerCase().includes(termo) || l.autor.toLowerCase().includes(termo)
+      ) : base);
+    }
+
+    // ============================================
+    // MODAL
+    // ============================================
+    function abrirModal(livro) {
+      currentBook = livro;
+      document.getElementById('bookTitle').textContent = livro.titulo;
+      document.getElementById('bookAuthor').textContent = livro.autor;
+      document.getElementById('bookType').textContent = livro.tipo || '—';
+      document.getElementById('bookDesc').textContent = livro.descricao || '';
+      document.getElementById('bookFrase').textContent = livro.frase_curta || '';
+      document.getElementById('bookPrice').textContent = livro.preco_venda.toFixed(2);
+      document.getElementById('bookRent').textContent = livro.preco_aluguel.toFixed(2);
+      smartLoadImage(document.getElementById('bookImage'), livro.imagem);
+      document.getElementById('bookModal').style.display = 'flex';
+    }
+
+    function fecharModal() { document.getElementById('bookModal').style.display = 'none'; }
+
+    // ============================================
+    // CARRINHO
+    // ============================================
+    function getCartLivros() {
+      try { return JSON.parse(localStorage.getItem('cartLivros') || '[]'); } catch (e) { return []; }
+    }
+    function saveCartLivros(cart) {
+      localStorage.setItem('cartLivros', JSON.stringify(cart));
+      updateCartUILivros();
+    }
+    function addToCartLivros(id, name, price) {
+      const cart = getCartLivros();
+      const ex = cart.find(i => i.id === id);
+      ex ? ex.qty++ : cart.push({ id, name, price: parseFloat(price), qty: 1 });
+      saveCartLivros(cart);
+      showToast('Livro adicionado ao carrinho!');
+    }
+    function comprarLivroCart() {
+      if (!currentBook) return;
+      addToCartLivros(currentBook.id, currentBook.titulo, currentBook.preco_venda);
+      fecharModal();
+    }
+    function alugarLivro() {
+      if (!currentBook) return;
+      if (!confirm(`Confirmar aluguel de "${currentBook.titulo}" por R$ ${currentBook.preco_aluguel.toFixed(2)} (7 dias)?`)) return;
+      const dev = new Date(); dev.setDate(dev.getDate() + 7);
+      alert(`✓ Aluguel confirmado!\n\n Livro: ${currentBook.titulo}\n Valor: R$ ${currentBook.preco_aluguel.toFixed(2)}\n Devolução até: ${dev.toLocaleDateString('pt-BR')}\n\nBoa leitura!`);
+
+      const currentUser = JSON.parse(sessionStorage.getItem('user') || localStorage.getItem('currentUser') || 'null');
+      const rentals = JSON.parse(localStorage.getItem('adminRentals') || '[]');
+      rentals.push({
+        id: Date.now(),
+        titulo: currentBook.titulo,
+        autor: currentBook.autor,
+        usuario_id: currentUser?.id || null,
+        cliente: currentUser?.nome || 'Cliente',
+        dataRetirada: new Date().toISOString(),
+        dataDevolucaoPrevista: dev.toISOString(),
+        valorPago: currentBook.preco_aluguel,
+        precoAluguel: currentBook.preco_aluguel,
+        status: 'ativo'
+      });
+      localStorage.setItem('adminRentals', JSON.stringify(rentals));
+      fecharModal();
+    }
+
+    function updateCartUILivros() {
+      const container = document.getElementById('cartItems');
+      const cart = getCartLivros();
+      container.innerHTML = '';
+      if (!cart.length) {
+        container.innerHTML = '<div class="empty-cart">O espelho está vazio...</div>';
+        document.getElementById('cartCount').textContent = '';
+        return;
+      }
+      let total = 0;
+      cart.forEach((item, idx) => {
+        total += item.price * item.qty;
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">R$ ${item.price.toFixed(2)} ×${item.qty}</div>
+      </div>
+      <div class="cart-item-controls">
+        <span>R$ ${(item.price * item.qty).toFixed(2)}</span>
+        <button onclick="changeQtyLivros(${idx},1)">+</button>
+        <button onclick="changeQtyLivros(${idx},-1)">-</button>
+        <button class="remove" onclick="removeFromCartLivros(${idx})">×</button>
+      </div>`;
+        container.appendChild(div);
+      });
+      const tot = document.createElement('div');
+      tot.className = 'cart-total';
+      tot.textContent = `Total: R$ ${total.toFixed(2)}`;
+      container.appendChild(tot);
+      document.getElementById('cartCount').textContent = `(${cart.reduce((s, i) => s + i.qty, 0)})`;
+    }
+
+    function changeQtyLivros(idx, delta) {
+      const cart = getCartLivros();
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCartLivros(cart);
+    }
+    function removeFromCartLivros(idx) { const cart = getCartLivros(); cart.splice(idx, 1); saveCartLivros(cart); }
+    function clearCartLivros() {
+      if (confirm('Limpar todo o carrinho?')) {
+        localStorage.removeItem('cartLivros');
+        updateCartUILivros();
+        showToast('Carrinho limpo');
+      }
+    }
+    function checkoutLivros() {
+      const cart = getCartLivros();
+      if (!cart.length) { alert('Carrinho vazio'); return; }
+      const delivery = document.getElementById('cartDelivery').value;
+      const address = document.getElementById('cartAddress').value;
+      const payment = document.getElementById('cartPayment').value;
+      if (delivery === 'delivery' && !address.trim()) { alert('Endereço é obrigatório para delivery'); return; }
+
+      const currentUser = JSON.parse(sessionStorage.getItem('user') || localStorage.getItem('currentUser') || 'null');
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+      const pedidos = JSON.parse(localStorage.getItem('pedidos') || '[]');
+      pedidos.push({
+        id: Date.now(),
+        usuario_id: currentUser?.id || null,
+        cliente: currentUser?.nome || 'Cliente',
+        nome_cliente: currentUser?.nome || 'Cliente',
+        email_cliente: currentUser?.email || '',
+        tipo_entrega: delivery,
+        endereco: address || null,
+        pagamento: payment,
+        itens: cart.map(i => ({ id: i.id, nome: i.name, quantidade: i.qty, preco_unit: i.price, tipo: 'livro' })),
+        total,
+        status: 'pendente',
+        createdAt: new Date().toISOString(),
+      });
+      localStorage.setItem('pedidos', JSON.stringify(pedidos));
+
+      alert(`✓ Pedido realizado!\n\nTotal: R$ ${total.toFixed(2)}\nPagamento: ${payment}\nEntrega: ${delivery === 'delivery' ? 'Delivery' : 'Retirada'}`);
+      localStorage.removeItem('cartLivros');
+      updateCartUILivros();
+      document.getElementById('cartAddress').value = '';
+    }
+
+    function handleLogout() {
+      if (confirm('Deseja realmente sair?')) {
+        sessionStorage.clear();
+        localStorage.removeItem('currentUser');
+        window.location.href = 'login.html';
+      }
+    }
+
+    // ============================================
+    // INICIALIZAÇÃO
+    // ============================================
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const saved = localStorage.getItem('admin_livros');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (!Array.isArray(parsed) || parsed.length === 0) {
+            localStorage.removeItem('admin_livros');
+            console.log('🧹 localStorage admin_livros corrompido, removido.');
+          }
+        }
+      } catch (_) {
+        localStorage.removeItem('admin_livros');
+      }
+
+      buildCategoriasTabs();
+      renderLivros(getLivros());
+      updateCartUILivros();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharModal(); });
+  </script>
+</body>
+
+</html>

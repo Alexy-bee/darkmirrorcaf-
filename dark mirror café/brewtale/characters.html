@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personagens – Dark Mirror Café</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #1a1410;
+      color: #d4c5b2;
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    .uv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(26, 20, 16, 0.95);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      padding: 12px 28px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #4a2f1f;
+      flex-wrap: wrap;
+    }
+
+    .uv-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-header {
+      height: 60px;
+      border-radius: 8px;
+    }
+
+    .uv-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: #d4c5b2;
+      letter-spacing: 1px;
+    }
+
+    .accent {
+      color: #b8864b;
+    }
+
+    .uv-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .uv-nav a {
+      text-decoration: none;
+      color: #c4b5a2;
+      font-weight: 400;
+      transition: color 0.3s ease;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    .uv-nav a:hover,
+    .uv-nav a.active {
+      color: #b8864b;
+      font-weight: 500;
+    }
+
+    .uv-nav button {
+      background: #b8864b;
+      color: #1a1410;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .uv-nav button:hover {
+      background: #d4a06a;
+      transform: scale(1.03);
+    }
+
+    /* MAIN */
+    main {
+      max-width: 1300px;
+      margin: 40px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      color: #d4c5b2;
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    h2 span {
+      color: #b8864b;
+    }
+
+    p.subtitle {
+      color: #a89886;
+      margin-bottom: 24px;
+      font-weight: 300;
+    }
+
+    /* SEARCH */
+    .search-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 20px 12px 44px;
+      border: 2px solid #3a2a1e;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-family: 'Poppins', sans-serif;
+      color: #d4c5b2;
+      background: #1a1410;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .search-box input:focus {
+      border-color: #b8864b;
+      box-shadow: 0 0 0 3px rgba(184, 134, 75, 0.15);
+    }
+
+    .search-box input::placeholder {
+      color: #6b5b4a;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.1rem;
+      color: #b8864b;
+      pointer-events: none;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      font-size: 1rem;
+      color: #6b5b4a;
+      cursor: pointer;
+      display: none;
+      transition: color 0.2s;
+    }
+
+    .clear-btn:hover {
+      color: #b8864b;
+    }
+
+    .results-count {
+      font-size: 0.85rem;
+      color: #6b5b4a;
+      margin-bottom: 16px;
+      font-weight: 300;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 60px 20px;
+      color: #6b5b4a;
+      font-size: 1rem;
+    }
+
+    .no-results span {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    /* GRID - 4 colunas para melhor visualização */
+    .characters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+      justify-content: center;
+    }
+
+    /* CARD - com melhor espaçamento para imagens */
+    .character-card {
+      background: #241d18;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      cursor: pointer;
+      text-align: left;
+      border: 1px solid #2a1e16;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .character-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+      border-color: #b8864b;
+    }
+
+    /* IMAGEM - com proporção fixa e melhor posicionamento */
+    .character-thumb {
+      width: 100%;
+      height: 260px;
+      background: linear-gradient(135deg, #2a201a, #1a1410);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .character-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .character-card:hover .character-thumb img {
+      transform: scale(1.06);
+    }
+
+    /* BADGE DO DORMITÓRIO NA IMAGEM */
+    .dorm-badge-img {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: rgba(26, 20, 16, 0.85);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(184, 134, 75, 0.3);
+    }
+
+    .dorm-badge-img.heart {
+      color: #e74c3c;
+      border-color: #e74c3c;
+    }
+
+    .dorm-badge-img.savanah {
+      color: #f1c40f;
+      border-color: #f1c40f;
+    }
+
+    .dorm-badge-img.octavinelle {
+      color: #5dade2;
+      border-color: #5dade2;
+    }
+
+    .dorm-badge-img.scarabia {
+      color: #f39c12;
+      border-color: #f39c12;
+    }
+
+    .dorm-badge-img.pomefiore {
+      color: #af7ac5;
+      border-color: #af7ac5;
+    }
+
+    .dorm-badge-img.ignihyde {
+      color: #85c1e9;
+      border-color: #85c1e9;
+    }
+
+    .dorm-badge-img.diasomnia {
+      color: #b8864b;
+      border-color: #b8864b;
+    }
+
+    .dorm-badge-img.staff {
+      color: #7f8c8d;
+      border-color: #7f8c8d;
+    }
+
+    .character-role-top {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(184, 134, 75, 0.9);
+      color: #1a1410;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* INFO DO CARD */
+    .character-info {
+      padding: 16px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .character-info h3 {
+      font-size: 1.15rem;
+      color: #d4c5b2;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .character-info .dorm-tag {
+      font-size: 0.7rem;
+      color: #b8864b;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .character-info p {
+      font-size: 0.85rem;
+      color: #a89886;
+      line-height: 1.5;
+      font-weight: 300;
+      flex: 1;
+      margin-bottom: 12px;
+    }
+
+    .wiki-btn {
+      display: inline-block;
+      padding: 6px 16px;
+      background: #b8864b;
+      color: #1a1410;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      font-size: 0.75rem;
+      align-self: flex-start;
+    }
+
+    .wiki-btn:hover {
+      background: #d4a06a;
+      transform: scale(1.03);
+    }
+
+    mark {
+      background: rgba(184, 134, 75, 0.3);
+      color: #d4c5b2;
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .characters-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 16px;
+      }
+
+      .character-thumb {
+        height: 220px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .uv-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+
+      .uv-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .uv-title {
+        font-size: 1.3rem;
+      }
+
+      .characters-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .character-thumb {
+        height: 180px;
+      }
+
+      .character-info {
+        padding: 12px 14px;
+      }
+
+      .character-info h3 {
+        font-size: 1rem;
+      }
+
+      .character-info p {
+        font-size: 0.75rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .characters-grid {
+        grid-template-columns: 1fr;
+        max-width: 320px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="uv-header">
+    <div class="uv-left">
+      <img src="imagem/espelhodomal.png" alt="Logo" class="logo-header" onerror="this.style.display='none'">
+      <h1 class="uv-title"><span class="accent">Dark</span> Mirror Café</h1>
+    </div>
+    <nav class="uv-nav">
+      <a href="home.html">Home</a>
+      <a href="cafeteria.html">Cafeteria</a>
+      <a href="livraria.html">Livraria</a>
+      <a href="characters.html" class="active">Personagens</a>
+      <a href="loja.html">Loja</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="game.html">Jogo</a>
+      <a href="contato.html">Contato</a>
+      <a href="perfil.html">Perfil</a>
+      <button onclick="handleLogout()">Sair</button>
+    </nav>
+  </header>
+
+  <main>
+    <h2><span>✦</span> Personagens <span>✦</span></h2>
+    <p class="subtitle">Conheça os alunos, professores e seres mágicos do Colégio Night Raven College.</p>
+
+    <div class="search-wrapper">
+      <div class="search-box">
+        <span class="search-icon"></span>
+        <input type="text" id="searchInput" placeholder="Buscar por nome, dormitório ou descrição…"
+          oninput="onSearch(this.value)">
+        <button class="clear-btn" id="clearBtn" onclick="clearSearch()" title="Limpar">✕</button>
+      </div>
+    </div>
+    <p class="results-count" id="resultsCount"></p>
+
+    <div class="characters-grid" id="charactersGrid"></div>
+    <div class="no-results" id="noResults" style="display:none">
+      Nenhum personagem encontrado para "<strong id="noResultsTerm"></strong>".
+    </div>
+  </main>
+
+  <script>
+    // ============================================
+    // PERSONAGENS DE TWISTED WONDERLAND
+    // ============================================
+    const characters = [
+      // ── HEARTSLABYUL ──────────────────────────────────────────────────────
+      {
+        name: "Riddle Rosehearts",
+        dorm: "Heartslabyul",
+        description: "O rigoroso e imponente Dorm Leader do Heartslabyul. Governa com regras absolutas e punições severas, mas carrega um coração solitário por trás da rigidez.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/7/7d/Character_Riddle_SD_Head.png/revision/latest?cb=20220220231412",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Riddle_Rosehearts"
+      },
+      {
+        name: "Ace Trappola",
+        dorm: "Heartslabyul",
+        description: "Um estudante atrevido e brincalhão que adora provocar os outros. Apesar da personalidade despreocupada, tem um forte senso de lealdade aos amigos.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/f/f2/Character_Ace_SD_Head.png/revision/latest?cb=20220220234419",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Ace_Trappola"
+      },
+      {
+        name: "Deuce Spade",
+        dorm: "Heartslabyul",
+        description: "Sincero e esforçado, Deuce tenta deixar seu passado rebelde para trás. Sonha em ser um estudante exemplar e tem um coração honrado.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/e/e0/Character_Deuce_SD_Head.png/revision/latest?cb=20220220234425",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Deuce_Spade"
+      },
+      {
+        name: "Trey Clover",
+        dorm: "Heartslabyul",
+        description: "O vice-líder do Heartslabyul. Calmo, maduro e protetor, Trey é como um irmão mais velho para seus colegas de dormitório.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/c/c2/Character_Trey_SD_Head.png/revision/latest?cb=20220220234218",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Trey_Clover"
+      },
+      {
+        name: "Cater Diamond",
+        dorm: "Heartslabyul",
+        description: "Extrovertido e viciado em redes sociais, Cater é o mestre da comunicação. Adora fazer selfies e mantém uma fachada alegre para esconder suas inseguranças.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/7/74/Character_Cater_SD_Head.png/revision/latest?cb=20220220234602",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Cater_Diamond"
+      },
+
+      // ── SAVANACLAW ────────────────────────────────────────────────────────
+      {
+        name: "Leona Kingscholar",
+        dorm: "Savanaclaw",
+        description: "O orgulhoso e preguiçoso príncipe das savanas. Possui uma inteligência afiada e um poder impressionante, mas prefere tirar cochilos ao sol.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/4/41/Character_Leona_SD_Head.png/revision/latest?cb=20220220234547",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Leona_Kingscholar"
+      },
+      {
+        name: "Ruggie Bucchi",
+        dorm: "Savanaclaw",
+        description: "Esperto e ágil, Ruggie sobreviveu nas ruas antes de entrar no colégio. Adora dinheiro e negociações, mas tem um lado leal e protetor.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/a/a6/Character_Ruggie_SD_Head.png/revision/latest?cb=20220220234501",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Ruggie_Bucchi"
+      },
+      {
+        name: "Jack Howl",
+        dorm: "Savanaclaw",
+        description: "Sincero, justo e um pouco teimoso. Jack valoriza a honestidade acima de tudo e tem um forte senso de dever e lealdade.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/a/a9/Character_Jack_SD_Head.png/revision/latest?cb=20220327175919",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Jack_Howl"
+      },
+
+      // ── OCTAVINELLE ───────────────────────────────────────────────────────
+      {
+        name: "Azul Ashengrotto",
+        dorm: "Octavinelle",
+        description: "O astuto e calculista Dorm Leader do Octavinelle. Dono do Mostro Lounge, faz negócios com contratos e favores — sempre com uma vantagem escondida.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/4/4b/Character_Azul_SD_Head.png/revision/latest?cb=20220220234432",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Azul_Ashengrotto"
+      },
+      {
+        name: "Jade Leech",
+        dorm: "Octavinelle",
+        description: "O sorridente e enigmático vice-líder do Octavinelle. Sempre educado, mas com um ar perigoso. Adora colecionar cogumelos e observar os outros.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/4/48/Character_Jade_SD_Head.png/revision/latest?cb=20220220234448",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Jade_Leech"
+      },
+      {
+        name: "Floyd Leech",
+        dorm: "Octavinelle",
+        description: "Imprevisível e caótico, Floyd age por puro capricho. Pode ser adorável em um minuto e aterrorizante no seguinte. Adora esmagar coisas.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/7/71/Character_Floyd_SD_Head.png/revision/latest?cb=20220220234438",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Floyd_Leech"
+      },
+
+      // ── SCARABIA ──────────────────────────────────────────────────────────
+      {
+        name: "Kalim Al-Asim",
+        dorm: "Scarabia",
+        description: "O alegre e otimista Dorm Leader do Scarabia. Herdeiro de uma família rica, espalha felicidade por onde passa — às vezes sem pensar nas consequências.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/f/fd/Character_Kalim_SD_Head.png/revision/latest?cb=20220220234543",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Kalim_Al-Asim"
+      },
+      {
+        name: "Jamil Viper",
+        dorm: "Scarabia",
+        description: "O vice-líder do Scarabia e servo leal de Kalim. Extremamente talentoso e astuto, mas vive à sombra da família Al-Asim. Seu sorriso esconde rancor.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/f/f0/Character_Jamil_SD_Head.png/revision/latest?cb=20220220234537",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Jamil_Viper"
+      },
+
+      // ── POMEFIORE ─────────────────────────────────────────────────────────
+      {
+        name: "Vil Schoenheit",
+        dorm: "Pomefiore",
+        description: "O deslumbrante e exigente Dorm Leader do Pomefiore. Ídolo mundial, busca a perfeição em tudo — especialmente na beleza.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/d/d5/Character_Vil_SD_Head.png/revision/latest?cb=20220220234204",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Vil_Schoenheit"
+      },
+      {
+        name: "Rook Hunt",
+        dorm: "Pomefiore",
+        description: "O excêntrico vice-líder do Pomefiore. Caçador apaixonado por beleza, fala em francês e observa todos com um olhar de apreciação — ou de caça.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/0/04/Character_Rook_SD_Head.png/revision/latest?cb=20220220234521",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Rook_Hunt"
+      },
+      {
+        name: "Epel Felmier",
+        dorm: "Pomefiore",
+        description: "Apesar da aparência delicada, Epel tem um coração de guerreiro. Sonha em ser forte e independente, longe da imagem de 'garoto bonito'.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/e/e2/Character_Epel_SD_Head.png/revision/latest?cb=20220220234557",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Epel_Felmier"
+      },
+
+      // ── IGNIHYDE ──────────────────────────────────────────────────────────
+      {
+        name: "Idia Shroud",
+        dorm: "Ignihyde",
+        description: "O introvertido e genial Dorm Leader do Ignihyde. Vive trancado em seu quarto jogando games e programando. Extremamente talentoso, mas socialmente avesso.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/9/9f/Character_Idia_SD_Head.png/revision/latest?cb=20220220234353",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Idia_Shroud"
+      },
+      {
+        name: "Ortho Shroud",
+        dorm: "Ignihyde",
+        description: "O irmão mais novo de Idia — na verdade, um androide criado por ele. Curioso, inocente e protetor, Ortho é o elo de Idia com o mundo exterior.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/d/d0/Character_Ortho_SD_Head.png/revision/latest?cb=20220220234508",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Ortho_Shroud"
+      },
+
+      // ── DIASOMNIA ─────────────────────────────────────────────────────────
+      {
+        name: "Malleus Draconia",
+        dorm: "Diasomnia",
+        description: "O misterioso e poderoso Dorm Leader do Diasomnia. Herdeiro do trono dos dragões, tem um coração solitário e uma força incomparável. Teme ser temido.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/1/10/Character_Malleus_SD_Head.png/revision/latest?cb=20220220234228",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Malleus_Draconia"
+      },
+      {
+        name: "Lilia Vanrouge",
+        dorm: "Diasomnia",
+        description: "O ancião do Diasomnia que parece um jovem. Protetor de Malleus, tem séculos de experiência e um senso de humor peculiar.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/4/40/Character_Lilia_SD_Head.png/revision/latest?cb=20220220234513",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Lilia_Vanrouge"
+      },
+      {
+        name: "Silver Vanrouge",
+        dorm: "Diasomnia",
+        description: "Guarda-costas de Malleus e filho adotivo de Lilia. Calmo, leal e misterioso — possui uma ligação especial com o sono e os sonhos.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/9/97/Character_Silver_SD_Head.png/revision/latest?cb=20220220234329",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Silver"
+      },
+      {
+        name: "Sebek Zigvolt",
+        dorm: "Diasomnia",
+        description: "O entusiasmado e barulhento guarda de Malleus. Meio fada, meio humano, Sebek venera Malleus com fervor e despreza os humanos.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/a/ae/Character_Sebek_SD_Head.png/revision/latest?cb=20220220234235",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Sebek_Zigvolt"
+      },
+
+      // ── PROFESSORES E FUNCIONÁRIOS ──────────────────────────────────────
+      {
+        name: "Dire Crowley",
+        dorm: "Staff",
+        description: "O excêntrico e teatral diretor do Colégio Night Raven. Sempre desaparece quando mais necessário, mas parece saber mais do que aparenta.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/e/e9/Character_Crowley_SD_Head.png/revision/latest?cb=20220310173732",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Dire_Crowley"
+      },
+      {
+        name: "Divus Crewel",
+        dorm: "Staff",
+        description: "Professor de Alquimia. Impecável e exigente, trata os alunos como 'filhotes' e tem um gosto impecável para moda.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/a/a7/Character_Crewel_SD_Head.png/revision/latest?cb=20220310173614",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Divus_Crewel"
+      },
+      {
+        name: "Mozus Trein",
+        dorm: "Staff",
+        description: "Professor de História da Magia. Sério e tradicional, é acompanhado por seu gato falante, Lucius. Poucas coisas o abalam.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/5/5f/Character_Trein_SD_Head.png/revision/latest?cb=20220310173626",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Mozus_Trein"
+      },
+      {
+        name: "Ashton Vargas",
+        dorm: "Staff",
+        description: "O professor de Educação Física do Colégio Night Raven. Ex-militar, acredita que um corpo saudável é a base para uma mente saudável. Treina seus alunos com disciplina de ferro, mas tem um coração de ouro.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/0/00/Character_Vargas_SD_Head.png/revision/latest?cb=20220310173620",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Ashton_Vargas",
+      },
+      {
+        name: "Sam",
+        dorm: "Staff",
+        description: "O misterioso e carismático dono da loja Mostro Lounge. Sempre com um sorriso enigmático, Sam vende itens mágicos raros e tem olhos para tudo que acontece no colégio.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/f/f7/Character_Sam_SD_Head.png/revision/latest?cb=20220724124707",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Sam",
+      },
+      // ── EVENTOS ──────────────────────────────────────────────
+      {
+        name: "Rollo Flamme",
+        dorm: "Evento",
+        description: "O presidente do conselho estudantil da Noble Bell College. Defensor da virtude e da pureza, nutre um ódio profundo pela magia e seus usuários.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/9/91/Character_Rollo_SD_Head.png/revision/latest?cb=20240711174342",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Rollo_Flamme",
+      },
+      {
+        name: "Skully J. Graves",
+        dorm: "Evento",
+        description: "Conhecido como o 'Rei do Halloween', foi um aluno da Night Raven College que dedicou sua vida a espalhar o Halloween pelo mundo.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/0/0b/Character_Skully_SD_Head.png/revision/latest?cb=20251017170929",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Skully",
+      },
+      // ── PERSONAGENS ADICIONAIS ──────────────────────────────────────────
+      {
+        name: "Ernesto Foulworth",
+        dorm: "Evento",
+        description: "Um vigarista de raposa que gerencia o Playful Land. Usa sua lábia para enganar os outros, mas sonha em ter uma educação de verdade.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/0/0b/Character_Ernesto_SD_Head.png/revision/latest?cb=20251017171715",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Ernesto",
+      },
+
+      {
+        name: "Grim",
+        dorm: "Ramshackle",
+        description: "Uma criatura falante que se autodenomina 'o grande Grim' e sonha em ser um mago lendário. Travesso, guloso e cheio de atitude.",
+        image: "https://static.wikia.nocookie.net/twisted-wonderland/images/0/0f/Character_Grim_SD_Head.png/revision/latest?cb=20220327193209",
+        wiki: "https://twisted-wonderland.fandom.com/wiki/Grim"
+      },
+    ];
+
+    const PLACEHOLDER = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='260' viewBox='0 0 280 260'%3E%3Crect width='280' height='260' fill='%232a201a'/%3E%3Ccircle cx='140' cy='100' r='45' fill='%233a2a1e'/%3E%3Cellipse cx='140' cy='195' rx='70' ry='50' fill='%233a2a1e'/%3E%3Ctext x='140' y='240' text-anchor='middle' font-family='sans-serif' font-size='12' fill='%236b5b4a'%3E🖤%3C/text%3E%3C/svg%3E`;
+
+    function resolveImageUrl(url) {
+      if (!url || url === '') return null;
+      const gdrive1 = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+      if (gdrive1) return `https://drive.google.com/uc?export=view&id=${gdrive1[1]}`;
+      const gdrive2 = url.match(/drive\.google\.com\/open\?id=([^&]+)/);
+      if (gdrive2) return `https://drive.google.com/uc?export=view&id=${gdrive2[1]}`;
+      const gdrive3 = url.match(/[?&]id=([a-zA-Z0-9_-]{25,})/);
+      if (gdrive3) return `https://drive.google.com/uc?export=view&id=${gdrive3[1]}`;
+      return url;
+    }
+
+    function smartLoadImage(imgEl, originalUrl) {
+      const resolved = resolveImageUrl(originalUrl);
+      if (!resolved) { imgEl.src = PLACEHOLDER; return; }
+      imgEl.crossOrigin = 'anonymous';
+      imgEl.src = resolved;
+      imgEl.onerror = function () {
+        const proxy = `https://wsrv.nl/?url=${encodeURIComponent(resolved)}&w=280&h=260&fit=cover`;
+        if (imgEl.src !== proxy) {
+          imgEl.src = proxy;
+          imgEl.onerror = function () {
+            imgEl.src = PLACEHOLDER;
+            imgEl.style.opacity = '0.5';
+            imgEl.onerror = null;
+          };
+        }
+      };
+    }
+
+    function highlight(text, term) {
+      if (!term) return text;
+      const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return text.replace(new RegExp(`(${escaped})`, 'gi'), '<mark>$1</mark>');
+    }
+
+    function getDormClass(dorm) {
+      const map = {
+        'Heartslabyul': 'heart',
+        'Savanaclaw': 'savanah',
+        'Octavinelle': 'octavinelle',
+        'Scarabia': 'scarabia',
+        'Pomefiore': 'pomefiore',
+        'Ignihyde': 'ignihyde',
+        'Diasomnia': 'diasomnia',
+        'Staff': 'staff'
+      };
+      return map[dorm] || '';
+    }
+
+    function getAdminPersonagens() {
+      try {
+        const saved = localStorage.getItem('brewtale_personagens');
+        if (saved) {
+          const list = JSON.parse(saved);
+          if (Array.isArray(list) && list.length) return list.filter(p => p.ativo !== false);
+        }
+      } catch (e) { }
+      return [];
+    }
+
+    function buildFullList() {
+      const adminChars = getAdminPersonagens()
+        .map(p => ({
+          name: p.nome,
+          dorm: p.universo || 'N/A',
+          description: p.descricao || '',
+          image: p.imagem_url || '',
+          wiki: p.wiki_url || null,
+          _admin: true,
+        }));
+      const adminNames = new Set(adminChars.map(c => c.name.toLowerCase()));
+      const originals = characters.filter(c => !adminNames.has(c.name.toLowerCase()));
+      return [...adminChars, ...originals];
+    }
+
+    function renderCharacters(query = '') {
+      const grid = document.getElementById('charactersGrid');
+      const noResults = document.getElementById('noResults');
+      const noResultsTerm = document.getElementById('noResultsTerm');
+      const resultsCount = document.getElementById('resultsCount');
+      grid.innerHTML = '';
+
+      const allChars = buildFullList();
+      const q = query.trim().toLowerCase();
+      const list = q
+        ? allChars.filter(c =>
+          c.name.toLowerCase().includes(q) ||
+          c.dorm.toLowerCase().includes(q) ||
+          c.description.toLowerCase().includes(q)
+        )
+        : allChars;
+
+      if (list.length === 0) {
+        noResults.style.display = 'block';
+        noResultsTerm.textContent = query;
+        resultsCount.textContent = '';
+      } else {
+        noResults.style.display = 'none';
+        resultsCount.textContent = q
+          ? `${list.length} personagem${list.length > 1 ? 's' : ''} encontrado${list.length > 1 ? 's' : ''}`
+          : `${list.length} personagens no total`;
+      }
+
+      list.forEach(char => {
+        const card = document.createElement('div');
+        card.className = 'character-card';
+        const dormClass = getDormClass(char.dorm);
+        const displayDorm = char.dorm === 'N/A' ? '' : char.dorm;
+
+        // Monta o HTML do card
+        card.innerHTML = `
+          <div class="character-thumb">
+            <img src="${PLACEHOLDER}" alt="${char.name}">
+            ${displayDorm ? `<span class="dorm-badge-img ${dormClass}">${char.dorm}</span>` : ''}
+            <span class="character-role-top">✦</span>
+          </div>
+          <div class="character-info">
+            <h3>${highlight(char.name, query)}</h3>
+            ${displayDorm ? `<div class="dorm-tag">${char.dorm}</div>` : ''}
+            <p>${highlight(char.description, query)}</p>
+            ${char.wiki ? `<a href="${char.wiki}" class="wiki-btn" target="_blank">📖 Wiki Oficial</a>` : ''}
+          </div>
+        `;
+
+        // Carrega a imagem
+        const img = card.querySelector('.character-thumb img');
+        if (char.image) {
+          smartLoadImage(img, char.image);
+        } else {
+          img.src = PLACEHOLDER;
+        }
+
+        grid.appendChild(card);
+      });
+    }
+
+    function onSearch(value) {
+      document.getElementById('clearBtn').style.display = value ? 'block' : 'none';
+      renderCharacters(value);
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      document.getElementById('clearBtn').style.display = 'none';
+      renderCharacters('');
+      input.focus();
+    }
+
+    function handleLogout() {
+      if (confirm('Deseja realmente sair?')) {
+        sessionStorage.clear();
+        localStorage.removeItem('currentUser');
+        window.location.href = 'login.html';
+      }
+    }
+
+    // Inicializa
+    renderCharacters();
+  </script>
+</body>
+
+</html>

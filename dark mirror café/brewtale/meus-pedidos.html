@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Pedidos - Dark Mirror Café</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #1a1410;
+            color: #d4c5b2;
+            min-height: 100vh;
+        }
+
+        .uv-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(26, 20, 16, 0.95);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 12px 28px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #4a2f1f;
+            flex-wrap: wrap;
+        }
+
+        .uv-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-header {
+            height: 60px;
+            border-radius: 8px;
+        }
+
+        .uv-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: #d4c5b2;
+            letter-spacing: 1px;
+        }
+
+        .accent {
+            color: #b8864b;
+        }
+
+        .uv-nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .uv-nav a {
+            text-decoration: none;
+            color: #c4b5a2;
+            font-weight: 400;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        .uv-nav a:hover,
+        .uv-nav a.active {
+            color: #b8864b;
+            font-weight: 500;
+        }
+
+        .uv-nav button {
+            background: #b8864b;
+            color: #1a1410;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .uv-nav button:hover {
+            background: #d4a06a;
+            transform: scale(1.03);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 24px;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: #d4c5b2;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+
+        h2 span {
+            color: #b8864b;
+        }
+
+        .back-link {
+            color: #a89886;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            font-weight: 300;
+        }
+
+        .back-link:hover {
+            color: #b8864b;
+        }
+
+        .pedido-card {
+            background: #241d18;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            transition: transform 0.2s, border-color 0.3s;
+            border: 1px solid #2a1e16;
+            border-left: 4px solid #b8864b;
+        }
+
+        .pedido-card:hover {
+            transform: translateY(-3px);
+            border-color: #4a2f1f;
+            border-left-color: #d4a06a;
+        }
+
+        .pedido-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #2a1e16;
+        }
+
+        .pedido-numero {
+            font-weight: 600;
+            color: #d4c5b2;
+            font-size: 1rem;
+        }
+
+        .pedido-status {
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .status-pendente {
+            background: rgba(243, 156, 18, 0.2);
+            color: #f39c12;
+            border: 1px solid rgba(243, 156, 18, 0.3);
+        }
+
+        .status-confirmado {
+            background: rgba(46, 204, 113, 0.15);
+            color: #2ecc71;
+            border: 1px solid rgba(46, 204, 113, 0.3);
+        }
+
+        .status-preparando {
+            background: rgba(52, 152, 219, 0.15);
+            color: #3498db;
+            border: 1px solid rgba(52, 152, 219, 0.3);
+        }
+
+        .status-enviado {
+            background: rgba(155, 89, 182, 0.15);
+            color: #9b59b6;
+            border: 1px solid rgba(155, 89, 182, 0.3);
+        }
+
+        .status-entregue {
+            background: rgba(46, 204, 113, 0.15);
+            color: #2ecc71;
+            border: 1px solid rgba(46, 204, 113, 0.3);
+        }
+
+        .status-cancelado {
+            background: rgba(231, 76, 60, 0.15);
+            color: #e74c3c;
+            border: 1px solid rgba(231, 76, 60, 0.3);
+        }
+
+        .pedido-data {
+            color: #6b5b4a;
+            font-size: 0.8rem;
+            font-weight: 300;
+        }
+
+        .pedido-items {
+            margin-bottom: 16px;
+            color: #a89886;
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+
+        .pedido-items span {
+            display: inline-block;
+            margin-right: 12px;
+            background: #1a1410;
+            padding: 2px 10px;
+            border-radius: 12px;
+            border: 1px solid #2a1e16;
+        }
+
+        .pedido-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding-top: 12px;
+            border-top: 1px solid #2a1e16;
+            gap: 8px;
+        }
+
+        .pedido-total {
+            font-weight: 700;
+            color: #b8864b;
+            font-size: 1.1rem;
+        }
+
+        .pedido-meta {
+            color: #6b5b4a;
+            font-size: 0.8rem;
+            font-weight: 300;
+        }
+
+        .pedido-meta span {
+            margin-right: 12px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: #241d18;
+            border-radius: 16px;
+            border: 1px solid #2a1e16;
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            color: #6b5b4a;
+            font-weight: 300;
+        }
+
+        .btn-primary {
+            background: #b8864b;
+            color: #1a1410;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-primary:hover {
+            background: #d4a06a;
+            transform: scale(1.03);
+        }
+
+        @media (max-width: 768px) {
+            .uv-header {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .uv-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .uv-title {
+                font-size: 1.3rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+                flex-wrap: wrap;
+            }
+
+            .pedido-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="uv-header">
+        <div class="uv-left">
+            <img src="imagem/espelhodomal.png" alt="Logo" class="logo-header"
+                onerror="this.style.display='none'">
+            <h1 class="uv-title"><span class="accent">Dark</span> Mirror Café</h1>
+        </div>
+        <nav class="uv-nav">
+            <a href="home.html">Home</a>
+            <a href="cafeteria.html">Cafeteria</a>
+            <a href="livraria.html">Livraria</a>
+            <a href="characters.html">Personagens</a>
+            <a href="loja.html">Loja</a>
+            <a href="galeria.html">Galeria</a>
+            <a href="game.html">Jogo</a>
+            <a href="contato.html">Contato</a>
+            <a href="perfil.html" class="active">Perfil</a>
+            <button onclick="handleLogout()">Sair</button>
+        </nav>
+    </header>
+
+    <main>
+        <h2>
+            <a href="perfil.html" class="back-link">← Voltar</a>
+            📦 Meus <span>Pedidos</span>
+        </h2>
+        <div id="pedidosList"></div>
+    </main>
+
+    <script>
+        let currentUser = null;
+
+        function loadUser() {
+            const userStr = sessionStorage.getItem('user') || localStorage.getItem('currentUser');
+            if (!userStr) {
+                window.location.href = 'login.html';
+                return null;
+            }
+            currentUser = JSON.parse(userStr);
+            return currentUser;
+        }
+
+        function handleLogout() {
+            sessionStorage.clear();
+            localStorage.removeItem('currentUser');
+            window.location.href = 'login.html';
+        }
+
+        function getPedidos() {
+            return JSON.parse(localStorage.getItem('pedidos') || '[]');
+        }
+
+        function getStatusClass(status) {
+            const classes = {
+                pendente: 'status-pendente',
+                confirmado: 'status-confirmado',
+                preparando: 'status-preparando',
+                enviado: 'status-enviado',
+                entregue: 'status-entregue',
+                cancelado: 'status-cancelado'
+            };
+            return classes[status] || 'status-pendente';
+        }
+
+        function getStatusText(status) {
+            const texts = {
+                pendente: '⏳ Pendente',
+                confirmado: '✅ Confirmado',
+                preparando: '☕ Preparando',
+                enviado: '📦 Enviado',
+                entregue: '🎉 Entregue',
+                cancelado: '❌ Cancelado'
+            };
+            return texts[status] || status;
+        }
+
+        function formatDate(date) {
+            if (!date) return '—';
+            const d = new Date(date);
+            if (isNaN(d)) return date;
+            return d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function renderPedidos() {
+            const container = document.getElementById('pedidosList');
+            const pedidos = getPedidos();
+            const uid = String(currentUser?.id || '');
+            const meusPedidos = pedidos.filter(p =>
+                String(p.usuario_id) === uid ||
+                p.cliente === currentUser?.nome ||
+                p.nome_cliente === currentUser?.nome
+            );
+
+            if (meusPedidos.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">🕯️</div>
+                        <p>O espelho está vazio... Você ainda não fez nenhum pedido.</p>
+                        <a href="cafeteria.html" class="btn-primary">☕ Ver Cardápio</a>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = [...meusPedidos].reverse().map(p => `
+                <div class="pedido-card">
+                    <div class="pedido-header">
+                        <div>
+                            <span class="pedido-numero">📜 Pedido #${p.id || p.numero_pedido || '---'}</span>
+                            <span class="pedido-status ${getStatusClass(p.status)}">${getStatusText(p.status)}</span>
+                        </div>
+                        <div class="pedido-data">${formatDate(p.createdAt || p.data)}</div>
+                    </div>
+                    <div class="pedido-items">
+                        ${(p.itens || p.items || []).map(i => `<span>${i.quantidade || i.qty || 1}× ${i.nome || i.name}</span>`).join('')}
+                    </div>
+                    <div class="pedido-footer">
+                        <div class="pedido-meta">
+                            <span>💳 ${p.pagamento || p.payment || 'Pix'}</span>
+                            <span>🚚 ${p.tipo_entrega === 'delivery' ? 'Delivery' : 'Retirada'}</span>
+                            ${p.endereco ? `<span>📍 ${p.endereco}</span>` : ''}
+                        </div>
+                        <div class="pedido-total">Total: R$ ${Number(p.total || 0).toFixed(2)}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!loadUser()) return;
+            renderPedidos();
+        });
+    </script>
+</body>
+
+</html>

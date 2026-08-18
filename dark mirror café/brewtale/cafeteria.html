@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cardápio – Dark Mirror Café</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #1a1410;
+      color: #d4c5b2;
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    .uv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(26, 20, 16, 0.95);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      padding: 12px 28px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #4a2f1f;
+      flex-wrap: wrap;
+    }
+
+    .uv-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-header {
+      height: 60px;
+      border-radius: 8px;
+    }
+
+    .uv-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: #d4c5b2;
+      letter-spacing: 1px;
+    }
+
+    .accent {
+      color: #b8864b;
+    }
+
+    .uv-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .uv-nav a {
+      text-decoration: none;
+      color: #c4b5a2;
+      font-weight: 400;
+      transition: color 0.3s ease;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    .uv-nav a:hover,
+    .uv-nav a.active {
+      color: #b8864b;
+      font-weight: 500;
+    }
+
+    .uv-nav button {
+      background: #b8864b;
+      color: #1a1410;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .uv-nav button:hover {
+      background: #d4a06a;
+      transform: scale(1.03);
+    }
+
+    /* MAIN */
+    main {
+      display: flex;
+      max-width: 1600px;
+      margin: 40px auto;
+      padding: 0 24px;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1000px) {
+      main {
+        flex-direction: column;
+      }
+    }
+
+    /* ÁREA DO MENU */
+    .menu-area {
+      flex: 1.8;
+      background: #241d18;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      padding: 28px;
+      border: 1px solid #3a2a1e;
+    }
+
+    .menu-area h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #d4c5b2;
+      letter-spacing: 1px;
+    }
+
+    .menu-area h2 span {
+      color: #b8864b;
+    }
+
+    /* AVISO TEMÁTICO */
+    .aviso-tematico {
+      background: #2a1e16;
+      border-left: 4px solid #b8864b;
+      padding: 12px 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .aviso-tematico .icone {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .aviso-tematico strong {
+      color: #d4c5b2;
+    }
+
+    .aviso-tematico .destaque {
+      color: #b8864b;
+    }
+
+    .aviso-tematico .texto {
+      color: #a89886;
+      font-size: 0.9rem;
+    }
+
+    /* CATEGORIAS TABS */
+    .categorias-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+      justify-content: center;
+    }
+
+    .categorias-tabs button {
+      background: #2a201a;
+      border: 1px solid #4a2f1f;
+      padding: 8px 20px;
+      border-radius: 30px;
+      color: #a89886;
+      cursor: pointer;
+      font-weight: 400;
+      transition: all 0.3s;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+    }
+
+    .categorias-tabs button.active,
+    .categorias-tabs button:hover {
+      background: #b8864b;
+      color: #1a1410;
+      border-color: #b8864b;
+      font-weight: 600;
+    }
+
+    /* SEARCH */
+    .search-box {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 28px;
+      max-width: 450px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .search-box input {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1.5px solid #3a2a1e;
+      background: #1a1410;
+      color: #d4c5b2;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      transition: border-color 0.3s;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: #b8864b;
+    }
+
+    .search-box input::placeholder {
+      color: #6b5b4a;
+    }
+
+    .search-box button {
+      padding: 12px 24px;
+      background: #b8864b;
+      color: #1a1410;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .search-box button:hover {
+      background: #d4a06a;
+      transform: scale(1.03);
+    }
+
+    /* PRODUCTS GRID */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      background: #1a1410;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+      transition: transform 0.25s, box-shadow 0.3s, border-color 0.3s;
+      cursor: pointer;
+      border: 1px solid #2a1e16;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+      border-color: #b8864b;
+    }
+
+    .product-image {
+      height: 170px;
+      overflow: hidden;
+      background: #0f0b09;
+      position: relative;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.05);
+    }
+
+    .selo-loja {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #b8864b;
+      color: #1a1410;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      z-index: 2;
+      letter-spacing: 0.5px;
+    }
+
+    .product-info {
+      padding: 14px;
+      text-align: center;
+    }
+
+    .product-category {
+      font-size: 0.7rem;
+      color: #b8864b;
+      font-weight: 600;
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .product-info h3 {
+      font-size: 1rem;
+      color: #d4c5b2;
+      margin-bottom: 6px;
+      min-height: 45px;
+      font-weight: 500;
+    }
+
+    .price {
+      color: #b8864b;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin: 8px 0;
+    }
+
+    .add-btn {
+      width: 100%;
+      padding: 8px;
+      background: #b8864b;
+      color: #1a1410;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s;
+    }
+
+    .add-btn:hover {
+      background: #d4a06a;
+      transform: scale(1.02);
+    }
+
+    .disponivel-loja {
+      font-size: 0.6rem;
+      color: #b8864b;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* CARRINHO */
+    .carrinho {
+      flex: 0.8;
+      background: #241d18;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      padding: 24px;
+      position: sticky;
+      top: 90px;
+      height: fit-content;
+      max-height: calc(100vh - 110px);
+      overflow-y: auto;
+      border: 1px solid #3a2a1e;
+    }
+
+    .carrinho h3 {
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 16px;
+      color: #d4c5b2;
+      font-size: 1.4rem;
+    }
+
+    .carrinho h3 span {
+      color: #b8864b;
+      font-size: 1rem;
+    }
+
+    .cart-items {
+      max-height: 320px;
+      overflow-y: auto;
+      margin-bottom: 16px;
+    }
+
+    .cart-items::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .cart-items::-webkit-scrollbar-track {
+      background: #1a1410;
+    }
+
+    .cart-items::-webkit-scrollbar-thumb {
+      background: #b8864b;
+      border-radius: 4px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1a1410;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      border: 1px solid #2a1e16;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-name {
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: #d4c5b2;
+    }
+
+    .cart-item-price {
+      font-size: 0.75rem;
+      color: #b8864b;
+    }
+
+    .cart-item-controls {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .cart-item-controls span {
+      color: #d4c5b2;
+      font-size: 0.8rem;
+      font-weight: 500;
+      min-width: 50px;
+      text-align: right;
+    }
+
+    .cart-item-controls button {
+      background: #b8864b;
+      color: #1a1410;
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: all 0.3s;
+    }
+
+    .cart-item-controls button:hover {
+      background: #d4a06a;
+      transform: scale(1.1);
+    }
+
+    .cart-item-controls .remove {
+      background: #8b2f2f;
+      color: #fff;
+    }
+
+    .cart-item-controls .remove:hover {
+      background: #a93226;
+    }
+
+    .cart-total {
+      border-top: 2px solid #4a2f1f;
+      padding-top: 12px;
+      text-align: right;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-top: 12px;
+      color: #b8864b;
+    }
+
+    .aviso-cart-tematico {
+      background: #2a1e16;
+      border-left: 3px solid #b8864b;
+      padding: 10px 14px;
+      margin: 10px 0;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      color: #a89886;
+    }
+
+    .aviso-cart-tematico strong {
+      color: #b8864b;
+    }
+
+    .carrinho label {
+      display: block;
+      font-size: 0.85rem;
+      margin-top: 12px;
+      color: #a89886;
+    }
+
+    .carrinho input,
+    .carrinho select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #3a2a1e;
+      background: #1a1410;
+      color: #d4c5b2;
+      margin-top: 4px;
+      font-family: 'Poppins', sans-serif;
+      transition: border-color 0.3s;
+    }
+
+    .carrinho input:focus,
+    .carrinho select:focus {
+      outline: none;
+      border-color: #b8864b;
+    }
+
+    .carrinho input::placeholder {
+      color: #6b5b4a;
+    }
+
+    .carrinho select option {
+      background: #1a1410;
+      color: #d4c5b2;
+    }
+
+    .btns {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btns button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s;
+    }
+
+    .primary {
+      background: #b8864b;
+      border: none;
+      color: #1a1410;
+    }
+
+    .primary:hover {
+      background: #d4a06a;
+      transform: scale(1.02);
+    }
+
+    .ghost {
+      background: transparent;
+      border: 2px solid #b8864b;
+      color: #b8864b;
+    }
+
+    .ghost:hover {
+      background: #4a2f1f;
+      transform: scale(1.02);
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 20px;
+      color: #6b5b4a;
+      font-weight: 300;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #27ae60;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 10px;
+      z-index: 9999;
+      animation: fadeIn 0.3s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      font-weight: 500;
+    }
+
+    .toast-warning {
+      background: #b8864b;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateX(100%);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1200px) {
+      .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .uv-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+
+      .uv-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .uv-title {
+        font-size: 1.3rem;
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-area {
+        padding: 16px;
+      }
+
+      .carrinho {
+        position: relative;
+        top: 0;
+        max-height: none;
+      }
+
+      .search-box {
+        flex-direction: column;
+      }
+
+      .categorias-tabs {
+        justify-content: center;
+      }
+
+      .aviso-tematico {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="uv-header">
+    <div class="uv-left">
+      <img src="imagem/espelhodomal.png" alt="Logo" class="logo-header" onerror="this.style.display='none'">
+      <h1 class="uv-title"><span class="accent">Dark</span> Mirror Café</h1>
+    </div>
+    <nav class="uv-nav">
+      <a href="home.html">Home</a>
+      <a href="cafeteria.html" class="active">Cafeteria</a>
+      <a href="livraria.html">Livraria</a>
+      <a href="characters.html">Personagens</a>
+      <a href="loja.html">Loja</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="game.html">Jogo</a>
+      <a href="contato.html">Contato</a>
+      <a href="perfil.html">Perfil</a>
+      <button onclick="handleLogout()">Sair</button>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <section class="menu-area">
+      <h2><span>✦</span> Cardápio Encantado <span>✦</span></h2>
+
+      <!-- AVISO SOBRE COMIDAS TEMÁTICAS -->
+      <div class="aviso-tematico">
+        <span class="icone"></span>
+        <div>
+          <strong>Atenção:</strong>
+          <span class="texto">As <span class="destaque">comidas temáticas</span> (categoria especial) só podem ser comercializadas <strong>dentro da loja</strong> para preservar o design e a apresentação dos produtos.</span>
+        </div>
+      </div>
+
+      <div class="categorias-tabs" id="categoriasTabs"></div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Buscar no cardápio..." onkeyup="buscarProdutos()">
+        <button onclick="buscarProdutos()">Buscar</button>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <aside class="carrinho">
+      <h3><center>Carrinho</center><span id="cartCount"></span></h3>
+      <div class="cart-items" id="cartItems">
+        <div class="empty-cart">O espelho está vazio...</div>
+      </div>
+      <label> Endereço de Entrega
+        <input id="cartAddress" placeholder="Rua, número, bairro">
+      </label>
+      <label> Tipo de Entrega
+        <select id="cartDelivery">
+          <option value="delivery">Delivery</option>
+          <option value="pickup">Retirar na loja</option>
+        </select>
+      </label>
+      <label> Pagamento
+        <select id="cartPayment">
+          <option value="Pix">Pix</option>
+          <option value="Cartão">Cartão</option>
+          <option value="Dinheiro">Dinheiro</option>
+        </select>
+      </label>
+      <div class="btns">
+        <button class="primary" onclick="finalizarPedido()">Finalizar</button>
+        <button class="ghost" onclick="limparCarrinho()">Limpar</button>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // ============================================================
+    // CARRINHO COMPARTILHADO
+    // ============================================================
+    const CART_KEY = 'cartGlobal';
+
+    function getCart() {
+      try {
+        const saved = localStorage.getItem(CART_KEY);
+        return saved ? JSON.parse(saved) : [];
+      } catch (e) { return []; }
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      atualizarCarrinhoUI();
+    }
+
+    function adicionarAoCarrinho(id, nome, preco, tipo = 'cafe') {
+      const user = getUsuarioLogado();
+      if (!user) {
+        mostrarToast("Faça login para adicionar itens");
+        setTimeout(() => window.location.href = 'login.html', 1000);
+        return;
+      }
+
+      let cart = getCart();
+      const existente = cart.find(i => i.id === id && i.tipo === tipo);
+
+      if (existente) {
+        existente.qty += 1;
+      } else {
+        cart.push({ id, name: nome, price: preco, qty: 1, tipo: tipo });
+      }
+
+      saveCart(cart);
+      mostrarToast(`✓ ${nome} adicionado ao carrinho!`);
+    }
+
+    function alterarQtd(idx, delta) {
+      let cart = getCart();
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart(cart);
+    }
+
+    function removerItem(idx) {
+      let cart = getCart();
+      cart.splice(idx, 1);
+      saveCart(cart);
+      mostrarToast("Item removido");
+    }
+
+    function limparCarrinho() {
+      if (confirm('Limpar todo o carrinho?')) {
+        saveCart([]);
+        mostrarToast("Carrinho limpo");
+      }
+    }
+
+    function atualizarCarrinhoUI() {
+      const container = document.getElementById('cartItems');
+      const cart = getCart();
+      container.innerHTML = '';
+
+      if (!cart.length) {
+        container.innerHTML = '<div class="empty-cart">O espelho está vazio...</div>';
+        document.getElementById('cartCount').textContent = '';
+        return;
+      }
+
+      let total = 0;
+      let temTematico = false;
+
+      cart.forEach((item, idx) => {
+        total += item.price * item.qty;
+        if (item.tipo === 'tematico') temTematico = true;
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name} ${item.tipo === 'tematico' ? '🏷️' : ''}</div>
+            <div class="cart-item-price">R$ ${item.price.toFixed(2)} x${item.qty}</div>
+          </div>
+          <div class="cart-item-controls">
+            <span>R$ ${(item.price * item.qty).toFixed(2)}</span>
+            <button onclick="alterarQtd(${idx},1)">+</button>
+            <button onclick="alterarQtd(${idx},-1)">-</button>
+            <button class="remove" onclick="removerItem(${idx})">✕</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      // Adiciona aviso se houver itens temáticos
+      if (temTematico) {
+        const aviso = document.createElement('div');
+        aviso.className = 'aviso-cart-tematico';
+        aviso.innerHTML = '⚠️ <strong>Itens temáticos</strong> disponíveis apenas para <strong>retirada na loja</strong>';
+        container.appendChild(aviso);
+      }
+
+      const totalDiv = document.createElement('div');
+      totalDiv.className = 'cart-total';
+      totalDiv.textContent = `Total: R$ ${total.toFixed(2)}`;
+      container.appendChild(totalDiv);
+
+      const qtdTotal = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cartCount').textContent = `(${qtdTotal})`;
+    }
+
+    function finalizarPedido() {
+      const cart = getCart();
+      if (!cart.length) { mostrarToast("Carrinho vazio"); return; }
+
+      const user = getUsuarioLogado();
+      if (!user) { mostrarToast("Faça login para finalizar"); setTimeout(() => window.location.href = 'login.html', 1000); return; }
+
+      const delivery = document.getElementById('cartDelivery').value;
+      const address = document.getElementById('cartAddress').value;
+      const payment = document.getElementById('cartPayment').value;
+
+      // VERIFICAÇÃO DE ITENS TEMÁTICOS
+      const itensTematicos = cart.filter(item => item.tipo === 'tematico');
+      if (itensTematicos.length > 0 && delivery === 'delivery') {
+        const nomes = itensTematicos.map(i => i.name).join(', ');
+        if (!confirm(`⚠️ Os seguintes itens temáticos não podem ser entregues por delivery:\n\n${nomes}\n\nEles só estão disponíveis para retirada na loja.\n\nDeseja continuar com a retirada?`)) {
+          return;
+        }
+        // Se confirmar, muda automaticamente para retirada
+        document.getElementById('cartDelivery').value = 'pickup';
+        mostrarToast("🔄 Alterado para retirada na loja", 'warning');
+      }
+
+      if (delivery === 'delivery' && !address.trim()) { mostrarToast("Endereço obrigatório para delivery"); return; }
+
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+      let pedidos = [];
+      try {
+        const saved = localStorage.getItem('pedidos');
+        if (saved) pedidos = JSON.parse(saved);
+      } catch (e) { }
+
+      const novoPedido = {
+        id: Date.now(),
+        usuario_id: user.id,
+        cliente: user.nome,
+        nome_cliente: user.nome,
+        email_cliente: user.email || '',
+        tipo_entrega: document.getElementById('cartDelivery').value === 'delivery' ? 'delivery' : 'retirada',
+        endereco: document.getElementById('cartDelivery').value === 'delivery' ? address : null,
+        pagamento: payment,
+        itens: cart.map(i => ({
+          id: i.id,
+          nome: i.name,
+          quantidade: i.qty,
+          preco_unit: i.price,
+          tipo: i.tipo
+        })),
+        total: total,
+        status: 'pendente',
+        createdAt: new Date().toISOString(),
+      };
+
+      pedidos.push(novoPedido);
+      localStorage.setItem('pedidos', JSON.stringify(pedidos));
+
+      saveCart([]);
+      document.getElementById('cartAddress').value = '';
+
+      mostrarToast(`✅ Pedido #${novoPedido.id} realizado! Total: R$ ${total.toFixed(2)}`);
+
+      setTimeout(() => {
+        if (confirm('Pedido realizado com sucesso! Deseja ver seus pedidos?')) {
+          window.location.href = 'perfil.html';
+        }
+      }, 500);
+    }
+
+    function mostrarToast(msg, tipo = 'success') {
+      let toast = document.createElement('div');
+      toast.className = `toast ${tipo === 'warning' ? 'toast-warning' : ''}`;
+      toast.textContent = msg;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 2800);
+    }
+
+    function getUsuarioLogado() {
+      try {
+        let user = sessionStorage.getItem('user') || localStorage.getItem('currentUser');
+        return user ? JSON.parse(user) : null;
+      } catch (e) { return null; }
+    }
+
+    function handleLogout() {
+      if (confirm('Deseja realmente sair?')) {
+        sessionStorage.clear();
+        localStorage.removeItem('currentUser');
+        window.location.href = 'login.html';
+      }
+    }
+
+    // ============================================================
+    // PRODUTOS DA CAFETERIA
+    // ============================================================
+
+    const categoriasNomes = {
+      1: "Cafés Quentes",
+      2: "Chás",
+      3: "Doces & Bolos",
+      4: "Bebidas Frias",
+      5: "Salgados",
+      6: "Sucos & Naturais",
+      7: "Comidas Temáticas"
+    };
+
+    const PRODUTOS_PADRAO = [
+      // ── CAFÉ ─────────────────────────────────────────────────────────────────
+      { id: 1, nome: 'Cappuccino', descricao: 'Cappuccino cremoso com arte no leite', preco: 9.90, cat: 1, img: 'https://static.itdg.com.br/images/auto-auto/40ea2d90b068df7dfb5e98a66ab502cc/cappuccino.jpg', est: 50 },
+      { id: 2, nome: 'Espresso', descricao: 'Espresso clássico e intenso', preco: 7.00, cat: 1, img: 'https://cheirinbao.com.br/storage/2024/04/cafe-expresso-ou-coado-tem-mais-cafeina.webp', est: 100 },
+      { id: 3, nome: 'Mocha de Chocolate Belga', descricao: 'Café com chocolate belga', preco: 11.00, cat: 1, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQX4qPpefVQaO41CkYly-mZ-ofke1ZhbpT_sg&s', est: 30 },
+      { id: 4, nome: 'Latte de Baunilha', descricao: 'Latte suave com baunilha', preco: 10.50, cat: 1, img: 'https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/vanilla_latte.jpg', est: 40 },
+      { id: 5, nome: 'Café Coado Artesanal', descricao: 'Método tradicional artesanal', preco: 8.00, cat: 1, img: 'https://cdn.awsli.com.br/19/19830/produto/42146490/0d1cb3f6f5.jpg', est: 60 },
+      { id: 6, nome: 'Macchiato Caramelizado', descricao: 'Espresso com caramelo', preco: 10.00, cat: 1, img: 'https://www.nescafe.com/br/sites/default/files/2024-09/NES_SBU_Recipes%202024_Website_Caramel%20Ice%20Coffee_Hero%20Banner_1066x1066.jpg', est: 35 },
+      { id: 7, nome: 'Affogato', descricao: 'Espresso com sorvete de baunilha', preco: 12.00, cat: 1, img: 'https://milkmellowgelato.com.br/wp-content/uploads/2023/08/affogato-threeByTwoMediumAt2X-v2.jpg', est: 25 },
+      { id: 8, nome: 'Café com Leite', descricao: 'Clássico brasileiro', preco: 8.50, cat: 1, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9s7T5wsIBRG0WavVjEI8cunrRcW5qXt_lBQ&s', est: 70 },
+      { id: 9, nome: 'Flat White', descricao: 'Café australiano cremoso', preco: 9.50, cat: 1, img: 'https://uniquecafes.com.br/wp-content/uploads/2021/08/Destaque-Flat-White.jpg', est: 45 },
+      { id: 10, nome: 'Irish Coffee', descricao: 'Café irlandês sem álcool', preco: 12.50, cat: 1, img: 'https://www.pamperedchef.com/iceberg/com/recipe/2132757-lg.jpg', est: 20 },
+      { id: 38, nome: 'Ristretto', descricao: 'Espresso mais concentrado e intenso', preco: 7.50, cat: 1, img: 'https://cafedifamiglia.com.br/wp-content/uploads/2024/05/ristretto-a-alma-intensa-do-cafe-espresso.jpg', est: 80 },
+      { id: 39, nome: 'Lungo', descricao: 'Espresso alongado com mais água', preco: 7.50, cat: 1, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRctzNn4UH11fB8vhhTSKNoSRIaFFCuSir-RA&s', est: 75 },
+      { id: 40, nome: 'Cortado', descricao: 'Espresso com toque de leite vaporizado', preco: 8.50, cat: 1, img: 'https://cdn.shopify.com/s/files/1/0801/7530/0936/files/WK_Social_10062022_4_2048x2048.png?v=1711995048', est: 60 },
+      { id: 41, nome: 'Café Vienense', descricao: 'Café com chantilly e chocolate', preco: 11.50, cat: 1, img: 'https://thumbs.dreamstime.com/b/caf%C3%A9-vienense-quente-com-chantiliy-90466263.jpg', est: 40 },
+      { id: 42, nome: 'Café Turco', descricao: 'Tradicional café turco aromático', preco: 9.00, cat: 1, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqJMmT2eLGBHCv4OtpxopFWYbzWp-d5H5F5Q&s', est: 35 },
+      { id: 43, nome: 'Café Bombom', descricao: 'Espresso com leite condensado', preco: 10.00, cat: 1, img: 'https://cdn7.kiwilimon.com/recetaimagen/41487/1200x600/56650.jpg.webp', est: 45 },
+      { id: 44, nome: 'Americano', descricao: 'Espresso diluído em água quente', preco: 7.50, cat: 1, img: 'https://guadarrama.coffee/cdn/shop/articles/cafe-americano-en-la-taza.jpg?v=1726039331&width=1100', est: 90 },
+      { id: 45, nome: 'Moccaccino', descricao: 'Cappuccino com chocolate', preco: 10.50, cat: 1, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEms0z96WprXGWzAo1wQhKBsHNXguRJKTD_w&s', est: 50 },
+      { id: 46, nome: 'Café com Doce de Leite', descricao: 'Espresso com doce de leite argentino', preco: 11.00, cat: 1, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTR_Jf5rHnUEoWTESmOGTLOvOSR7t4Y8_R2_A&s', est: 40 },
+      { id: 47, nome: 'Café Cremoso', descricao: 'Café batido com açúcar formando creme', preco: 9.50, cat: 1, img: 'https://d21wiczbqxib04.cloudfront.net/MXAkEQVe8tquBrTJSAK9r_JSY5U=/0x600/smart/https://osuper-ecommerce-supernahora.s3.sa-east-1.amazonaws.com/2036e399-5ed25a1e61b6b6123ce10c85aafc15d8c50f566778fa6.jpg', est: 55 },
+      { id: 48, nome: 'Café Pingado', descricao: 'Café forte com gota de leite', preco: 6.50, cat: 1, img: 'https://www.grupoutam.com.br/_temas/t_site/imagens/pingado.jpg', est: 85 },
+      { id: 49, nome: 'Cappuccino Nutella', descricao: 'Cappuccino com Nutella', preco: 13.00, cat: 1, img: 'https://i.pinimg.com/736x/06/54/2f/06542f43d389f12cf35d2fc4ee44807f.jpg', est: 30 },
+      { id: 50, nome: 'Café Melado', descricao: 'Café com melado de cana', preco: 8.00, cat: 1, img: 'https://www.mexidodeideias.com.br/wp-content/uploads/2010/10/cafe-com-melado-foto-final2013.jpg', est: 45 },
+      { id: 51, nome: 'Latte de Avelã', descricao: 'Latte com xarope de avelã', preco: 10.50, cat: 1, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDWKCbZhSj6fo0Vzz7dq6G-QjWViM8LUP5rw&s', est: 40 },
+      { id: 52, nome: 'Café com Especiarias', descricao: 'Blend com canela, cravo e cardamomo', preco: 9.50, cat: 1, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNBIsDyXt5RZ0CKk2EaEWHVlxwt1iT-PDO3Q&s', est: 35 },
+      { id: 53, nome: 'Café au Lait', descricao: 'Estilo francês com leite quente', preco: 8.50, cat: 1, img: 'https://images.ctfassets.net/v601h1fyjgba/CCwO1JxpaUZpPLM7cas6j/6875a86a118947fe54825092c2fdd645/Cafe_Au_Lait.jpg', est: 60 },
+      { id: 54, nome: 'Piccolo Latte', descricao: 'Ristretto com leite vaporizado', preco: 8.00, cat: 1, img: 'https://images.squarespace-cdn.com/content/v1/50e25057e4b0395512a28b45/1415267164876-XI06O02WPKPYF5RRH0YR/Piccollo+Latte.jpeg', est: 50 },
+      { id: 55, nome: 'Café Mazagran', descricao: 'Café frio com limão', preco: 9.00, cat: 1, img: 'https://receitasda.erikadecastropereira.com.br/images/receitas/2018/receita-mazagran.jpg', est: 40 },
+      { id: 56, nome: 'Cappuccino Canela', descricao: 'Cappuccino polvilhado com canela', preco: 10.00, cat: 1, img: 'https://www.bongusto.ind.br/wp-content/uploads/2023/06/mockup-galeria-capuccino-canela-1.jpg', est: 55 },
+      { id: 57, nome: 'Café com Mel', descricao: 'Espresso adoçado com mel puro', preco: 8.50, cat: 1, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTK0CvaCcDNy_V9LGjupDbnPGmyg3kDEWqN1w&s', est: 50 },
+      // ── CHÁ ──────────────────────────────────────────────────────────────────
+      { id: 11, nome: 'Chá de Camomila', descricao: 'Relaxante e suave', preco: 6.00, cat: 2, img: 'https://www.estadao.com.br/resizer/x-4QkqYuMmd2cquZcUMQ-pWS7Gg=/arc-anglerfish-arc2-prod-estadao/public/NHYCJP5SCZEMHFT6HM7EKBWW7A.jpeg', est: 80 },
+      { id: 12, nome: 'Chá Preto com Canela', descricao: 'Aromático e encorpado', preco: 6.50, cat: 2, img: 'https://www.seara.com.br/wp-content/uploads/2025/09/m0525-receita-de-cha-01-cha-preto-com-especiarias-990x542-1.webp', est: 60 },
+      { id: 13, nome: 'Chá Verde com Limão', descricao: 'Refrescante e antioxidante', preco: 6.50, cat: 2, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRF_gN5xbiiWHOMW_pSBIWiQHfuJaHLI7e2Ig&s', est: 70 },
+      { id: 58, nome: 'Chá Branco', descricao: 'Delicado e suave', preco: 7.50, cat: 2, img: 'https://diariodonordeste.verdesmares.com.br/image/contentid/policy:1.3168968:1639056379/cha-branco.jpg?f=default&$p$f=2a96723', est: 50 },
+      { id: 59, nome: 'Chá Oolong', descricao: 'Semi-oxidado aromático', preco: 8.00, cat: 2, img: 'https://www.meiwei.com.br/cdn/shop/articles/oolong_1.jpg?v=1727462116', est: 45 },
+      { id: 60, nome: 'Chá Mate', descricao: 'Energizante natural', preco: 6.50, cat: 2, img: 'https://s2-casaejardim.glbimg.com/T8cyKR-25xRNA__6CblMgH72TJA=/0x0:1400x1146/924x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_a0b7e59562ef42049f4e191fe476fe7d/internal_photos/bs/2023/B/p/9CChOKS3quBrAGlk5OiQ/receita-cha-erva-mate-especiarias-casa-jardim-raquel-magalhaes-5-.jpg', est: 70 },
+      { id: 61, nome: 'Chá de Hibisco', descricao: 'Refrescante e antioxidante', preco: 6.50, cat: 2, img: 'https://totalpass.com/wp-content/uploads/2025/02/cha-de-hibisco.jpg', est: 65 },
+      { id: 62, nome: 'Chá de Gengibre', descricao: 'Picante e revigorante', preco: 7.00, cat: 2, img: 'https://s2-receitas.glbimg.com/WhV3zakLC5ErFP6MXzspUCGzg9k=/0x0:1254x836/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2021/m/V/NAw8TWSHe607YafcPclQ/cha-de-gengibre.jpg', est: 55 },
+      { id: 63, nome: 'Chá Earl Grey', descricao: 'Preto com bergamota', preco: 7.50, cat: 2, img: 'https://www.receiteria.com.br/wp-content/uploads/cha-earl-grey.png', est: 60 },
+      { id: 64, nome: 'Chá de Jasmim', descricao: 'Floral e aromático', preco: 8.00, cat: 2, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT56hvJqe6RXyPokSzvbP5wByJlXn2OQHNhJg&s', est: 50 },
+      { id: 65, nome: 'Chá Chai', descricao: 'Especiarias indianas', preco: 8.50, cat: 2, img: 'https://www.bonsfluidos.com.br/wp-content/uploads/2025/08/CAPA-BONS-FLU1DOS-2025-08-11T152003.569.jpg', est: 55 },
+      { id: 67, nome: 'Chá de Frutas Vermelhas', descricao: 'Blend frutado e vibrante', preco: 7.50, cat: 2, img: 'https://img.freepik.com/fotos-premium/cha-de-frutas-vermelhas-na-xicara-e-bule_105694-54.jpg', est: 60 },
+      { id: 68, nome: 'Chá Matcha', descricao: 'Verde japonês em pó', preco: 12.00, cat: 2, img: 'https://image.tuasaude.com/media/article/ec/kx/beneficios-do-cha-matcha_54854.jpg?width=686&height=487', est: 40 },
+      { id: 69, nome: 'Chá de Erva Doce', descricao: 'Digestivo e aromático', preco: 6.00, cat: 2, img: 'https://conteudo.imguol.com.br/c/entretenimento/33/2021/12/28/cha-de-erva-doce-1640724409139_v2_900x506.jpg', est: 70 },
+      { id: 70, nome: 'Chá de Capim Limão', descricao: 'Cítrico e relaxante', preco: 6.50, cat: 2, img: 'https://jpimg.com.br/uploads/2024/07/7-beneficios-do-cha-de-capim-limao-e-como-usa-lo-com-seguranca.jpg', est: 65 },
+      { id: 71, nome: 'Chá de Lavanda', descricao: 'Calmante e floral', preco: 7.50, cat: 2, img: 'https://p2.trrsf.com/image/fget/cf/500/0/images.terra.com/2025/10/06/408902048-capa-bons-fluidos-2025-10-06t152116189.jpg', est: 45 },
+      { id: 72, nome: 'Chá de Canela', descricao: 'Quente e aromático', preco: 6.50, cat: 2, img: 'https://www.grupopq.com.br/wp-content/uploads/2022/04/SITE-3-1024x1024.jpg', est: 60 },
+      { id: 73, nome: 'Chá Detox', descricao: 'Blend purificante', preco: 8.00, cat: 2, img: 'https://www.tupi.fm/wp-content/uploads/2025/01/Cha-de-Gengibre-e-Limao_1736998376226.jpg', est: 50 },
+      { id: 74, nome: 'Chá de Maçã e Canela', descricao: 'Reconfortante e doce', preco: 7.00, cat: 2, img: 'https://www.receiteria.com.br/wp-content/uploads/cha-de-maca-com-canela-01.jpg', est: 55 },
+      { id: 75, nome: 'Chá de Menta e Abacaxi', descricao: 'Tropical e refrescante', preco: 7.50, cat: 2, img: 'https://s2.glbimg.com/bW0JM8xhBYViyAASDGRV2UxHkc4=/e.glbimg.com/og/ed/f/original/2020/12/15/refrescante-frozen-de-abacaxi-com-hortela-e-opcao-detox.jpg', est: 50 },
+      { id: 76, nome: 'Chá de Pêssego', descricao: 'Frutado e suave', preco: 7.00, cat: 2, img: 'https://img.freepik.com/fotos-premium/xicara-com-cha-gelado-de-pessego_23-2148550532.jpg', est: 55 },
+      { id: 77, nome: 'Chá de Morango', descricao: 'Doce e aromático', preco: 7.50, cat: 2, img: 'https://www.dicasdemulher.com.br/wp-content/uploads/2021/09/cha-de-morango-01.jpeg', est: 50 },
+      { id: 78, nome: 'Chá de Rosa Mosqueta', descricao: 'Rico em vitamina C', preco: 8.00, cat: 2, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdgvx6to2JsmtXahlc-M0PDydEfdmPjuRcJQ&s', est: 45 },
+      { id: 79, nome: 'Chá de Boldo', descricao: 'Digestivo tradicional', preco: 6.00, cat: 2, img: 'https://vitat.com.br/wp-content/uploads/2023/08/cha-de-boldo.jpg', est: 65 },
+      { id: 80, nome: 'Chá de Melissa', descricao: 'Calmante natural', preco: 6.50, cat: 2, img: 'https://www.dicasdemulher.com.br/wp-content/uploads/2022/02/cha-de-melissa-00.webp', est: 60 },
+      { id: 81, nome: 'Chá Pu-erh', descricao: 'Fermentado e terroso', preco: 9.00, cat: 2, img: 'https://teashop.com.br/cdn/shop/files/cha-vermelho-pu-erh-frutas-do-bosque-tea-shop-9607192.png?v=1753792666&width=960', est: 35 },
+      { id: 82, nome: 'Chá de Hortelã com Gengibre', descricao: 'Digestivo e picante', preco: 7.00, cat: 2, img: 'https://jpimg.com.br/uploads/2024/07/5-receitas-de-chas-com-hortela-para-os-dias-frios.jpg', est: 55 },
+      { id: 83, nome: 'Chá de Açafrão', descricao: 'Anti-inflamatório dourado', preco: 8.50, cat: 2, img: 'https://image.tuasaude.com/media/article/wi/al/cha-de-acafrao_64262.jpg', est: 40 },
+      // ── DOCES ─────────────────────────────────────────────────────────────────
+      { id: 15, nome: 'Cheesecake de Frutas Vermelhas', descricao: 'Cremoso e delicioso', preco: 14.00, cat: 3, img: 'https://blog.docemalu.com.br/wp-content/uploads/2025/06/unnamed-78.jpg', est: 15 },
+      { id: 16, nome: 'Brownie de Chocolate', descricao: 'Intenso e úmido', preco: 8.50, cat: 3, img: 'https://moinhoglobo.com.br/wp-content/uploads/2016/02/51-Brownie-scaled.jpg', est: 40 },
+      { id: 84, nome: 'Torta de Limão', descricao: 'Cítrica e refrescante', preco: 12.00, cat: 3, img: 'https://guiadacozinha.com.br/wp-content/uploads/2018/04/torta-de-limao-facil.jpg', est: 20 },
+      { id: 85, nome: 'Petit Gateau', descricao: 'Bolo quente com sorvete', preco: 16.00, cat: 3, img: 'https://www.nutrifrios.com.br/wp-content/uploads/2018/11/01.0163-PETIT-GATEAU-100g-C36-1-1.jpg', est: 15 },
+      { id: 86, nome: 'Tiramisu', descricao: 'Clássico italiano', preco: 15.00, cat: 3, img: 'https://blog.colibrifestas.com.br/wp-content/uploads/2025/09/tiramisu-pedaco-prato-branco.jpg', est: 18 },
+      { id: 87, nome: 'Mousse de Chocolate', descricao: 'Cremoso e intenso', preco: 10.00, cat: 3, img: 'https://www.receitasnestle.com.br/sites/default/files/srh_recipes/369562012750bd46ceaeef5d59a23229.jpg', est: 30 },
+      { id: 88, nome: 'Pavlova', descricao: 'Merengue com frutas', preco: 13.00, cat: 3, img: 'https://assets.tmecosys.com/image/upload/t_web_rdp_recipe_584x480_1_5x/img/recipe/ras/Assets/75CA8DFD-C4BF-4524-8DC9-7DEB8DC8E340/Derivates/B21D7C51-C3F8-41F1-B867-FC42C61956C9.jpg', est: 15 },
+      { id: 89, nome: 'Profiteroles', descricao: 'Massa choux com chocolate', preco: 14.00, cat: 3, img: 'https://s2.glbimg.com/73iDQkcJwpi7Ao2c91HxQ-VlgLQ=/e.glbimg.com/og/ed/f/original/2016/03/30/12_1.jpg', est: 20 },
+      { id: 90, nome: 'Éclair', descricao: 'Bomba francesa', preco: 11.00, cat: 3, img: 'https://staticcookist.akamaized.net/wp-content/uploads/sites/22/2025/03/eclairs-header-1200x675.jpeg', est: 25 },
+      { id: 91, nome: 'Macaron', descricao: 'Delicado francês (unidade)', preco: 5.00, cat: 3, img: 'https://static.wixstatic.com/media/8024f8_0a8fc3fb5403423a8239b4122c8adfcb~mv2.png/v1/fill/w_568,h_368,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/8024f8_0a8fc3fb5403423a8239b4122c8adfcb~mv2.png', est: 60 },
+      { id: 92, nome: 'Panacota', descricao: 'Cremosa com calda', preco: 11.00, cat: 3, img: 'https://s2-receitas.glbimg.com/fkbAb7fTTu_emkmGWgPWj8I-6lA=/0x0:677x452/924x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_e84042ef78cb4708aeebdf1c68c6cbd6/internal_photos/bs/2021/l/N/bkmTJyQtm6f9qlqqpj0Q/panna.jpg', est: 25 },
+      { id: 93, nome: 'Torta Red Velvet', descricao: 'Aveludada vermelha', preco: 14.00, cat: 3, img: 'https://www.receitasnestle.com.br/sites/default/files/srh_recipes/4f012df686c9759da04453742d8f3360.jpg', est: 18 },
+      { id: 94, nome: 'Torta de Nozes', descricao: 'Crocante e aromática', preco: 13.00, cat: 3, img: 'https://www.receitasnestle.com.br/sites/default/files/srh_recipes/efdaa07ff25d0d0263ece9f2c59c1bb9.jpg', est: 20 },
+      { id: 95, nome: 'Bolo de Cenoura com Chocolate', descricao: 'Clássico brasileiro', preco: 9.00, cat: 3, img: 'https://bolosparavender.com/wp-content/uploads/2019/11/calda-de-chocolate-para-bolo-de-cenoura-1200x987.jpg', est: 35 },
+      { id: 96, nome: 'Mil-Folhas', descricao: 'Camadas crocantes', preco: 12.00, cat: 3, img: 'https://guiadacozinha.com.br/wp-content/uploads/2018/07/mil-folhas-de-baunilha.webp', est: 20 },
+      { id: 97, nome: 'Torta Alemã', descricao: 'Creme e chocolate', preco: 14.00, cat: 3, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7OOAkL58uEw4Ke5KC9yZdlvmwXOzBz3k4OA&s', est: 18 },
+      { id: 98, nome: 'Pudim de Leite', descricao: 'Tradicional e cremoso', preco: 8.00, cat: 3, img: 'https://cozinhaglobo.com.br/wp-content/uploads/2023/07/pudim-de-leite-1024x682.jpg', est: 40 },
+      { id: 99, nome: 'Quindim', descricao: 'Coco e gemas douradas', preco: 6.00, cat: 3, img: 'https://mattumacedo.com.br/wp-content/uploads/2023/04/Receita-de-Quindim.jpeg', est: 45 },
+      { id: 100, nome: 'Brigadeiro Gourmet', descricao: 'Trio de sabores', preco: 7.00, cat: 3, img: 'https://guiadacozinha.com.br/wp-content/uploads/2018/04/Brigadeiro-de-cafe-facil.jpg', est: 50 },
+      { id: 101, nome: 'Bolo de Pote', descricao: 'Cremoso em camadas', preco: 8.50, cat: 3, img: 'https://hotmart.s3.amazonaws.com/product_pictures/3698d795-7e2d-4600-a706-ea60b690a583/bolosnopote2.jpeg', est: 40 },
+      { id: 102, nome: 'Torta Banoffee', descricao: 'Banana, doce de leite e chantilly', preco: 13.00, cat: 3, img: 'https://piraque.com.br/wp-content/uploads/2020/12/torta_banoffee.jpg', est: 18 },
+      { id: 103, nome: 'Sonho', descricao: 'Recheado com creme', preco: 6.50, cat: 3, img: 'https://isabela.com.br/wp-content/uploads/2021/02/sonho.png', est: 35 },
+      { id: 104, nome: 'Carolinas', descricao: 'Massa choux recheada', preco: 10.00, cat: 3, img: 'https://reservademinas.com.br/wp-content/uploads/2024/11/receitas8.1.png', est: 25 },
+      { id: 105, nome: 'Bolo Nega Maluca', descricao: 'Chocolate molhadinho', preco: 9.00, cat: 3, img: 'https://bolosparavender.com/wp-content/uploads/2019/02/receita-de-bolo-nega-maluca-1200x901.jpeg', est: 30 },
+      { id: 106, nome: 'Churros', descricao: 'Espanhol com doce de leite', preco: 8.00, cat: 3, img: 'https://i.ytimg.com/vi/se9OKP8mCsA/maxresdefault.jpg', est: 40 },
+      { id: 107, nome: 'Torta Holandesa', descricao: 'Chocolate crocante', preco: 14.00, cat: 3, img: 'https://i.ytimg.com/vi/y_-N0IICb7A/maxresdefault.jpg', est: 18 },
+      { id: 108, nome: 'Bolo de Fubá', descricao: 'Tradicional mineiro', preco: 7.00, cat: 3, img: 'https://blog.nagumo.com.br/wp-content/uploads/2025/05/como-fazer-bolo-de-fuba.jpg', est: 35 },
+      { id: 109, nome: 'Torta de Morango', descricao: 'Frutas frescas e creme', preco: 15.00, cat: 3, img: 'https://www.receiteria.com.br/wp-content/uploads/torta-de-morango-capa.jpeg', est: 15 },
+      { id: 110, nome: 'Bolo Formigueiro', descricao: 'Com chocolate granulado', preco: 8.00, cat: 3, img: 'https://guiadacozinha.com.br/wp-content/uploads/2019/10/bolo-formigueiro-brigadeiro.jpg', est: 35 },
+      { id: 111, nome: 'Creme Brulée', descricao: 'Clássico francês caramelizado', preco: 13.00, cat: 3, img: 'https://assets.tmecosys.com/image/upload/t_web_rdp_recipe_584x480_1_5x/img/recipe/ras/Assets/2af5146b9eb248e3779a2257c8a15405/Derivates/8320daaa84e57508997471c53529a3a830e9463a.jpg', est: 20 },
+      // ── BEBIDAS FRIAS ─────────────────────────────────────────────────────────
+      { id: 17, nome: 'Frapuccino', descricao: 'Café gelado batido', preco: 12.00, cat: 4, img: 'https://saboreiaavida.nestle.pt/sites/default/files/styles/receita_card_620x560/public/2020-06/Frapuccino_de_Chocolate.png?h=fd38a500&itok=I-j48WK2', est: 30 },
+      { id: 18, nome: 'Café Gelado', descricao: 'Cold brew clássico', preco: 9.00, cat: 4, img: 'https://receitadaboa.com.br/wp-content/uploads/2024/09/cafe-gelado.jpg', est: 50 },
+      { id: 30, nome: 'Choco Mint Latte', descricao: 'Chocolate com toque de menta', preco: 11.90, cat: 4, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwzpwkczFIMv6UaL-Sks80mBVhNfME8A2KuQ&s', est: 30 },
+      { id: 31, nome: 'Mocha Cookies', descricao: 'Café, leite e biscoito triturado', preco: 13.90, cat: 4, img: 'https://www.afarmgirlsdabbles.com/wp-content/uploads/2023/05/Mocha-Cookie-Crumble-Frappuccino-afarmgirlsdabbles-01h.jpg', est: 50 },
+      { id: 32, nome: 'Frappé de Caramelo', descricao: 'Gelado e cremoso', preco: 14.50, cat: 4, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9Fy_RJP_rKwVmlmYHfRUSRBn5exbsZS_zqQ&s', est: 50 },
+      { id: 33, nome: 'Iced Chai Latte', descricao: 'Leve e exótico', preco: 13.50, cat: 4, img: 'https://mocktail.net/wp-content/uploads/2022/03/Iced-Chai-Tea-Latte_4-IG.jpg', est: 60 },
+      { id: 34, nome: 'Milkshake Mystic', descricao: 'Doce, gelado e mágico', preco: 14.00, cat: 4, img: 'https://www.dillons.com/content/v2/binary/recipe/images/5eea16d89da07c17cb2b273e-original.jpg', est: 50 },
+      { id: 35, nome: 'Velvet Latte', descricao: 'Textura aveludada e sabor suave', preco: 13.00, cat: 4, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIW5JtYB3hTvs38GkX1-pCB8fot2vm_aLxgQ&s', est: 70 },
+      { id: 36, nome: 'Pink Choco', descricao: 'Rosa, doce e encantador', preco: 12.00, cat: 4, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQstQT2szwp88ijcBGpazM6mZt2hBn3AxuPfw&s', est: 30 },
+      { id: 37, nome: 'Golden Latte', descricao: 'Especiarias douradas que aquecem', preco: 12.50, cat: 4, img: 'https://www.marthastewart.com/thmb/Twwi_rIAUTORc-DMzujd_UroWdE=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/MS-1514392-golden-latte-beauty-14404-710105c882c242fbabcdca3eb87a04c0.jpg', est: 70 },
+      { id: 112, nome: 'Smoothie de Açaí', descricao: 'Energético e nutritivo', preco: 15.00, cat: 4, img: 'https://i.pinimg.com/736x/4d/5d/97/4d5d975cdcf4f913947a32e0a1818b28.jpg', est: 40 },
+      { id: 113, nome: 'Smoothie de Banana', descricao: 'Cremoso e natural', preco: 12.00, cat: 4, img: 'https://espaconatelie.com.br/wp-content/uploads/2024/10/Smoothie-de-Banana.jpg', est: 45 },
+      { id: 114, nome: 'Smoothie Tropical', descricao: 'Mix de frutas tropicais', preco: 13.50, cat: 4, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZ1Bnaj4J6xI4ZUxV36GnU9TdTgqG2Uk-NOQ&s', est: 40 },
+      { id: 115, nome: 'Limonada Suíça', descricao: 'Refrescante com casca', preco: 8.00, cat: 4, img: 'https://i.pinimg.com/564x/c5/39/96/c539968cf71924a0d4fcbbfe214b6add.jpg', est: 60 },
+      { id: 116, nome: 'Limonada de Morango', descricao: 'Doce e cítrica', preco: 9.00, cat: 4, img: 'https://receitanatureba.com.br/wp-content/uploads/2023/03/limonada-de-morango.jpg', est: 50 },
+      { id: 117, nome: 'Chocolate Gelado', descricao: 'Cremoso e intenso', preco: 11.00, cat: 4, img: 'https://www.chocolatesfaultless.com.br/wp-content/uploads/2023/10/chocolate-gelado.jpg', est: 45 },
+      { id: 118, nome: 'Matcha Latte Gelado', descricao: 'Verde e energizante', preco: 13.00, cat: 4, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcIqbJHxD4r9UmCRmbIbHAtLS0xWLEjrVYMw&s', est: 40 },
+      { id: 119, nome: 'Bubble Tea Morango', descricao: 'Com pérolas de tapioca', preco: 14.00, cat: 4, img: 'https://cdn7.kiwilimon.com/recetaimagen/39817/640x640/52366.jpg.jpg', est: 35 },
+      { id: 120, nome: 'Shakerato', descricao: 'Bebida com espuma cremosa e sabor marcante', preco: 16.00, cat: 4, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ02mHNqVS5gvLKlCPDXo80wTpVUZzUEBHz_Q&s', est: 30 },
+      { id: 121, nome: 'Vitamina de Abacate', descricao: 'Cremosa e nutritiva', preco: 12.00, cat: 4, img: 'https://espaconatelie.com.br/wp-content/uploads/2024/06/vitamina-de-abacate.jpg', est: 40 },
+      { id: 122, nome: 'Água Saborizada', descricao: 'Frutas cítricas', preco: 6.00, cat: 4, img: 'https://img.freepik.com/fotos-premium/agua-aromatizada-com-frutas-frescas-do-verao_434193-4278.jpg', est: 80 },
+      { id: 123, nome: 'Chá Gelado de Pêssego', descricao: 'Levemente adoçado', preco: 8.50, cat: 4, img: 'https://catracalivre.com.br/wp-content/uploads/2023/07/cha-gelado-pessego.jpg', est: 60 },
+      { id: 124, nome: 'Chá Gelado de Limão', descricao: 'Refrescante cítrico', preco: 8.00, cat: 4, img: 'https://www.receiteria.com.br/wp-content/uploads/cha-gelado-com-limao-1-730x913.jpg', est: 65 },
+      { id: 125, nome: 'Soda Italiana', descricao: 'Frutas vermelhas', preco: 9.00, cat: 4, img: 'https://www.estilozzo.com/wp-content/uploads/2021/02/f-soda-italiana-de-frutas-vermelhas.jpg', est: 50 },
+      { id: 126, nome: 'Mojito Sem Álcool', descricao: 'Hortelã e limão', preco: 10.00, cat: 4, img: 'https://www.receitasnestle.com.br/sites/default/files/styles/recipe_detail_desktop_new/public/srh_recipes/1398497884aa01cd7885491d99688a69.jpeg?itok=wrP-oR5a', est: 45 },
+      { id: 127, nome: 'Caipirinha de Morango', descricao: 'Sem álcool, refrescante', preco: 10.00, cat: 4, img: 'https://otempo.scene7.com/is/image/sempreeditora/gastronomia-caipirinha-de-morango-como-fazer-caipirinha-como-fazer-caipirinha-de-morango-com-pimenta-rosa-receit-XLqrkwxuwQ?qlt=90&ts=1754797970860&dpr=off', est: 40 },
+      { id: 128, nome: 'Milkshake de Oreo', descricao: 'Cookies e creme', preco: 14.00, cat: 4, img: 'https://confessionsofabakingqueen.com/wp-content/uploads/2023/04/Oreo-Milkshake-featured-image-1-of-1.jpg', est: 35 },
+      { id: 129, nome: 'Milkshake de Morango', descricao: 'Clássico cremoso', preco: 13.00, cat: 4, img: 'https://blog.novasafra.com.br/wp-content/uploads/2018/02/milkshake-de-morango.jpg', est: 40 },
+      { id: 130, nome: 'Milkshake de Chocolate', descricao: 'Intenso e gelado', preco: 13.00, cat: 4, img: 'https://www.receiteria.com.br/wp-content/uploads/receitas-de-milk-shake-de-chocolate.png', est: 40 },
+      { id: 131, nome: 'Nitro Cold Brew', descricao: 'Café gelado nitrogenado', preco: 12.00, cat: 4, img: 'https://nitrotapp.com/cdn/shop/articles/vanilla-cold-foam-nitro-cold-brew.jpg?v=1723216410', est: 30 },
+      // ── SALGADOS ──────────────────────────────────────────────────────────────
+      { id: 19, nome: 'Croissant', descricao: 'Francês tradicional', preco: 7.50, cat: 5, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1WSvxGW7cWoovgmg_f2EDI3gfAdPnCZ4-Ig&s', est: 35 },
+      { id: 20, nome: 'Sanduíche Natural', descricao: 'Leve e saudável', preco: 9.90, cat: 5, img: 'https://receitacerta.blog.br/wp-content/uploads/2024/10/receita-de-sanduiche-natural-1-jpg.webp', est: 25 },
+      { id: 132, nome: 'Pão de Queijo', descricao: 'Mineiro tradicional', preco: 5.00, cat: 5, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSY13cHEDlw-54hGLXEb3XrrJxEtcOgX7m6Jg&s', est: 60 },
+      { id: 133, nome: 'Coxinha', descricao: 'Frango cremoso', preco: 6.50, cat: 5, img: 'https://chuvisco.com.br/wp-content/uploads/2024/06/2321.jpg', est: 50 },
+      { id: 134, nome: 'Empada de Frango', descricao: 'Massa amanteigada', preco: 7.00, cat: 5, img: 'https://i.pinimg.com/736x/df/f9/ee/dff9ee0ba852193e873b966f79b373dc.jpg', est: 45 },
+      { id: 135, nome: 'Esfirra de Carne', descricao: 'Aberta tradicional', preco: 6.00, cat: 5, img: 'https://s2-receitas.glbimg.com/KEQ-ZKguwDiFCvG7ns3dfcnpxqs=/0x0:1366x768/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_1f540e0b94d8437dbbc39d567a1dee68/internal_photos/bs/2025/6/i/z2mrzpRXSuGOzSUMEjyg/esfiha-de-carne-moida-receita.jpg', est: 50 },
+      { id: 136, nome: 'Quiche Lorraine', descricao: 'Bacon e queijo', preco: 11.00, cat: 5, img: 'https://static.cordonbleu.edu/Files/MediaFile/61129.jpg', est: 25 },
+      { id: 137, nome: 'Torta de Frango', descricao: 'Fatia generosa', preco: 9.00, cat: 5, img: 'https://guiadacozinha.com.br/wp-content/uploads/2019/11/torta-de-frango-com-palmito.jpg', est: 30 },
+      { id: 138, nome: 'Wrap de Frango', descricao: 'Light e saudável', preco: 10.50, cat: 5, img: 'https://minhasreceitinhas.com.br/wp-content/uploads/2022/06/Homemade-Chicken-Shawarma-with-Vegetables.jpg', est: 30 },
+      { id: 139, nome: 'Panini', descricao: 'Prensado italiano', preco: 12.00, cat: 5, img: 'https://lirp.cdn-website.com/33406c6e/dms3rep/multi/opt/panini-3-1920w.jpg', est: 25 },
+      { id: 140, nome: 'Bruschetta', descricao: 'Tomate e manjericão', preco: 8.00, cat: 5, img: 'https://www.receiteria.com.br/wp-content/uploads/bruschetta-facil.jpg', est: 35 },
+      { id: 141, nome: 'Mini Pizza', descricao: 'Individual artesanal', preco: 10.00, cat: 5, img: 'https://s2-receitas.glbimg.com/pj9tW7d_rl2efGhpskqQud8gPeo=/0x0:1280x853/924x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_e84042ef78cb4708aeebdf1c68c6cbd6/internal_photos/bs/2020/b/m/zD3KNCT2A2LFiOMw1Gqw/mini-pizza.jpeg', est: 30 },
+      { id: 142, nome: 'Folhado', descricao: 'Massa folhada recheada', preco: 6.50, cat: 5, img: 'https://i.ytimg.com/vi/alllcOdJ2E4/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBlUWooVyMqD3WX9htNA_W84VNCPw', est: 45 },
+      { id: 143, nome: 'Risoles', descricao: 'Cremoso empanado', preco: 7.00, cat: 5, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8i19iy5no6jmyRPyEYaJ4Ofd5kmX3bPyPRQ&s', est: 40 },
+      { id: 144, nome: 'Pastel', descricao: 'Crocante recheado', preco: 7.50, cat: 5, img: 'https://s2-receitas.glbimg.com/PPW4Qw2RWMsEIkSdpskfiRT6498=/0x0:653x400/810x0/smart/filters:strip_icc()/s.glbimg.com/po/rc/media/2014/10/28/17_58_29_769_pastel_maria.jpg', est: 40 },
+      { id: 145, nome: 'Bolinha de Queijo', descricao: 'Sequinha e saborosa', preco: 6.00, cat: 5, img: 'https://vovopalmirinha.com.br/wp-content/uploads/2018/04/palm-bolinha-de-queijo.jpg', est: 50 },
+      { id: 146, nome: 'Enroladinho de Salsicha', descricao: 'Massa podre crocante', preco: 5.50, cat: 5, img: 'https://www.receiteria.com.br/wp-content/uploads/enroladinho-de-salsicha-com-catupiry-1.jpg', est: 45 },
+      { id: 147, nome: 'Joelho', descricao: 'Presunto e queijo', preco: 6.50, cat: 5, img: 'https://minhasreceitinhas.com.br/wp-content/uploads/2022/09/maxresdefault-2022-09-28T111201.325-1024x576.jpg', est: 40 },
+      { id: 148, nome: 'Pão na Chapa', descricao: 'Manteiga na chapa', preco: 5.00, cat: 5, img: 'https://www.dipaes.com.br/uploads/pao-na-chapa-5cd1b15fc66b5.jpg', est: 60 },
+      { id: 149, nome: 'Tapioca Recheada', descricao: 'Queijo coalho', preco: 8.00, cat: 5, img: 'https://conteudo.imguol.com.br/f0/2020/02/25/tapioca-de-queijo-coalho-com-frango-e-pesto-1582655206865_v2_3x4.jpg', est: 75 },
+      { id: 150, nome: 'Croquete', descricao: 'Carne moída tradicional', preco: 6.00, cat: 5, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQv9N464Ry1Z5AL54WK4Z0I8POD_uN2r_sOpA&s', est: 45 },
+      { id: 151, nome: 'Kibe', descricao: 'Assado tradicional', preco: 7.00, cat: 5, img: 'https://freskimassas.com.br/wp-content/uploads/2016/06/mini-kibe.jpg', est: 40 },
+      { id: 152, nome: 'Pão de Batata', descricao: 'Recheado com carne', preco: 7.50, cat: 5, img: 'https://i.ytimg.com/vi/fLeEsIy2AmQ/sddefault.jpg', est: 35 },
+      { id: 153, nome: 'Esfiha Fechada', descricao: 'Carne temperada', preco: 6.50, cat: 5, img: 'https://jpimg.com.br/uploads/2023/10/3-receitas-faceis-de-esfiha-aberta-e-fechada.jpg', est: 45 },
+      { id: 154, nome: 'Torta Salgada', descricao: 'Legumes e queijo', preco: 10.00, cat: 5, img: 'https://www.receiteria.com.br/wp-content/uploads/torta-salgada-de-frango-capa.jpg', est: 25 },
+      { id: 155, nome: 'Ciabatta', descricao: 'Pão italiano recheado', preco: 11.00, cat: 5, img: 'https://www.freee-foods.co.uk/wp-content/uploads/sites/2/2021/05/FR123_Ciabatta-1080-1.jpg', est: 25 },
+      { id: 156, nome: 'Focaccia', descricao: 'Italiana com alecrim', preco: 9.00, cat: 5, img: 'https://www.receiteria.com.br/wp-content/uploads/focaccia-simples.jpg', est: 30 },
+      { id: 157, nome: 'Bagel', descricao: 'Cream cheese e salmão', preco: 13.00, cat: 5, img: 'https://www.warburtons.co.uk/wp-content/uploads/2020/12/Bagel-Recipe-Card-1200x1000.png', est: 20 },
+      { id: 158, nome: 'Pão Francês Recheado', descricao: 'Queijo e presunto', preco: 6.00, cat: 5, img: 'https://i.ytimg.com/vi/aiIXRZjOoS8/sddefault.jpg', est: 50 },
+      { id: 159, nome: 'Sanduíche Vegetariano', descricao: 'Grelhados frescos', preco: 10.00, cat: 5, img: 'https://assets.unileversolutions.com/recipes-v2/36275.jpg', est: 25 },
+      { id: 160, nome: 'Cachorro Quente Gourmet', descricao: 'Salsicha artesanal', preco: 12.00, cat: 5, img: 'https://imagens.jotaja.com/produtos/c2da9843-f621-4da3-817f-ddb994351af0.jpg', est: 30 },
+      { id: 161, nome: 'Tortilha Espanhola', descricao: 'Batata e cebola', preco: 9.00, cat: 5, img: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh-dJJjH8SmwUGxRqUABAA35N4GGRHZ5mub5sAyJjIwHu9m1KLLlapWzScOd460Twj_C9eyStjRk3gXupDLBNSvMrlMxOUgWlJbIzFvFK7tNKm5okTEsPFQtdWsIh1ED_QB0hssa8zDDKM/s1600/imagem.PNG', est: 25 },
+      // ── SUCOS ─────────────────────────────────────────────────────────────────
+      { id: 21, nome: 'Suco de Laranja', descricao: 'Natural e fresco', preco: 7.00, cat: 6, img: 'https://static.ndmais.com.br/2025/05/suco-de-laranja.jpg', est: 40 },
+      { id: 22, nome: 'Suco de Morango', descricao: 'Doce e refrescante', preco: 8.00, cat: 6, img: 'https://osaboroso.com.br/wp-content/uploads/2023/09/laranja.colageno_Dsaude-3.jpg', est: 30 },
+      { id: 23, nome: 'Suco de Manga', descricao: 'Doce e encorpado', preco: 7.50, cat: 6, img: 'https://receitadaboa.com.br/wp-content/uploads/2024/12/suco-de-manga.jpg', est: 30 },
+      { id: 24, nome: 'Suco de Maracujá', descricao: 'Azedinho e relaxante', preco: 7.00, cat: 6, img: 'https://marmitexdesucesso.com.br/wp-content/uploads/2025/05/Como-fazer-suco-de-maracuja-sem-liquidificador.jpg', est: 30 },
+      { id: 25, nome: 'Suco de Limão', descricao: 'Simples e revigorante', preco: 6.00, cat: 6, img: 'https://image.tuasaude.com/media/article/ua/hv/suco-de-limao-desintoxicante_30808.jpg?width=686&height=487', est: 30 },
+      { id: 26, nome: 'Suco de Abacaxi', descricao: 'Tropical e vibrante', preco: 8.50, cat: 6, img: 'https://espaconatelie.com.br/wp-content/uploads/2024/10/suco-de-abacaxi.jpg', est: 30 },
+      { id: 27, nome: 'Suco de Goiaba', descricao: 'Cremoso e natural', preco: 7.00, cat: 6, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3ZSAgW-TYssxHRtbPZCADwciglgpD5gn3UQ&s', est: 30 },
+      { id: 28, nome: 'Suco de Maçã', descricao: 'Leve e elegante', preco: 7.00, cat: 6, img: 'https://www.estadao.com.br/resizer/7nbkBtVgBUEWm8QdxDruo7LhqAk=/arc-anglerfish-arc2-prod-estadao/public/HCQ4CZ73BNEGLLZCYQS7LUPD4M.jpeg', est: 40 },
+      { id: 29, nome: 'Suco de Frutas Vermelhas', descricao: 'Refrescante e vibrante', preco: 9.00, cat: 6, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbyNwYhb3PHiQo1WdoXDkYY5M6tTvJy8ofYg&s', est: 50 },
+      { id: 162, nome: 'Suco de Melancia', descricao: 'Hidratante e refrescante', preco: 7.50, cat: 6, img: 'https://receitadaboa.com.br/wp-content/uploads/2024/07/suco-de-melancia.jpg', est: 40 },
+      { id: 163, nome: 'Suco de Melão', descricao: 'Suave e adocicado', preco: 7.00, cat: 6, img: 'https://espaconatelie.com.br/wp-content/uploads/2024/09/suco-de-melao.jpg', est: 35 },
+      { id: 164, nome: 'Suco de Acerola', descricao: 'Rico em vitamina C', preco: 7.50, cat: 6, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqLVx-dxlbAEnqtWu_ldNDXwgwdDpI5n_lcw&s', est: 40 },
+      { id: 165, nome: 'Suco de Caju', descricao: 'Típico nordestino', preco: 7.00, cat: 6, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9MByT_Ej0u7n5wK1U0jvSSyeNlk4Z-dAxUw&s', est: 35 },
+      { id: 166, nome: 'Suco de Graviola', descricao: 'Exótico e cremoso', preco: 8.50, cat: 6, img: 'https://guiadacozinha.com.br/wp-content/uploads/2023/06/Suco-de-graviola.jpg', est: 30 },
+      { id: 167, nome: 'Suco de Pitaya', descricao: 'Vibrante e nutritivo', preco: 9.00, cat: 6, img: 'https://cdn0.tudoreceitas.com/pt/posts/2/3/9/suco_de_fruta_do_dragao_1932_600_square.jpg', est: 25 },
+      { id: 168, nome: 'Suco de Uva', descricao: 'Integral e natural', preco: 8.00, cat: 6, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjxICsoYcpWNrN-PTnkD-z421smT00hU29SA&s', est: 40 },
+      { id: 169, nome: 'Suco de Tangerina', descricao: 'Cítrico e doce', preco: 7.50, cat: 6, img: 'https://espaconatelie.com.br/wp-content/uploads/2024/10/suco-de-tangerina.jpg', est: 35 },
+      { id: 170, nome: 'Suco de Kiwi', descricao: 'Ácido e refrescante', preco: 8.50, cat: 6, img: 'https://espaconatelie.com.br/wp-content/uploads/2024/10/suco-de-kiwi.jpg', est: 30 },
+      { id: 171, nome: 'Suco de Mamão', descricao: 'Digestivo natural', preco: 7.00, cat: 6, img: 'https://www.estadao.com.br/resizer/v2/RJGJ66ZS3BHWNJ2E6VSJS4FSPI.jpg?quality=80&auth=9f7f75dde0c02c8f09b03b886ee5c53dd2a5a53544409cc2735a6bdd66dad4e3&width=1200', est: 40 },
+      { id: 172, nome: 'Suco de Pêra', descricao: 'Suave e delicado', preco: 7.50, cat: 6, img: 'https://img.freepik.com/fotos-gratis/vista-lateral-de-peras-maduras-frescas-e-metades-de-pera-com-um-copo-de-limonada-no-fundo-preto-de-madeira_141793-8083.jpg?semt=ais_hybrid&w=740&q=80', est: 35 },
+      { id: 173, nome: 'Suco Detox Verde', descricao: 'Couve, limão e gengibre', preco: 9.00, cat: 6, img: 'https://vitat.com.br/receitas/images/recipeshandler.jpg?id=85881&tipo=r&default=s', est: 35 },
+      { id: 174, nome: 'Suco Detox Vermelho', descricao: 'Beterraba e laranja', preco: 9.00, cat: 6, img: 'https://www.seara.com.br/wp-content/uploads/2025/09/R0225-suco-detox-de-beterraba-e-laranja-1200x675-1.webp', est: 35 },
+      { id: 175, nome: 'Suco de Cenoura', descricao: 'Natural e energético', preco: 7.00, cat: 6, img: 'https://receitadaboa.com.br/wp-content/uploads/2024/07/iStock-1425366724.jpg', est: 40 },
+      { id: 176, nome: 'Suco de Beterraba', descricao: 'Energizante natural', preco: 7.50, cat: 6, img: 'https://static.itdg.com.br/images/1200-630/56e67e88cbafd5df3c6eb16f8cc4b5e9/suco-de-beterraba.jpg', est: 35 },
+      { id: 177, nome: 'Suco Tropical Mix', descricao: 'Manga, maracujá e abacaxi', preco: 8.50, cat: 6, img: 'https://img.freepik.com/fotos-premium/suco-de-laranja-manga-e-abacaxi-em-uma-mesa-de-madeira_147448-3.jpg', est: 40 },
+      { id: 178, nome: 'Suco de Coco', descricao: 'Água de coco natural', preco: 8.00, cat: 6, img: 'https://conteudo.imguol.com.br/c/entretenimento/21/2018/09/23/frappe-de-coco-1537707738887_v2_1024x683.jpg', est: 45 },
+      { id: 179, nome: 'Suco de Lichia', descricao: 'Exótico e aromático', preco: 9.50, cat: 6, img: 'https://st2.depositphotos.com/16122460/44313/i/450/depositphotos_443130514-stock-photo-lychee-juice-fresh-fruits-wooden.jpg', est: 25 },
+      { id: 180, nome: 'Suco de Cajá', descricao: 'Sabor do nordeste', preco: 8.00, cat: 6, img: 'https://guiadacozinha.com.br/wp-content/uploads/2024/03/Suco-de-caja.jpg', est: 30 },
+      { id: 181, nome: 'Suco de Cupuaçu', descricao: 'Amazônico cremoso', preco: 9.00, cat: 6, img: 'https://receitas123.com/wp-content/uploads/2023/08/suco-de-cupuacu-500x395.png', est: 25 },
+      { id: 182, nome: 'Suco Energético', descricao: 'Guaraná natural e açaí', preco: 10.00, cat: 6, img: 'https://receitadaboa.com.br/wp-content/uploads/2024/10/vitamina-de-guarana-do-amazonas-com-acai.jpg', est: 30 },
+
+      // ── COMIDAS TEMÁTICAS (CAT 7) ─────────────────────────────────────────
+      { id: 200, nome: 'Cookies dos Shroud - Ignihyde', descricao: 'Perfeito para uma maratona de jogos', preco: 16.90, cat: 7, img: 'https://i.pinimg.com/1200x/d0/03/25/d00325aa0407e09260aa6dfd285f5da0.jpg', est: 20 },
+      { id: 201, nome: 'Cookies da Perfeição - Pomefiore', descricao: 'Um toque digno da realeza', preco: 17.90, cat: 7, img: 'https://i.pinimg.com/1200x/de/3f/47/de3f474b9bf023953066aadb0895f35c.jpg', est: 25 },
+      { id: 202, nome: 'Bolo do Chá das Rosas - Heartslabyul', descricao: 'A regra nº 1 é provar', preco: 18.90, cat: 7, img: 'https://i.pinimg.com/1200x/bb/81/d6/bb81d6300c85717c663bba7c11ae5642.jpg', est: 15 },
+      { id: 203, nome: 'Bentô Naipe de Ouros - Cater Diamond', descricao: 'Um lanche cheio de truques', preco: 24.90, cat: 7, img: 'https://i.pinimg.com/1200x/b8/52/cc/b852ccc98f9ff717bae25a4f605c14a6.jpg', est: 18 },
+      { id: 204, nome: 'Parfait Dálmata - Divus Crewel ', descricao: 'Uma lição de sabor', preco: 16.90, cat: 7, img: 'https://i.pinimg.com/1200x/1a/1f/b4/1a1fb4448bb86285b292a07b7200c692.jpg', est: 15 },
+      { id: 205, nome: 'Bentô Dálmata Elegante - Divus Crewel', descricao: 'Hora do almoço, pups', preco: 26.90, cat: 7, img: 'https://i.pinimg.com/1200x/0d/3b/26/0d3b26c319aa9c4f63c65f445b7ab7c7.jpg', est: 30 },
+      { id: 206, nome: 'Caldeirão de Scarabia - Kalim & Jamil', descricao: 'Sabores que brilham sob o sol do deserto', preco: 22.90, cat: 7, img: 'https://i.pinimg.com/1200x/3d/be/fc/3dbefcca5644cd0d3e162776f5d5e02a.jpg', est: 20 },
+      { id: 207, nome: 'Tentação de Epel - Epel Felmier', descricao: 'Não subestime esta maçã', preco: 13.90, cat: 7, img: 'https://i.pinimg.com/1200x/e0/f8/b8/e0f8b8e25acdce927eb727b02a810c9f.jpg', est: 18 },
+      { id: 208, nome: 'Dupla Clover & Diamond - Trey & Cater', descricao: 'Selfie primeiro, mordida depois', preco: 21.90, cat: 7, img: 'https://i.pinimg.com/1200x/05/22/e4/0522e451e70fb60bb455acc7d1d7a178.jpg', est: 22 },
+      { id: 209, nome: 'Rosa da Rainha - Riddle Rosehearts', descricao: 'Vermelho como uma ordem real', preco: 15.90, cat: 7, img: 'https://i.pinimg.com/1200x/91/60/e6/9160e6ec5f851d23bc30f2028cdda5ad.jpg', est: 15 },
+      { id: 210, nome: 'Royal Heart Cake', descricao: 'Pequeno em tamanho, real em sabor.', preco: 52.00, cat: 7, img: 'https://i.pinimg.com/736x/4f/2f/99/4f2f992044c820904383d2155e2edcf3.jpg', est: 15 },
+      { id: 211, nome: 'Birthday Azul', descricao: 'Um acordo doce demais para recusar.', preco: 23.90, cat: 7, img: 'https://i.pinimg.com/1200x/a5/09/94/a50994cd3bff22c01635b2d07e04676f.jpg', est: 15 }, 
+      { id: 212, nome: 'Overheat Orange Cake', descricao: 'Cuidado para não dar overheat.', preco: 22.90, cat: 7, img: 'https://i.pinimg.com/1200x/b2/23/24/b223242ceeac7ba7ecf4719e08cebb29.jpg', est: 15 }, 
+      { id: 213, nome: 'Cake Playful Lands ', descricao: '', preco: 24.90, cat: 7, img: 'https://i.pinimg.com/1200x/6e/a2/5e/6ea25e52cadc092bab085f1429f06f3d.jpg', est: 15 }, 
+      { id: 214, nome: 'Colheita do Caçador', descricao: '', preco: 12.90, cat: 7, img: 'https://i.pinimg.com/1200x/69/97/7e/69977ee39859d54795543a1575c965d2.jpg', est: 15 }, 
+      { id: 215, nome: 'Doçura de Copas & Maré', descricao: '', preco: 26.90, cat: 7, img: 'https://i.pinimg.com/736x/ad/e7/c5/ade7c5ac29ac7310265c0471deb94bd4.jpg', est: 15 }, 
+      { id: 216, nome: 'Rocambole Hallowen', descricao: '', preco: 18.90, cat: 7, img: 'https://i.pinimg.com/1200x/99/57/e4/9957e4af824d92885bcbfdb6a59a7033.jpg', est: 15 }, 
+      { id: 217, nome: 'Mimos da Torre de Notre-Dame', descricao: '', preco: 22.90, cat: 7, img: 'https://i.pinimg.com/1200x/3d/f7/de/3df7de269cb87784ae56c1ccc691d085.jpg', est: 15 },
+      { id: 218, nome: 'A Torre do Pacto e do Jogo', descricao: '', preco: 26.90, cat: 7, img: 'https://i.pinimg.com/1200x/62/5b/ce/625bce98bede01173b486da28e73344d.jpg', est: 15 }, 
+      { id: 219, nome: 'Cupcake do ProGamer', descricao: '', preco: 9.90, cat: 7, img: 'https://i.pinimg.com/1200x/33/6d/76/336d7630c0f014d8aa343e168bd306c9.jpg', est: 15 }, 
+      { id: 220, nome: 'Trio Inusitado de Night Raven', descricao: '', preco: 22.00, cat: 7, img: 'https://i.pinimg.com/1200x/90/fb/aa/90fbaab06a0552d227a567229f220ad9.jpg', est: 15 }, 
+      { id: 221, nome: 'Maçãs Envenenadas de Epel', descricao: '', preco: 28.00, cat: 7, img: 'https://i.pinimg.com/736x/74/65/46/7465469aa5812f25d33ece026068b3ef.jpg', est: 15 }, 
+      { id: 222, nome: 'Delícias de Morcego', descricao: '', preco: 28.00, cat: 7, img: 'https://i.pinimg.com/1200x/a6/65/b9/a665b9912749a7116331ee999e110f05.jpg', est: 15 }, 
+      { id: 223, nome: 'Torta do Desaniversário', descricao: '', preco: 89.90, cat: 7, img: 'https://i.pinimg.com/1200x/63/5c/59/635c594b715d9606db71e7b1dab45e8e.jpg', est: 15 }, 
+      { id: 224, nome: 'Cider Jelly Kalim', descricao: '', preco: 22.00, cat: 7, img: 'https://i.pinimg.com/1200x/76/36/20/763620d82d233383143c21dec1f27920.jpg', est: 15 }, 
+      { id: 225, nome: 'Os Sete Grandes', descricao: '', preco: 38.00, cat: 7, img: 'https://i.pinimg.com/1200x/d5/22/fe/d522fe02ba4fd17c6b8ad7f8f734ccaa.jpg', est: 15 }, 
+      { id: 226, nome: 'Torta de pêra do lobo', descricao: '', preco: 42.00, cat: 7, img: 'https://i.pinimg.com/1200x/eb/b2/f8/ebb2f8a5aedfb10051e1b53516fa3176.jpg', est: 15 }, 
+      { id: 227, nome: 'Deuce e os ovinhos', descricao: '', preco: 20.00, cat: 7, img: 'https://i.pinimg.com/1200x/0a/35/21/0a3521b2a7a910edeb655b466343d7aa.jpg', est: 15 }, 
+      { id: 228, nome: 'Oshiruko de Ouriços ', descricao: '', preco: 22.00, cat: 7, img: 'https://i.pinimg.com/736x/d3/44/ab/d344abf32b83324c1a97584b59fd8477.jpg', est: 15 }, 
+      { id: 229, nome: 'Agrados do Trey', descricao: '', preco: 32.00, cat: 7, img: 'https://i.pinimg.com/1200x/d3/ad/a5/d3ada58653208cf5ef6b7afcb9426bb5.jpg', est: 15 }, 
+      { id: 230, nome: 'Caldo Gelado de Moreia', descricao: '', preco: 22.00, cat: 7, img: 'https://i.pinimg.com/1200x/28/5c/ce/285cced8cf2a50ace3f47bc6929605f1.jpg', est: 15 }, 
+      { id: 231, nome: 'Ozoni da Diasomnia', descricao: '', preco: 28.00, cat: 7, img: 'https://i.pinimg.com/1200x/e1/2d/2c/e12d2c887a73f26c397b260feea95491.jpg', est: 15 },      
+    ];
+
+    function getProdutosCafe() {
+      try {
+        const saved = localStorage.getItem('admin_cafe');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed.map(p => ({
+              id: p.id,
+              nome: p.nome,
+              descricao: p.descricao || "Deliciosa opção",
+              preco: p.preco,
+              cat: p.cat || p.categoriaId || 1,
+              img: p.img || p.imagem || 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=300',
+              est: p.est !== undefined ? p.est : 50
+            }));
+          }
+        }
+      } catch (e) { console.warn('Erro ao ler admin_cafe:', e); }
+      return PRODUTOS_PADRAO;
+    }
+
+    let todosProdutos = [];
+    let categoriaAtual = null;
+
+    function renderCategorias() {
+      const container = document.getElementById('categoriasTabs');
+      container.innerHTML = '';
+
+      const categoriasExistentes = new Set();
+      todosProdutos.forEach(p => categoriasExistentes.add(p.cat));
+      const catsOrdenadas = Array.from(categoriasExistentes).sort((a, b) => a - b);
+
+      const btnTodos = document.createElement('button');
+      btnTodos.textContent = 'Todos';
+      btnTodos.classList.add('active');
+      btnTodos.onclick = () => {
+        document.querySelectorAll('#categoriasTabs button').forEach(b => b.classList.remove('active'));
+        btnTodos.classList.add('active');
+        categoriaAtual = null;
+        filtrarERenderizar();
+      };
+      container.appendChild(btnTodos);
+
+      catsOrdenadas.forEach(catId => {
+        const btn = document.createElement('button');
+        const nomeCat = categoriasNomes[catId] || `Categoria ${catId}`;
+        btn.textContent = nomeCat;
+        if (catId === 7) {
+          btn.textContent = ' ' + nomeCat;
+        }
+        btn.onclick = () => {
+          document.querySelectorAll('#categoriasTabs button').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          categoriaAtual = catId;
+          filtrarERenderizar();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderProdutos(produtos) {
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = '';
+
+      if (!produtos || produtos.length === 0) {
+        grid.innerHTML = '<p style="text-align:center;padding:50px;color:#6b5b4a;">Nenhum produto encontrado no espelho...</p>';
+        return;
+      }
+
+      produtos.forEach(prod => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.onclick = () => mostrarDetalhes(prod);
+
+        const catNome = categoriasNomes[prod.cat]?.split(' ')[0] || '';
+        const isTematico = prod.cat === 7;
+
+        card.innerHTML = `
+          <div class="product-image">
+            <img src="${prod.img}" alt="${prod.nome}" onerror="this.src='https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=300'">
+            ${isTematico ? '<span class="selo-loja">🏷️ Loja</span>' : ''}
+          </div>
+          <div class="product-info">
+            <div class="product-category">${catNome}</div>
+            <h3>${prod.nome} ${isTematico ? '' : ''}</h3>
+            <div class="price">R$ ${prod.preco.toFixed(2)}</div>
+            <button class="add-btn" onclick="event.stopPropagation(); adicionarAoCarrinho(${prod.id}, '${prod.nome.replace(/'/g, "\\'")}', ${prod.preco}, '${isTematico ? 'tematico' : 'cafe'}')">Adicionar</button>
+            ${isTematico ? '<div class="disponivel-loja">📦 Disponível apenas na loja</div>' : ''}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filtrarERenderizar() {
+      const termo = document.getElementById('searchInput').value.toLowerCase();
+      let produtos = [...todosProdutos];
+
+      if (categoriaAtual) {
+        produtos = produtos.filter(p => p.cat === categoriaAtual);
+      }
+      if (termo) {
+        produtos = produtos.filter(p => p.nome.toLowerCase().includes(termo));
+      }
+
+      renderProdutos(produtos);
+    }
+
+    function buscarProdutos() {
+      filtrarERenderizar();
+    }
+
+    function mostrarDetalhes(prod) {
+      const isTematico = prod.cat === 7;
+      let msg = `🍽️ ${prod.nome}\n\n${prod.descricao}\n\n💰 Preço: R$ ${prod.preco.toFixed(2)}\n📦 Estoque: ${prod.est} unidades`;
+      if (isTematico) {
+        msg += '\n\n⚠️ ATENÇÃO: Este produto temático está disponível APENAS para retirada na loja!';
+      }
+      alert(msg);
+    }
+
+    // Expor funções globais
+    window.adicionarAoCarrinho = adicionarAoCarrinho;
+    window.alterarQtd = alterarQtd;
+    window.removerItem = removerItem;
+    window.limparCarrinho = limparCarrinho;
+    window.finalizarPedido = finalizarPedido;
+    window.buscarProdutos = buscarProdutos;
+    window.handleLogout = handleLogout;
+
+    // Inicialização
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log("Dark Mirror Café — Cardápio Encantado");
+
+      todosProdutos = getProdutosCafe();
+
+      if (!todosProdutos.length) {
+        document.getElementById('productsGrid').innerHTML = `
+        <div style="text-align:center;color:#b8864b;padding:50px;">
+          <p style="font-size:1.4rem;">O espelho está vazio...</p>
+          <p style="margin-top:10px;font-size:0.9rem;color:#6b5b4a;">
+            <button onclick="localStorage.removeItem('admin_cafe');location.reload();" 
+              style="margin-top:14px;padding:8px 20px;background:#b8864b;color:#1a1410;border:none;border-radius:8px;cursor:pointer;font-weight:600;">
+              Restaurar cardápio
+            </button>
+          </p>
+        </div>`;
+        return;
+      }
+
+      renderCategorias();
+      renderProdutos(todosProdutos);
+      atualizarCarrinhoUI();
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login – Dark Mirror Café</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #1a1410;
+      color: #d4c5b2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Fundo com efeito de espelho decorativo */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(184, 134, 75, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(184, 134, 75, 0.05) 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 100%, rgba(184, 134, 75, 0.06) 0%, transparent 40%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Partículas decorativas */
+    body::after {
+      content: '✦ ✦ ✦ ✦ ✦';
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(184, 134, 75, 0.15);
+      font-size: 1.2rem;
+      letter-spacing: 15px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .login-container {
+      max-width: 420px;
+      width: 90%;
+      background: #241d18;
+      padding: 44px 40px 36px;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      text-align: center;
+      animation: fadeIn 0.8s ease;
+      border: 1px solid #3a2a1e;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Brilho decorativo no topo */
+    .login-container::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #b8864b, transparent);
+      border-radius: 0 0 50% 50%;
+    }
+
+    .logo-container {
+      margin-bottom: 28px;
+    }
+
+    .logo-container .icon {
+      font-size: 3.5rem;
+      display: block;
+      margin-bottom: 8px;
+      color: #b8864b;
+    }
+
+    .logo-container img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 12px;
+      border: 2px solid #3a2a1e;
+      object-fit: cover;
+    }
+
+    .login-container h2 {
+      color: #d4c5b2;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+
+    .login-container h2 .accent {
+      color: #b8864b;
+    }
+
+    .login-container .subtitle {
+      color: #a89886;
+      margin-bottom: 28px;
+      font-size: 0.9rem;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: #a89886;
+      margin-bottom: 6px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group label .icon-label {
+      margin-right: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #3a2a1e;
+      border-radius: 10px;
+      background: #1a1410;
+      font-size: 1rem;
+      color: #d4c5b2;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #b8864b;
+      box-shadow: 0 0 0 4px rgba(184, 134, 75, 0.15);
+      background: #1a1410;
+    }
+
+    .form-group input::placeholder {
+      color: #6b5b4a;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 14px;
+      background: #b8864b;
+      color: #1a1410;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-login:hover {
+      background: #d4a06a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(184, 134, 75, 0.3);
+    }
+
+    .btn-login:active {
+      transform: translateY(0);
+    }
+
+    .links {
+      margin-top: 20px;
+      color: #6b5b4a;
+      font-size: 0.9rem;
+      font-weight: 300;
+    }
+
+    .links a {
+      color: #b8864b;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .links a:hover {
+      color: #d4a06a;
+      text-decoration: underline;
+    }
+
+    .divider {
+      margin: 24px 0 18px;
+      text-align: center;
+      position: relative;
+    }
+
+    .divider::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: #3a2a1e;
+    }
+
+    .divider span {
+      background: #241d18;
+      padding: 0 14px;
+      position: relative;
+      color: #6b5b4a;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .demo-info {
+      background: #1a1410;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: #a89886;
+      border: 1px solid #2a1e16;
+      text-align: left;
+    }
+
+    .demo-info strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #b8864b;
+      font-weight: 500;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+
+    .demo-info .credential {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      font-size: 0.8rem;
+    }
+
+    .demo-info .credential .label {
+      color: #6b5b4a;
+    }
+
+    .demo-info .credential .value {
+      color: #d4c5b2;
+      font-family: 'Courier New', monospace;
+      font-size: 0.75rem;
+      background: #1a1410;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid #2a1e16;
+    }
+
+    #message {
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      display: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    #message.show {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    #message.error {
+      background: rgba(192, 57, 43, 0.15);
+      color: #e74c3c;
+      border: 1px solid rgba(192, 57, 43, 0.3);
+    }
+
+    #message.success {
+      background: rgba(39, 174, 96, 0.15);
+      color: #2ecc71;
+      border: 1px solid rgba(39, 174, 96, 0.3);
+    }
+
+    /* Link para voltar à home */
+    .back-home {
+      margin-top: 16px;
+      display: inline-block;
+      color: #6b5b4a;
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.3s;
+      font-weight: 300;
+    }
+
+    .back-home:hover {
+      color: #b8864b;
+    }
+
+    .back-home .arrow {
+      margin-right: 6px;
+    }
+
+    /* Badge de role no login */
+    .role-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-left: 6px;
+    }
+
+    .role-badge.admin {
+      background: rgba(184, 134, 75, 0.2);
+      color: #b8864b;
+      border: 1px solid rgba(184, 134, 75, 0.3);
+    }
+
+    .role-badge.cliente {
+      background: rgba(46, 204, 113, 0.15);
+      color: #2ecc71;
+      border: 1px solid rgba(46, 204, 113, 0.3);
+    }
+
+    @media (max-width: 480px) {
+      .login-container {
+        padding: 32px 24px 28px;
+      }
+
+      .login-container h2 {
+        font-size: 1.6rem;
+      }
+
+      .demo-info .credential {
+        flex-direction: column;
+        gap: 2px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-container">
+    <div class="logo-container">
+      <span class="icon"></span>
+      <img src="imagem/espelhodomal.png" alt="Logo" onerror="this.style.display='none'">
+      <h2><span class="accent">Dark</span> Mirror Café</h2>
+      <p class="subtitle">Entre para refletir seu pedido</p>
+    </div>
+
+    <div id="message"></div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="username"><span class="icon-label"></span> Usuário ou E-mail</label>
+        <input type="text" id="username" name="username" placeholder="Seu usuário ou e-mail" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password"><span class="icon-label"></span> Senha</label>
+        <input type="password" id="password" name="password" placeholder="Sua senha" required>
+      </div>
+
+      <button type="submit" class="btn-login">Entrar</button>
+    </form>
+
+    <div class="links">
+      <p>Não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
+    </div>
+
+    <div class="divider">
+      <span>✦ Acesso de Teste ✦</span>
+    </div>
+
+    <div class="demo-info">
+      <strong>Credenciais do Espelho:</strong>
+      <div class="credential">
+        <span class="label">Cliente:</span>
+        <span class="value">cliente / password <span class="role-badge cliente">Cliente</span></span>
+      </div>
+      <div class="credential">
+        <span class="label">Administrador:</span>
+        <span class="value">admin / password <span class="role-badge admin">Admin</span></span>
+      </div>
+    </div>
+
+    <a href="home.html" class="back-home"><span class="arrow">←</span> Voltar para a Home</a>
+  </div>
+
+  <script>
+    // ============================================
+    // SISTEMA DE LOGIN
+    // ============================================
+
+    // Usuários pré-cadastrados
+    const USERS = [
+      { id: 1, nome: "Cliente", email: "cliente", senha: "password", role: "cliente", avatar: "👤" },
+      { id: 2, nome: "Admin", email: "admin", senha: "password", role: "admin", avatar: "👑" },
+      { id: 3, nome: "Funcionário", email: "staff", senha: "password", role: "staff", avatar: "👔" },
+    ];
+
+    // Redirecionamentos por role
+    const REDIRECTS = {
+      admin: 'admin-unificado.html',
+      staff: 'admin-unificado.html',
+      cliente: 'home.html'
+    };
+
+    function showMessage(msg, type = 'error') {
+      const el = document.getElementById('message');
+      el.textContent = msg;
+      el.className = 'show ' + type;
+    }
+
+    function hideMessage() {
+      const el = document.getElementById('message');
+      el.className = '';
+      el.textContent = '';
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      hideMessage();
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if (!username || !password) {
+        showMessage('Por favor, preencha todos os campos.', 'error');
+        return;
+      }
+
+      // Busca usuário
+      const user = USERS.find(u =>
+        u.email.toLowerCase() === username.toLowerCase() && u.senha === password
+      );
+
+      if (!user) {
+        showMessage('Usuário ou senha inválidos. Tente novamente.', 'error');
+        return;
+      }
+
+      // Sucesso - salva sessão
+      const sessionUser = {
+        id: user.id,
+        nome: user.nome,
+        email: user.email,
+        role: user.role,
+        avatar: user.avatar,
+        logado: true
+      };
+
+      sessionStorage.setItem('user', JSON.stringify(sessionUser));
+      localStorage.setItem('currentUser', JSON.stringify(sessionUser));
+
+      // Define para onde redirecionar baseado na role
+      const redirectTo = REDIRECTS[user.role] || 'home.html';
+      const roleDisplay = user.role === 'admin' || user.role === 'staff' ? 'Administrador' : 'Cliente';
+
+      showMessage(`Bem-vindo(a), ${user.nome}! (${roleDisplay}) Redirecionando...`, 'success');
+
+      // Redireciona após 1s
+      setTimeout(() => {
+        window.location.href = redirectTo;
+      }, 1000);
+    }
+
+    // Verifica se já está logado e redireciona
+    function checkSession() {
+      try {
+        const userData = sessionStorage.getItem('user') || localStorage.getItem('currentUser');
+        if (userData) {
+          const user = JSON.parse(userData);
+          if (user.logado) {
+            const redirectTo = REDIRECTS[user.role] || 'home.html';
+            window.location.href = redirectTo;
+          }
+        }
+      } catch (e) { }
+    }
+
+    // Inicialização
+    document.addEventListener('DOMContentLoaded', () => {
+      checkSession();
+
+      const form = document.getElementById('loginForm');
+      form.addEventListener('submit', handleLogin);
+
+      // Limpa mensagem ao digitar
+      document.querySelectorAll('input').forEach(input => {
+        input.addEventListener('input', hideMessage);
+      });
+
+      // Enter para enviar
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && document.activeElement.tagName === 'INPUT') {
+          form.dispatchEvent(new Event('submit'));
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

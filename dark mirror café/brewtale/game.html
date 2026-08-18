@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo – Dark Mirror Café</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #1a1410;
+      color: #d4c5b2;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(184, 134, 75, 0.05) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(184, 134, 75, 0.03) 0%, transparent 60%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .uv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(26, 20, 16, 0.95);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      padding: 12px 28px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #4a2f1f;
+      flex-wrap: wrap;
+    }
+
+    .uv-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-header {
+      height: 60px;
+      border-radius: 8px;
+    }
+
+    .uv-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: #d4c5b2;
+      letter-spacing: 1px;
+    }
+
+    .accent {
+      color: #b8864b;
+    }
+
+    .uv-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .uv-nav a {
+      text-decoration: none;
+      color: #c4b5a2;
+      font-weight: 400;
+      transition: color 0.3s ease;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    .uv-nav a:hover,
+    .uv-nav a.active {
+      color: #b8864b;
+      font-weight: 500;
+    }
+
+    .uv-nav button {
+      background: #b8864b;
+      color: #1a1410;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .uv-nav button:hover {
+      background: #d4a06a;
+      transform: scale(1.03);
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-heading {
+      font-family: 'Playfair Display', serif;
+      color: #d4c5b2;
+      font-size: 2.2rem;
+      letter-spacing: 1px;
+    }
+
+    .page-heading span {
+      color: #b8864b;
+    }
+
+    .page-sub {
+      color: #a89886;
+      margin-bottom: 28px;
+      font-weight: 300;
+    }
+
+    .game-wrapper {
+      background: #241d18;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      border: 1px solid #3a2a1e;
+      margin-bottom: 30px;
+    }
+
+    #screen-start {
+      padding: 48px 40px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .game-logo {
+      font-size: 5rem;
+    }
+
+    .game-title-big {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #d4c5b2;
+      letter-spacing: 1px;
+    }
+
+    .game-title-big span {
+      color: #b8864b;
+    }
+
+    .game-intro {
+      color: #a89886;
+      max-width: 480px;
+      line-height: 1.7;
+      font-size: 0.95rem;
+      font-weight: 300;
+    }
+
+    .hs-box {
+      background: #1a1410;
+      border-radius: 10px;
+      padding: 10px 24px;
+      font-size: 0.85rem;
+      color: #a89886;
+      border: 1px solid #2a1e16;
+    }
+
+    .hs-box strong {
+      color: #b8864b;
+    }
+
+    .quiz-section {
+      background: #241d18;
+      border-radius: 20px;
+      padding: 32px 36px;
+      border: 1px solid #3a2a1e;
+      margin-top: 10px;
+    }
+
+    .quiz-section .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .quiz-section .quiz-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: #d4c5b2;
+    }
+
+    .quiz-section .quiz-header h3 span {
+      color: #b8864b;
+    }
+
+    .quiz-section .quiz-header .quiz-score {
+      color: #b8864b;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .quiz-progress {
+      height: 4px;
+      background: #2a1e16;
+      border-radius: 4px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .quiz-progress .bar {
+      height: 100%;
+      background: linear-gradient(90deg, #b8864b, #d4a06a);
+      border-radius: 4px;
+      transition: width 0.5s ease;
+      width: 0%;
+    }
+
+    .quiz-question {
+      font-size: 1.1rem;
+      color: #d4c5b2;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .quiz-question .difficulty-badge {
+      display: inline-block;
+      padding: 2px 12px;
+      border-radius: 12px;
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-left: 10px;
+      vertical-align: middle;
+    }
+
+    .difficulty-facil {
+      background: rgba(46, 204, 113, 0.2);
+      color: #2ecc71;
+      border: 1px solid rgba(46, 204, 113, 0.3);
+    }
+
+    .difficulty-medio {
+      background: rgba(243, 156, 18, 0.2);
+      color: #f39c12;
+      border: 1px solid rgba(243, 156, 18, 0.3);
+    }
+
+    .difficulty-dificil {
+      background: rgba(231, 76, 60, 0.2);
+      color: #e74c3c;
+      border: 1px solid rgba(231, 76, 60, 0.3);
+    }
+
+    .difficulty-muitodificil {
+      background: rgba(155, 89, 182, 0.2);
+      color: #9b59b6;
+      border: 1px solid rgba(155, 89, 182, 0.3);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .quiz-option {
+      padding: 14px 18px;
+      background: #1a1410;
+      border: 2px solid #2a1e16;
+      border-radius: 10px;
+      color: #a89886;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      text-align: left;
+      font-weight: 400;
+    }
+
+    .quiz-option:hover:not(.disabled) {
+      border-color: #b8864b;
+      color: #d4c5b2;
+      background: rgba(184, 134, 75, 0.05);
+    }
+
+    .quiz-option.correct {
+      border-color: #2ecc71;
+      background: rgba(46, 204, 113, 0.1);
+      color: #2ecc71;
+    }
+
+    .quiz-option.wrong {
+      border-color: #e74c3c;
+      background: rgba(231, 76, 60, 0.1);
+      color: #e74c3c;
+    }
+
+    .quiz-option.disabled {
+      cursor: default;
+      opacity: 0.7;
+    }
+
+    .quiz-option .option-letter {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      line-height: 24px;
+      text-align: center;
+      background: #2a1e16;
+      border-radius: 50%;
+      margin-right: 10px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #6b5b4a;
+    }
+
+    .quiz-option.correct .option-letter {
+      background: rgba(46, 204, 113, 0.2);
+      color: #2ecc71;
+    }
+
+    .quiz-option.wrong .option-letter {
+      background: rgba(231, 76, 60, 0.2);
+      color: #e74c3c;
+    }
+
+    .quiz-result {
+      text-align: center;
+      padding: 20px;
+      display: none;
+    }
+
+    .quiz-result .result-icon {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .quiz-result .result-text {
+      font-size: 1.2rem;
+      color: #d4c5b2;
+      margin-bottom: 6px;
+    }
+
+    .quiz-result .result-sub {
+      color: #a89886;
+      font-weight: 300;
+    }
+
+    .quiz-result .btn-restart-quiz {
+      margin-top: 16px;
+      padding: 10px 28px;
+      background: #b8864b;
+      color: #1a1410;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s;
+    }
+
+    .quiz-result .btn-restart-quiz:hover {
+      background: #d4a06a;
+      transform: scale(1.03);
+    }
+
+    /* ─── GAME SCREEN (em desenvolvimento) ─── */
+    #screen-game {
+      display: none;
+    }
+
+    .hud {
+      background: #1a1410;
+      padding: 10px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid #2a1e16;
+    }
+
+    .hud span {
+      color: #a89886;
+      font-size: 0.82rem;
+      font-weight: 400;
+    }
+
+    .hud span em {
+      color: #b8864b;
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .btn-pause-hud {
+      background: #b8864b;
+      color: #1a1410;
+      border: none;
+      padding: 4px 14px;
+      border-radius: 6px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-pause-hud:hover {
+      background: #d4a06a;
+    }
+
+    .arena {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      background: linear-gradient(180deg, #0d0a08 0%, #1a1410 40%, #241d18 100%);
+      overflow: hidden;
+      cursor: crosshair;
+    }
+
+    .arena .coming-soon-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(26, 20, 16, 0.85);
+      backdrop-filter: blur(4px);
+      z-index: 10;
+      padding: 20px;
+    }
+
+    .arena .coming-soon-overlay .big-icon {
+      font-size: 4rem;
+      margin-bottom: 16px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.7;
+      }
+      50% {
+        transform: scale(1.1);
+        opacity: 1;
+      }
+    }
+
+    .arena .coming-soon-overlay h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: #b8864b;
+      margin-bottom: 8px;
+    }
+
+    .arena .coming-soon-overlay p {
+      color: #a89886;
+      font-weight: 300;
+      text-align: center;
+      max-width: 400px;
+    }
+
+    .counter-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: linear-gradient(180deg, #2a1e16 0%, #1a1410 100%);
+      border-top: 2px solid #3a2a1e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .barista-tag {
+      color: #b8864b;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .order-bar {
+      padding: 14px 22px;
+      background: #1a1410;
+      border-top: 1px solid #2a1e16;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .order-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #6b5b4a;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .order-chips {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      background: #241d18;
+      border: 2px solid #2a1e16;
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 0.82rem;
+      color: #a89886;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.3s;
+    }
+
+    .chip.ok {
+      background: rgba(46, 204, 113, 0.15);
+      border-color: #2ecc71;
+      color: #2ecc71;
+    }
+
+    .chip.miss {
+      background: rgba(231, 76, 60, 0.15);
+      border-color: #e74c3c;
+      color: #e74c3c;
+      text-decoration: line-through;
+    }
+
+    .order-timer-lbl {
+      margin-left: auto;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #b8864b;
+    }
+
+    .legend-row {
+      padding: 10px 22px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      border-top: 1px solid #2a1e16;
+      background: #1a1410;
+    }
+
+    .legend-row span {
+      font-size: 0.75rem;
+      color: #6b5b4a;
+      font-weight: 300;
+    }
+
+    .legend-row strong {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #6b5b4a;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 600px) {
+      .uv-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+
+      .uv-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .uv-title {
+        font-size: 1.3rem;
+      }
+
+      .arena {
+        height: 280px;
+      }
+
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+
+      .game-wrapper {
+        padding: 0;
+      }
+
+      #screen-start {
+        padding: 32px 20px;
+      }
+
+      .quiz-section {
+        padding: 24px 18px;
+      }
+
+      .hud span {
+        font-size: 0.7rem;
+      }
+
+      .order-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .order-timer-lbl {
+        margin-left: 0;
+      }
+
+      .quiz-question .difficulty-badge {
+        display: block;
+        margin: 8px 0 0 0;
+        text-align: center;
+        width: fit-content;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="uv-header">
+    <div class="uv-left">
+      <img src="imagem/espelhodomal.png" alt="Logo" class="logo-header" onerror="this.style.display='none'">
+      <h1 class="uv-title"><span class="accent">Dark</span> Mirror Café</h1>
+    </div>
+    <nav class="uv-nav">
+      <a href="home.html">Home</a>
+      <a href="cafeteria.html">Cafeteria</a>
+      <a href="livraria.html">Livraria</a>
+      <a href="characters.html">Personagens</a>
+      <a href="loja.html">Loja</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="game.html" class="active">Jogo</a>
+      <a href="contato.html">Contato</a>
+      <a href="perfil.html">Perfil</a>
+      <button onclick="handleLogout()">Sair</button>
+    </nav>
+  </header>
+
+  <main>
+    <h2 class="page-heading"> <span>Dark Mirror</span> Arcade</h2>
+    <p class="page-sub">Teste seus conhecimentos sobre Twisted Wonderland com 25 perguntas divididas por níveis de dificuldade!</p>
+
+    <!-- ─── GAME WRAPPER ─── -->
+    <div class="game-wrapper">
+      <div id="screen-start">
+        <div class="game-logo"></div>
+        <div class="game-title-big"><span>Dark Mirror</span></div>
+        <div class="game-intro">
+          O jogo principal está em desenvolvimento! Enquanto isso, desafie seus conhecimentos no quiz abaixo.<br>
+          <strong style="color:#b8864b;">25 perguntas</strong> organizadas do mais fácil ao mais difícil!
+        </div>
+        <div class="hs-box">🏆 Melhor pontuação do quiz: <strong id="quiz-hs">0</strong> pts</div>
+      </div>
+    </div>
+
+    <!-- ─── QUIZ SECTION ─── -->
+    <div class="quiz-section" id="quizSection">
+      <div class="quiz-header">
+        <h3>📜 <span>Quiz</span> de Twisted Wonderland</h3>
+        <span class="quiz-score" id="quizScoreDisplay">⭐ 0 pts</span>
+      </div>
+
+      <div class="quiz-progress">
+        <div class="bar" id="quizProgress"></div>
+      </div>
+
+      <div id="quizContainer">
+        <div class="quiz-question" id="quizQuestion">Carregando pergunta...</div>
+        <div class="quiz-options" id="quizOptions"></div>
+      </div>
+
+      <div class="quiz-result" id="quizResult">
+        <div class="result-icon" id="resultIcon"></div>
+        <div class="result-text" id="resultText">Quiz Concluído!</div>
+        <div class="result-sub" id="resultSub">Você acertou 0 de 25 perguntas.</div>
+        <button class="btn-restart-quiz" onclick="startQuiz()">🔄 Recomeçar Quiz</button>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // ============================================================
+    // QUIZ DE TWISTED WONDERLAND - 25 PERGUNTAS POR NÍVEL
+    // ============================================================
+
+    const QUIZ_QUESTIONS = [
+      // ─── NÍVEL FÁCIL (1-5) ──────────────────────────────────────
+      {
+        question: 'Qual é o nome do diretor do Colégio Night Raven?',
+        options: ['Dire Crowley', 'Mozus Trein', 'Divus Crewel', 'Malleus Draconia'],
+        correct: 0,
+        difficulty: 'Fácil'
+      },
+      {
+        question: 'Qual dormitório é liderado por Riddle Rosehearts?',
+        options: ['Savanaclaw', 'Heartslabyul', 'Octavinelle', 'Diasomnia'],
+        correct: 1,
+        difficulty: 'Fácil'
+      },
+      {
+        question: 'Qual é o nome da criatura que acompanha Yuu?',
+        options: ['Grim', 'Lucius', 'Malleus', 'Floyd'],
+        correct: 0,
+        difficulty: 'Fácil'
+      },
+      {
+        question: 'Qual dormitório tem como símbolo uma fera e o sol?',
+        options: ['Heartslabyul', 'Pomefiore', 'Scarabia', 'Savanaclaw'],
+        correct: 3,
+        difficulty: 'Fácil'
+      },
+      {
+        question: 'Quem é o Dorm Leader do Octavinelle?',
+        options: ['Jade Leech', 'Floyd Leech', 'Azul Ashengrotto', 'Leona Kingscholar'],
+        correct: 2,
+        difficulty: 'Fácil'
+      },
+
+      // ─── NÍVEL MÉDIO (6-12) ─────────────────────────────────────
+      {
+        question: 'Qual é o Dorm Leader de Diasomnia?',
+        options: ['Lilia Vanrouge', 'Malleus Draconia', 'Silver', 'Sebek Zigvolt'],
+        correct: 1,
+        difficulty: 'Médio'
+      },
+      {
+        question: 'Quem é o vice-líder do Scarabia?',
+        options: ['Kalim Al-Asim', 'Jamil Viper', 'Vil Schoenheit', 'Rook Hunt'],
+        correct: 1,
+        difficulty: 'Médio'
+      },
+      {
+        question: 'Qual dormitório é conhecido por sua ênfase na beleza e perfeição?',
+        options: ['Heartslabyul', 'Pomefiore', 'Scarabia', 'Octavinelle'],
+        correct: 1,
+        difficulty: 'Médio'
+      },
+      {
+        question: 'Quem é o irmão androide de Idia Shroud?',
+        options: ['Ortho', 'Lilia', 'Silver', 'Epel'],
+        correct: 0,
+        difficulty: 'Médio'
+      },
+      {
+        question: 'Qual é o nome do gato falante do Professor Trein?',
+        options: ['Grim', 'Lucius', 'Malleus', 'Floyd'],
+        correct: 1,
+        difficulty: 'Médio'
+      },
+      {
+        question: 'Quem é o professor de Alquimia de Night Raven College?',
+        options: ['Mozus Trein', 'Dire Crowley', 'Divus Crewel', 'Lilia Vanrouge'],
+        correct: 2,
+        difficulty: 'Médio'
+      },
+      {
+        question: 'Qual personagem tem uma personalidade imprevisível e adora "esmagar" as coisas?',
+        options: ['Jade Leech', 'Floyd Leech', 'Azul Ashengrotto', 'Ruggie Bucchi'],
+        correct: 1,
+        difficulty: 'Médio'
+      },
+
+      // ─── NÍVEL DIFÍCIL (13-19) ──────────────────────────────────
+      {
+        question: 'Qual é o nome completo da mãe de Malleus Draconia?',
+        options: ['Malleus', 'Maleficia', 'Marianne', 'Mina'],
+        correct: 1,
+        difficulty: 'Difícil'
+      },
+      {
+        question: 'Qual o nome do evento em que os alunos usam vestes estelares?',
+        options: ['Fairy Gala', 'Starsending', 'Halloween', 'Beanfest'],
+        correct: 1,
+        difficulty: 'Difícil'
+      },
+      {
+        question: 'Qual é o nome da loja que Sam gerencia em Night Raven College?',
+        options: ['Mostro Lounge', 'Mystery Shop', 'Sam\'s Shop', 'Monster Shop'],
+        correct: 1,
+        difficulty: 'Difícil'
+      },
+      {
+        question: 'Quem foi o primeiro Overblot a aparecer na história principal?',
+        options: ['Riddle Rosehearts', 'Leona Kingscholar', 'Azul Ashengrotto', 'Vil Schoenheit'],
+        correct: 0,
+        difficulty: 'Difícil'
+      },
+      {
+        question: 'Qual é o nome do príncipe que aparece no evento "Fairy Gala"?',
+        options: ['Kalim Al-Asim', 'Jamil Viper', 'Malleus Draconia', 'Neige LeBlanche'],
+        correct: 3,
+        difficulty: 'Difícil'
+      },
+      {
+        question: 'Qual a cor do cabelo de Rook Hunt?',
+        options: ['Preto', 'Loiro', 'Vermelho', 'Azul'],
+        correct: 1,
+        difficulty: 'Difícil'
+      },
+      {
+        question: 'Qual é o nome da música tema do Octavinelle?',
+        options: ['Octavinelle', 'Piece of My World', 'Wonderland', 'Dark Mirror'],
+        correct: 1,
+        difficulty: 'Difícil'
+      },
+
+      // ─── NÍVEL MUITO DIFÍCIL (20-25) ───────────────────────────
+      {
+        question: 'Qual é o nome do pai de Idia e Ortho Shroud?',
+        options: ['Orpheus Shroud', 'Odin Shroud', 'Oscar Shroud', 'Omar Shroud'],
+        correct: 0,
+        difficulty: 'Muito Difícil'
+      },
+      {
+        question: 'Em qual capítulo da história principal Vil Schoenheit sofre Overblot?',
+        options: ['Capítulo 4', 'Capítulo 5', 'Capítulo 6', 'Capítulo 7'],
+        correct: 1,
+        difficulty: 'Muito Difícil'
+      },
+      {
+        question: 'Qual é o nome da irmã mais velha de Azul Ashengrotto?',
+        options: ['Adella', 'Aria', 'Astra', 'Ana'],
+        correct: 0,
+        difficulty: 'Muito Difícil'
+      },
+      {
+        question: 'Qual é o nome completo do vilão do evento "Playful Land"?',
+        options: ['Ernesto Foulworth', 'Enrique Foulworth', 'Edgar Foulworth', 'Eduardo Foulworth'],
+        correct: 0,
+        difficulty: 'Muito Difícil'
+      },
+      {
+        question: 'Qual a especialidade mágica de Lilia Vanrouge?',
+        options: ['Magia de Fogo', 'Magia de Vôo', 'Magia de Ilusão', 'Magia de Cura'],
+        correct: 2,
+        difficulty: 'Muito Difícil'
+      },
+      {
+        question: 'Qual é o nome do evento que apresenta a academia Noble Bell College?',
+        options: ['Glorious Masquerade', 'Royal Academy', 'Bell Festival', 'Noble Night'],
+        correct: 0,
+        difficulty: 'Muito Difícil'
+      }
+    ];
+
+    // Mapeamento de dificuldade para badge CSS
+    const difficultyBadgeMap = {
+      'Fácil': 'difficulty-facil',
+      'Médio': 'difficulty-medio',
+      'Difícil': 'difficulty-dificil',
+      'Muito Difícil': 'difficulty-muitodificil'
+    };
+
+    let quizState = {
+      current: 0,
+      score: 0,
+      answered: false,
+      total: QUIZ_QUESTIONS.length
+    };
+
+    function getQuizHS() {
+      return parseInt(localStorage.getItem('darkmirror_quiz_hs') || '0');
+    }
+
+    function saveQuizHS(score) {
+      if (score > getQuizHS()) {
+        localStorage.setItem('darkmirror_quiz_hs', String(score));
+        document.getElementById('quiz-hs').textContent = score;
+      }
+    }
+
+    function startQuiz() {
+      quizState.current = 0;
+      quizState.score = 0;
+      quizState.answered = false;
+
+      document.getElementById('quizContainer').style.display = 'block';
+      document.getElementById('quizResult').style.display = 'none';
+      document.getElementById('quizScoreDisplay').textContent = '⭐ 0 pts';
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      if (quizState.current >= quizState.total) {
+        finishQuiz();
+        return;
+      }
+
+      const q = QUIZ_QUESTIONS[quizState.current];
+      const badgeClass = difficultyBadgeMap[q.difficulty] || 'difficulty-medio';
+
+      document.getElementById('quizQuestion').innerHTML = `
+        ${quizState.current + 1}. ${q.question}
+        <span class="difficulty-badge ${badgeClass}">${q.difficulty}</span>
+      `;
+      document.getElementById('quizProgress').style.width = `${((quizState.current) / quizState.total) * 100}%`;
+
+      const container = document.getElementById('quizOptions');
+      container.innerHTML = '';
+      quizState.answered = false;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span> ${opt}`;
+        btn.dataset.index = idx;
+        btn.addEventListener('click', () => selectOption(idx));
+        container.appendChild(btn);
+      });
+    }
+
+    function selectOption(index) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+
+      const q = QUIZ_QUESTIONS[quizState.current];
+      const options = document.querySelectorAll('.quiz-option');
+      const isCorrect = index === q.correct;
+
+      options.forEach((opt, idx) => {
+        opt.classList.add('disabled');
+        if (idx === q.correct) opt.classList.add('correct');
+        if (idx === index && !isCorrect) opt.classList.add('wrong');
+      });
+
+      if (isCorrect) {
+        quizState.score += 10;
+        document.getElementById('quizScoreDisplay').textContent = `⭐ ${quizState.score} pts`;
+      }
+
+      setTimeout(() => {
+        quizState.current++;
+        renderQuestion();
+      }, 1500);
+    }
+
+    function finishQuiz() {
+      document.getElementById('quizContainer').style.display = 'none';
+      document.getElementById('quizResult').style.display = 'block';
+      document.getElementById('quizProgress').style.width = '100%';
+
+      const total = quizState.total;
+      const score = quizState.score;
+      const correct = score / 10;
+
+      saveQuizHS(score);
+
+      let icon, text, sub;
+
+      if (score === total * 10) {
+        icon = '🏆';
+        text = 'Perfeito! Você é um verdadeiro mestre de Twisted Wonderland!';
+        sub = `Você acertou todas as ${total} perguntas! Conhecimento impecável!`;
+      } else if (score >= total * 8) {
+        icon = '🌟';
+        text = 'Excelente! Você conhece muito bem o universo de Twisted Wonderland!';
+        sub = `Você acertou ${correct} de ${total} perguntas.`;
+      } else if (score >= total * 6) {
+        icon = '📖';
+        text = 'Bom trabalho! Você é um bom fã de Twisted Wonderland!';
+        sub = `Você acertou ${correct} de ${total} perguntas.`;
+      } else if (score >= total * 4) {
+        icon = '🕯️';
+        text = 'O espelho ainda tem muito a revelar sobre você...';
+        sub = `Você acertou ${correct} de ${total} perguntas. Continue estudando!`;
+      } else {
+        icon = '🌀';
+        text = 'O espelho mostra uma sombra... Você precisa conhecer mais o mundo de Twisted Wonderland!';
+        sub = `Você acertou ${correct} de ${total} perguntas. Hora de revisitar Night Raven College!`;
+      }
+
+      document.getElementById('resultIcon').textContent = icon;
+      document.getElementById('resultText').textContent = text;
+      document.getElementById('resultSub').textContent = sub;
+      document.getElementById('quizScoreDisplay').textContent = `⭐ ${score} pts (Final)`;
+    }
+
+    // ============================================
+    // AUTH
+    // ============================================
+    function handleLogout() {
+      if (confirm('Deseja realmente sair do espelho?')) {
+        sessionStorage.clear();
+        localStorage.removeItem('currentUser');
+        window.location.href = 'login.html';
+      }
+    }
+
+    // ============================================
+    // INICIALIZAÇÃO
+    // ============================================
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('quiz-hs').textContent = getQuizHS();
+      startQuiz();
+    });
+  </script>
+</body>
+
+</html>

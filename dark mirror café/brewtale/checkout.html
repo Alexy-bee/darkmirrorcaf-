@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finalizar Pedido — Dark Mirror Café</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #1a1410;
+      color: #d4c5b2;
+      min-height: 100vh;
+    }
+
+    .uv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(26, 20, 16, 0.95);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      padding: 12px 28px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #4a2f1f;
+      flex-wrap: wrap;
+    }
+
+    .uv-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-header {
+      height: 60px;
+      border-radius: 8px;
+    }
+
+    .uv-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: #d4c5b2;
+      letter-spacing: 1px;
+    }
+
+    .accent {
+      color: #b8864b;
+    }
+
+    .uv-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .uv-nav a {
+      text-decoration: none;
+      color: #c4b5a2;
+      font-weight: 400;
+      transition: color 0.3s ease;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    .uv-nav a:hover {
+      color: #b8864b;
+      font-weight: 500;
+    }
+
+    .uv-nav button {
+      background: #b8864b;
+      color: #1a1410;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .uv-nav button:hover {
+      background: #d4a06a;
+      transform: scale(1.03);
+    }
+
+    main {
+      max-width: 900px;
+      margin: 36px auto;
+      padding: 0 24px 40px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      color: #d4c5b2;
+      font-size: 2rem;
+      margin-bottom: 24px;
+      letter-spacing: 1px;
+    }
+
+    h2 span {
+      color: #b8864b;
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .form-card {
+      background: #241d18;
+      border-radius: 16px;
+      border: 1px solid #3a2a1e;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      padding: 28px;
+    }
+
+    .form-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: #d4c5b2;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .form-card h3 span {
+      color: #b8864b;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #a89886;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 2px solid #2a1e16;
+      border-radius: 10px;
+      background: #1a1410;
+      font-family: 'Poppins', sans-serif;
+      color: #d4c5b2;
+      font-size: 0.9rem;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #b8864b;
+      box-shadow: 0 0 0 3px rgba(184, 134, 75, 0.1);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: #6b5b4a;
+    }
+
+    .form-group select option {
+      background: #1a1410;
+      color: #d4c5b2;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .section-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #6b5b4a;
+      margin: 20px 0 12px;
+    }
+
+    .btn-confirm {
+      width: 100%;
+      background: #b8864b;
+      color: #1a1410;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      margin-top: 8px;
+      transition: all 0.3s;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-confirm:hover {
+      background: #d4a06a;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(184, 134, 75, 0.3);
+    }
+
+    .btn-confirm:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Resumo */
+    .summary-card {
+      background: #241d18;
+      border-radius: 16px;
+      border: 1px solid #3a2a1e;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      padding: 24px;
+      position: sticky;
+      top: 90px;
+    }
+
+    .summary-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: #d4c5b2;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    .summary-card h3 span {
+      color: #b8864b;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #2a1e16;
+      font-size: 0.875rem;
+    }
+
+    .summary-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .summary-item .item-name {
+      color: #d4c5b2;
+      font-weight: 500;
+    }
+
+    .summary-item .item-qty {
+      color: #6b5b4a;
+      font-size: 0.75rem;
+      font-weight: 300;
+    }
+
+    .summary-item .item-price {
+      font-weight: 600;
+      color: #b8864b;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0 0;
+      margin-top: 8px;
+      border-top: 2px solid #2a1e16;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .summary-total span:last-child {
+      color: #b8864b;
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 28px 0;
+      color: #6b5b4a;
+      font-size: 0.875rem;
+      font-weight: 300;
+    }
+
+    .empty-cart .icon {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .empty-cart a {
+      color: #b8864b;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .empty-cart a:hover {
+      text-decoration: underline;
+    }
+
+    .back-link {
+      color: #b8864b;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .back-link:hover {
+      color: #d4a06a;
+      text-decoration: underline;
+    }
+
+    .add-more {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      font-weight: 300;
+    }
+
+    .add-more a {
+      color: #b8864b;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .add-more a:hover {
+      color: #d4a06a;
+      text-decoration: underline;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 14px 24px;
+      border-radius: 10px;
+      color: #1a1410;
+      font-weight: 600;
+      z-index: 9999;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      animation: slideIn 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .toast.success {
+      background: #2ecc71;
+    }
+
+    .toast.error {
+      background: #e74c3c;
+      color: #fff;
+    }
+
+    .toast.warning {
+      background: #f39c12;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .uv-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+
+      .uv-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .uv-title {
+        font-size: 1.3rem;
+      }
+
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-card {
+        position: static;
+      }
+
+      h2 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="uv-header">
+    <div class="uv-left">
+      <img src="imagem/espelhodomal.png" alt="Logo" class="logo-header" onerror="this.style.display='none'">
+      <h1 class="uv-title"><span class="accent">Dark</span> Mirror Café</h1>
+    </div>
+    <nav class="uv-nav">
+      <a href="home.html">Home</a>
+      <a href="cafeteria.html">Cafeteria</a>
+      <a href="livraria.html">Livraria</a>
+      <a href="characters.html">Personagens</a>
+      <a href="loja.html">Loja</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="game.html">Jogo</a>
+      <a href="contato.html">Contato</a>
+      <a href="perfil.html">Perfil</a>
+      <button onclick="handleLogout()">Sair</button>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Finalizar <span>Pedido</span></h2>
+    <div class="checkout-grid">
+
+      <!-- Formulário -->
+      <div class="form-card">
+        <h3>Informações do <span>Pedido</span></h3>
+
+        <div class="section-label">Entrega</div>
+        <div class="form-group">
+          <label>Tipo de Entrega</label>
+          <select id="tipo-entrega" onchange="toggleEndereco()">
+            <option value="retirada">Retirada no local</option>
+            <option value="delivery">Delivery</option>
+          </select>
+        </div>
+        <div class="form-group" id="endereco-group" style="display:none;">
+          <label>Endereço de Entrega</label>
+          <textarea id="endereco" placeholder="Rua, número, bairro, cidade..." rows="2"></textarea>
+        </div>
+
+        <div class="section-label">Pagamento</div>
+        <div class="form-group">
+          <label>Forma de Pagamento</label>
+          <select id="pagamento">
+            <option>Pix</option>
+            <option>Cartão de Crédito</option>
+            <option>Cartão de Débito</option>
+            <option>Dinheiro</option>
+          </select>
+        </div>
+
+        <div class="section-label">Observações</div>
+        <div class="form-group">
+          <textarea id="obs" placeholder="Alguma observação especial?..." rows="2"></textarea>
+        </div>
+
+        <button class="btn-confirm" id="btn-confirm" onclick="confirmarPedido()">
+           Confirmar Pedido
+        </button>
+
+        <div style="text-align:center;margin-top:14px;">
+          <a href="cafeteria.html" class="back-link">← Voltar ao cardápio</a>
+        </div>
+      </div>
+
+      <!-- Resumo -->
+      <div class="summary-card">
+        <h3>📜 Resumo do <span>Pedido</span></h3>
+        <div id="summary-items"></div>
+        <div class="summary-total">
+          <span>Total</span>
+          <span id="summary-total">R$ 0,00</span>
+        </div>
+        <div class="add-more">
+          <a href="cafeteria.html">+ Adicionar mais itens</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    // ============================================
+    // SISTEMA DE CHECKOUT
+    // ============================================
+
+    function getCurrentUser() {
+      try {
+        const s = sessionStorage.getItem('user') || localStorage.getItem('currentUser');
+        return s ? JSON.parse(s) : null;
+      } catch { return null; }
+    }
+
+    function handleLogout() {
+      if (confirm('Deseja realmente sair do espelho?')) {
+        sessionStorage.clear();
+        localStorage.removeItem('currentUser');
+        window.location.href = 'login.html';
+      }
+    }
+
+    // Auth guard
+    const user = getCurrentUser();
+    if (!user) { window.location.href = 'login.html'; }
+
+    function toggleEndereco() {
+      const show = document.getElementById('tipo-entrega').value === 'delivery';
+      document.getElementById('endereco-group').style.display = show ? 'block' : 'none';
+    }
+
+    // Carrega itens do carrinho (cafeteria, livraria, loja)
+    function getCartItems() {
+      const cafe = JSON.parse(localStorage.getItem('cartLivros') || '[]');
+      return cafe;
+    }
+
+    function renderSummary() {
+      const items = getCartItems();
+      const el = document.getElementById('summary-items');
+      if (!items.length) {
+        el.innerHTML = `
+          <div class="empty-cart">
+            <span class="icon">🕯️</span>
+            O espelho está vazio...<br>
+            <a href="cafeteria.html">Adicionar itens</a>
+          </div>
+        `;
+        document.getElementById('summary-total').textContent = 'R$ 0,00';
+        return;
+      }
+      const total = items.reduce((s, i) => s + i.price * (i.qty || 1), 0);
+      el.innerHTML = items.map(i => `
+        <div class="summary-item">
+          <div>
+            <div class="item-name">${i.name}</div>
+            <div class="item-qty">${i.qty || 1}× R$ ${Number(i.price).toFixed(2).replace('.', ',')}</div>
+          </div>
+          <div class="item-price">R$ ${(i.price * (i.qty || 1)).toFixed(2).replace('.', ',')}</div>
+        </div>
+      `).join('');
+      document.getElementById('summary-total').textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+    }
+
+    function toast(msg, type) {
+      document.querySelectorAll('.toast').forEach(e => e.remove());
+      const el = document.createElement('div');
+      el.className = `toast ${type || 'success'}`;
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    function getPedidos() {
+      try { return JSON.parse(localStorage.getItem('pedidos') || '[]'); }
+      catch { return []; }
+    }
+
+    function savePedidos(pedidos) {
+      localStorage.setItem('pedidos', JSON.stringify(pedidos));
+    }
+
+    function confirmarPedido() {
+      const items = getCartItems();
+      if (!items.length) {
+        toast('Carrinho vazio! Adicione itens primeiro.', 'warning');
+        return;
+      }
+
+      const tipoEntrega = document.getElementById('tipo-entrega').value;
+      const endereco = document.getElementById('endereco').value.trim();
+      if (tipoEntrega === 'delivery' && !endereco) {
+        toast('Informe o endereço de entrega!', 'warning');
+        return;
+      }
+
+      const btn = document.getElementById('btn-confirm');
+      btn.disabled = true;
+      btn.textContent = '🕯️ Criando pedido...';
+
+      const total = items.reduce((s, i) => s + i.price * (i.qty || 1), 0);
+      const pedido = {
+        id: Date.now(),
+        usuario_id: user.id,
+        cliente: user.nome,
+        nome_cliente: user.nome,
+        email_cliente: user.email || '',
+        tipo_entrega: tipoEntrega,
+        endereco: endereco || null,
+        pagamento: document.getElementById('pagamento').value,
+        observacoes: document.getElementById('obs').value.trim() || null,
+        itens: items.map(i => ({
+          id: i.id,
+          nome: i.name,
+          quantidade: i.qty || 1,
+          preco_unit: i.price,
+          tipo: i.tipo || 'cafe'
+        })),
+        total: total,
+        status: 'pendente',
+        createdAt: new Date().toISOString(),
+      };
+
+      const pedidos = getPedidos();
+      pedidos.push(pedido);
+      savePedidos(pedidos);
+
+      // Limpa carrinho
+      localStorage.removeItem('cartLivros');
+
+      toast('Pedido realizado com sucesso!', 'success');
+      setTimeout(() => window.location.href = 'meus-pedidos.html', 1500);
+    }
+
+    // Inicialização
+    renderSummary();
+  </script>
+</body>
+
+</html>

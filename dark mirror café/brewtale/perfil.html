@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil – Dark Mirror Café</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #1a1410;
+      color: #d4c5b2;
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    .uv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(26, 20, 16, 0.95);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      padding: 12px 28px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #4a2f1f;
+      flex-wrap: wrap;
+    }
+
+    .uv-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-header {
+      height: 60px;
+      border-radius: 8px;
+    }
+
+    .uv-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: #d4c5b2;
+      letter-spacing: 1px;
+    }
+
+    .accent {
+      color: #b8864b;
+    }
+
+    .uv-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .uv-nav a {
+      text-decoration: none;
+      color: #c4b5a2;
+      font-weight: 400;
+      transition: color 0.3s ease;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    .uv-nav a:hover,
+    .uv-nav a.active {
+      color: #b8864b;
+      font-weight: 500;
+    }
+
+    .uv-nav button {
+      background: #b8864b;
+      color: #1a1410;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .uv-nav button:hover {
+      background: #d4a06a;
+      transform: scale(1.03);
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 36px auto;
+      padding: 0 24px;
+    }
+
+    /* Profile card */
+    .profile-card {
+      background: #241d18;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      border: 1px solid #3a2a1e;
+      flex-wrap: wrap;
+    }
+
+    .profile-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #b8864b, #8e5a29);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      color: #1a1410;
+      flex-shrink: 0;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      border: 2px solid #4a2f1f;
+    }
+
+    .profile-info h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: #d4c5b2;
+      letter-spacing: 0.5px;
+    }
+
+    .profile-info p {
+      color: #a89886;
+      font-size: 0.875rem;
+      margin-top: 4px;
+      font-weight: 300;
+    }
+
+    .role-tag {
+      display: inline-block;
+      margin-top: 6px;
+      background: rgba(184, 134, 75, 0.15);
+      color: #b8864b;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      border: 1px solid rgba(184, 134, 75, 0.2);
+    }
+
+    .profile-actions {
+      margin-left: auto;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      padding: 8px 18px;
+      border-radius: 8px;
+      border: 2px solid #3a2a1e;
+      background: transparent;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #a89886;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-action:hover {
+      border-color: #b8864b;
+      color: #b8864b;
+      background: rgba(184, 134, 75, 0.1);
+    }
+
+    .view-all-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .view-all-bar .btn-action {
+      padding: 6px 16px;
+      font-size: 0.78rem;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      background: #241d18;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      margin-bottom: 20px;
+      border: 1px solid #3a2a1e;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 14px 20px;
+      border: none;
+      background: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #a89886;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s;
+      letter-spacing: 0.5px;
+    }
+
+    .tab-btn:hover {
+      color: #d4c5b2;
+      background: rgba(184, 134, 75, 0.05);
+    }
+
+    .tab-btn.active {
+      color: #b8864b;
+      border-bottom-color: #b8864b;
+      background: rgba(184, 134, 75, 0.05);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Pedidos */
+    .pedido-card {
+      background: #241d18;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      border-left: 4px solid #b8864b;
+      transition: transform 0.2s, border-color 0.3s;
+      border: 1px solid #2a1e16;
+      border-left-width: 4px;
+    }
+
+    .pedido-card:hover {
+      transform: translateY(-3px);
+      border-color: #d4a06a;
+      border-left-color: #d4a06a;
+    }
+
+    .pedido-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #2a1e16;
+    }
+
+    .pedido-num {
+      font-weight: 600;
+      color: #d4c5b2;
+      font-size: 0.95rem;
+    }
+
+    .pedido-data {
+      font-size: 0.8rem;
+      color: #6b5b4a;
+      font-weight: 300;
+    }
+
+    .pedido-items {
+      font-size: 0.875rem;
+      color: #a89886;
+      margin-bottom: 10px;
+      font-weight: 300;
+    }
+
+    .pedido-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid #2a1e16;
+    }
+
+    .pedido-meta {
+      font-size: 0.8rem;
+      color: #6b5b4a;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-weight: 300;
+    }
+
+    .pedido-total {
+      font-weight: 700;
+      color: #b8864b;
+      font-size: 1rem;
+    }
+
+    .badge-status {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-pendente {
+      background: rgba(243, 156, 18, 0.2);
+      color: #f39c12;
+      border: 1px solid rgba(243, 156, 18, 0.3);
+    }
+
+    .badge-confirmado {
+      background: rgba(46, 204, 113, 0.15);
+      color: #2ecc71;
+      border: 1px solid rgba(46, 204, 113, 0.3);
+    }
+
+    .badge-preparando {
+      background: rgba(52, 152, 219, 0.15);
+      color: #3498db;
+      border: 1px solid rgba(52, 152, 219, 0.3);
+    }
+
+    .badge-enviado {
+      background: rgba(155, 89, 182, 0.15);
+      color: #9b59b6;
+      border: 1px solid rgba(155, 89, 182, 0.3);
+    }
+
+    .badge-entregue {
+      background: rgba(46, 204, 113, 0.15);
+      color: #2ecc71;
+      border: 1px solid rgba(46, 204, 113, 0.3);
+    }
+
+    .badge-cancelado {
+      background: rgba(231, 76, 60, 0.15);
+      color: #e74c3c;
+      border: 1px solid rgba(231, 76, 60, 0.3);
+    }
+
+    /* Aluguéis */
+    .aluguel-card {
+      background: #241d18;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: transform 0.2s;
+      border: 1px solid #2a1e16;
+    }
+
+    .aluguel-card:hover {
+      transform: translateY(-3px);
+      border-color: #4a2f1f;
+    }
+
+    .aluguel-icon {
+      font-size: 2.8rem;
+      flex-shrink: 0;
+      opacity: 0.7;
+    }
+
+    .aluguel-info {
+      flex: 1;
+    }
+
+    .aluguel-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: #d4c5b2;
+      margin-bottom: 2px;
+    }
+
+    .aluguel-autor {
+      font-size: 0.8rem;
+      color: #6b5b4a;
+      margin-bottom: 8px;
+      font-weight: 300;
+    }
+
+    .aluguel-datas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: #a89886;
+      margin-bottom: 8px;
+      font-weight: 300;
+    }
+
+    .aluguel-preco {
+      font-weight: 600;
+      color: #b8864b;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .aluguel-status-badge {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .status-ativo {
+      background: rgba(46, 204, 113, 0.15);
+      color: #2ecc71;
+      border: 1px solid rgba(46, 204, 113, 0.3);
+    }
+
+    .status-vencido {
+      background: rgba(231, 76, 60, 0.15);
+      color: #e74c3c;
+      border: 1px solid rgba(231, 76, 60, 0.3);
+    }
+
+    .status-devolvido {
+      background: rgba(149, 165, 166, 0.15);
+      color: #95a5a6;
+      border: 1px solid rgba(149, 165, 166, 0.3);
+    }
+
+    .btn-devolver {
+      background: #b8864b;
+      color: #1a1410;
+      border: none;
+      padding: 7px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s;
+    }
+
+    .btn-devolver:hover {
+      background: #d4a06a;
+      transform: scale(1.03);
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 50px 20px;
+      background: #241d18;
+      border-radius: 16px;
+      border: 1px solid #2a1e16;
+    }
+
+    .empty-icon {
+      font-size: 3rem;
+      margin-bottom: 14px;
+      opacity: 0.5;
+    }
+
+    .empty-state p {
+      color: #6b5b4a;
+      font-weight: 300;
+    }
+
+    .btn-primary {
+      background: #b8864b;
+      color: #1a1410;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      font-family: 'Poppins', sans-serif;
+      margin-top: 10px;
+      transition: all 0.3s;
+    }
+
+    .btn-primary:hover {
+      background: #d4a06a;
+      transform: scale(1.03);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 14px 24px;
+      border-radius: 10px;
+      color: #1a1410;
+      font-weight: 600;
+      z-index: 9999;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      animation: slideIn 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .toast.success {
+      background: #2ecc71;
+    }
+
+    .toast.error {
+      background: #e74c3c;
+      color: #fff;
+    }
+
+    .toast.info {
+      background: #3498db;
+      color: #fff;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(120%);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .uv-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+
+      .uv-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .uv-title {
+        font-size: 1.3rem;
+      }
+
+      .profile-card {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .profile-actions {
+        margin-left: 0;
+        justify-content: center;
+      }
+
+      .tabs {
+        flex-direction: column;
+      }
+
+      .tab-btn {
+        border-bottom: none;
+        border-right: 3px solid transparent;
+      }
+
+      .tab-btn.active {
+        border-bottom: none;
+        border-right-color: #b8864b;
+      }
+
+      .pedido-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .view-all-bar {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="uv-header">
+    <div class="uv-left">
+      <img src="imagem/espelhodomal.png" alt="Logo" class="logo-header" onerror="this.style.display='none'">
+      <h1 class="uv-title"><span class="accent">Dark</span> Mirror Café</h1>
+    </div>
+    <nav class="uv-nav">
+      <a href="home.html">Home</a>
+      <a href="cafeteria.html">Cafeteria</a>
+      <a href="livraria.html">Livraria</a>
+      <a href="characters.html">Personagens</a>
+      <a href="loja.html">Loja</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="game.html">Jogo</a>
+      <a href="contato.html">Contato</a>
+      <a href="perfil.html" class="active">Perfil</a>
+      <button onclick="handleLogout()">Sair</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Cartão do perfil -->
+    <div class="profile-card" id="profile-card">
+      <div class="profile-avatar" id="profile-avatar">?</div>
+      <div class="profile-info">
+        <h2 id="profile-nome">Carregando...</h2>
+        <p id="profile-sub"></p>
+        <span class="role-tag" id="profile-role"></span>
+      </div>
+      <div class="profile-actions" id="profile-admin-link" style="display:none;">
+        <a href="admin-unificado.html" class="btn-action">⚙️ Painel Admin</a>
+      </div>
+    </div>
+
+    <!-- Botões para ver tudo em páginas separadas -->
+    <div class="view-all-bar">
+      <a href="meus-pedidos.html" class="btn-action">📋 Ver todos os pedidos</a>
+      <a href="meus-alugueis.html" class="btn-action">📋 Ver todos os aluguéis</a>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('pedidos', this)">📦 Meus Pedidos</button>
+      <button class="tab-btn" onclick="showTab('alugueis', this)">📚 Meus Aluguéis</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-pedidos">
+      <div id="pedidos-list">
+        <div style="text-align:center;padding:40px;color:#6b5b4a;">🕯️ Carregando...</div>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab-alugueis">
+      <div id="alugueis-list">
+        <div style="text-align:center;padding:40px;color:#6b5b4a;">🕯️ Carregando...</div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // ============================================
+    // SISTEMA DE PERFIL
+    // ============================================
+
+    function getCurrentUser() {
+      try {
+        const s = sessionStorage.getItem('user') || localStorage.getItem('currentUser');
+        return s ? JSON.parse(s) : null;
+      } catch { return null; }
+    }
+
+    function handleLogout() {
+      if (confirm('Deseja realmente sair do espelho?')) {
+        sessionStorage.clear();
+        localStorage.removeItem('currentUser');
+        window.location.href = 'login.html';
+      }
+    }
+
+    // Funções de persistência
+    function getPedidos() {
+      try { return JSON.parse(localStorage.getItem('pedidos') || '[]'); }
+      catch { return []; }
+    }
+
+    function getAlugueis() {
+      try { return JSON.parse(localStorage.getItem('adminRentals') || '[]'); }
+      catch { return []; }
+    }
+
+    function saveAlugueis(lista) {
+      localStorage.setItem('adminRentals', JSON.stringify(lista));
+    }
+
+    // ============================================
+    // PERFIL
+    // ============================================
+    const user = getCurrentUser();
+    if (!user) { window.location.href = 'login.html'; }
+
+    document.getElementById('profile-avatar').textContent = user.nome.charAt(0).toUpperCase();
+    document.getElementById('profile-nome').textContent = user.nome;
+    document.getElementById('profile-sub').textContent = `@${user.username || user.email} · ${user.email}`;
+
+    const roles = {
+      admin: '⚙️ Administrador',
+      staff: '👔 Funcionário',
+      cliente: '☕ Cliente'
+    };
+    document.getElementById('profile-role').textContent = roles[user.role] || user.role;
+
+    if (['admin', 'staff'].includes(user.role)) {
+      document.getElementById('profile-admin-link').style.display = 'flex';
+    }
+
+    // ============================================
+    // TABS
+    // ============================================
+    function showTab(name, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // ============================================
+    // PEDIDOS
+    // ============================================
+    const STATUS_LABELS = {
+      pendente: '⏳ Pendente',
+      confirmado: '✅ Confirmado',
+      preparando: '☕ Preparando',
+      enviado: '📦 Enviado',
+      entregue: '🎉 Entregue',
+      cancelado: '❌ Cancelado',
+    };
+
+    function renderPedidos() {
+      const el = document.getElementById('pedidos-list');
+      const todos = getPedidos();
+      const uid = String(user.id || '');
+      const meus = todos.filter(p =>
+        String(p.usuario_id) === uid ||
+        p.cliente === user.nome ||
+        p.nome_cliente === user.nome
+      ).reverse();
+
+      if (!meus.length) {
+        el.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">🕯️</div>
+            <p>O espelho está vazio... Você ainda não fez nenhum pedido.</p>
+            <a href="cafeteria.html" class="btn-primary">☕ Ver Cardápio</a>
+          </div>
+        `;
+        return;
+      }
+
+      el.innerHTML = meus.map(p => {
+        const statusCls = 'badge-' + (p.status || 'pendente');
+        const itens = (p.itens || p.items || []).map(i => `${i.quantidade || i.qty || 1}× ${i.nome || i.name}`).join(' · ');
+        return `
+          <div class="pedido-card">
+            <div class="pedido-header">
+              <div>
+                <span class="pedido-num">📜 Pedido #${p.id}</span>
+                <span class="badge-status ${statusCls}" style="margin-left:10px;">${STATUS_LABELS[p.status] || p.status}</span>
+              </div>
+              <div class="pedido-data">${formatDateTime(p.createdAt || p.data)}</div>
+            </div>
+            <div class="pedido-items">${itens || '—'}</div>
+            <div class="pedido-footer">
+              <div class="pedido-meta">
+                <span>💳 ${p.pagamento || 'Pix'}</span>
+                <span>${p.tipo_entrega === 'delivery' ? '🚚 Delivery' : '🏠 Retirada'}</span>
+                ${p.endereco ? `<span>📍 ${p.endereco}</span>` : ''}
+              </div>
+              <div class="pedido-total">Total: R$ ${Number(p.total || 0).toFixed(2).replace('.', ',')}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ============================================
+    // ALUGUÉIS
+    // ============================================
+    function renderAlugueis() {
+      const el = document.getElementById('alugueis-list');
+      const todos = getAlugueis();
+      const uid = String(user.id || '');
+      const meus = todos.filter(a =>
+        String(a.usuario_id) === uid ||
+        a.cliente === user.nome ||
+        a.nome_cliente === user.nome
+      );
+
+      if (!meus.length) {
+        el.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">📖</div>
+            <p>O espelho está vazio... Você ainda não alugou nenhum livro.</p>
+            <a href="livraria.html" class="btn-primary">📚 Ver Livraria</a>
+          </div>
+        `;
+        return;
+      }
+
+      const STATUS_RENT = {
+        ativo: '📖 Em andamento',
+        vencido: '⚠️ Atrasado',
+        devolvido: '✅ Devolvido'
+      };
+
+      el.innerHTML = meus.map(a => {
+        const hoje = new Date();
+        hoje.setHours(0, 0, 0, 0);
+        const devPrev = new Date(a.dataDevolucaoPrevista || a.data_devolucao_prev);
+        if (a.status === 'ativo' && devPrev < hoje) a.status = 'vencido';
+
+        return `
+          <div class="aluguel-card">
+            <div class="aluguel-icon">📚</div>
+            <div class="aluguel-info">
+              <div class="aluguel-titulo">${a.titulo || a.livro_titulo || 'Livro'}</div>
+              <div class="aluguel-autor">por ${a.autor || a.livro_autor || '—'}</div>
+              <div class="aluguel-datas">
+                <span>📅 Retirada: ${formatDate(a.dataRetirada || a.data_retirada)}</span>
+                <span>📅 Devolução: ${formatDate(a.dataDevolucaoPrevista || a.data_devolucao_prev)}</span>
+                ${(a.dataDevolucaoReal || a.data_devolucao_real) ? `<span>✅ Devolvido: ${formatDate(a.dataDevolucaoReal || a.data_devolucao_real)}</span>` : ''}
+              </div>
+              <div class="aluguel-preco">💰 R$ ${Number(a.valorPago || a.valor_pago || 0).toFixed(2).replace('.', ',')}</div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="aluguel-status-badge status-${a.status}">${STATUS_RENT[a.status] || a.status}</span>
+                ${(a.status === 'ativo' || a.status === 'vencido') ? `<button class="btn-devolver" onclick="devolver(${a.id})">📤 Devolver</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ============================================
+    // FUNÇÕES AUXILIARES
+    // ============================================
+    function devolver(id) {
+      if (!confirm('Confirmar devolução deste livro?')) return;
+      const lista = getAlugueis();
+      const idx = lista.findIndex(a => a.id == id);
+      if (idx > -1) {
+        lista[idx].status = 'devolvido';
+        lista[idx].dataDevolucaoReal = new Date().toISOString().split('T')[0];
+        saveAlugueis(lista);
+        toast('📤 Livro devolvido com sucesso!', 'success');
+        renderAlugueis();
+      }
+    }
+
+    function toast(msg, type) {
+      document.querySelectorAll('.toast').forEach(e => e.remove());
+      const el = document.createElement('div');
+      el.className = `toast ${type || 'success'}`;
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    function formatDate(d) {
+      if (!d) return '—';
+      try { return new Date(d).toLocaleDateString('pt-BR'); }
+      catch { return d; }
+    }
+
+    function formatDateTime(d) {
+      if (!d) return '—';
+      try {
+        const dt = new Date(d);
+        return dt.toLocaleDateString('pt-BR') + ' ' + dt.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      } catch { return d; }
+    }
+
+    // ============================================
+    // INICIALIZAÇÃO
+    // ============================================
+    renderPedidos();
+    renderAlugueis();
+  </script>
+</body>
+
+</html>

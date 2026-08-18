@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato – Dark Mirror Café</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #1a1410;
+      color: #d4c5b2;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Fundo com efeito de espelho decorativo */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(184, 134, 75, 0.06) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(184, 134, 75, 0.04) 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 100%, rgba(184, 134, 75, 0.05) 0%, transparent 40%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* HEADER */
+    .uv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(26, 20, 16, 0.95);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      padding: 12px 28px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #4a2f1f;
+      flex-wrap: wrap;
+    }
+
+    .uv-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-header {
+      height: 60px;
+      border-radius: 8px;
+    }
+
+    .uv-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: #d4c5b2;
+      letter-spacing: 1px;
+    }
+
+    .accent {
+      color: #b8864b;
+    }
+
+    .uv-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .uv-nav a {
+      text-decoration: none;
+      color: #c4b5a2;
+      font-weight: 400;
+      transition: color 0.3s ease;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    .uv-nav a:hover,
+    .uv-nav a.active {
+      color: #b8864b;
+      font-weight: 500;
+    }
+
+    .uv-nav button {
+      background: #b8864b;
+      color: #1a1410;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .uv-nav button:hover {
+      background: #d4a06a;
+      transform: scale(1.03);
+    }
+
+    /* CONTAINER PRINCIPAL */
+    .contato-container {
+      max-width: 800px;
+      background: #241d18;
+      margin: 40px auto;
+      padding: 44px 40px 36px;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      animation: fadeIn 0.8s ease;
+      border: 1px solid #3a2a1e;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Brilho decorativo no topo */
+    .contato-container::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #b8864b, transparent);
+      border-radius: 0 0 50% 50%;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .contato-container .icon-top {
+      font-size: 3rem;
+      display: block;
+      text-align: center;
+      margin-bottom: 8px;
+      color: #b8864b;
+    }
+
+    .contato-container h2 {
+      text-align: center;
+      margin-bottom: 8px;
+      color: #d4c5b2;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      letter-spacing: 1px;
+    }
+
+    .contato-container h2 .accent {
+      color: #b8864b;
+    }
+
+    .contato-container .subtitle {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #a89886;
+      font-size: 0.95rem;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: #a89886;
+      margin-bottom: 6px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group label .icon-label {
+      margin-right: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #3a2a1e;
+      border-radius: 10px;
+      background: #1a1410;
+      font-size: 1rem;
+      color: #d4c5b2;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #b8864b;
+      box-shadow: 0 0 0 4px rgba(184, 134, 75, 0.15);
+      background: #1a1410;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: #6b5b4a;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-group select option {
+      background: #1a1410;
+      color: #d4c5b2;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background: #b8864b;
+      color: #1a1410;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-submit:hover {
+      background: #d4a06a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(184, 134, 75, 0.3);
+    }
+
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    #message {
+      margin-bottom: 20px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      display: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    #message.show {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    #message.error {
+      background: rgba(192, 57, 43, 0.15);
+      color: #e74c3c;
+      border: 1px solid rgba(192, 57, 43, 0.3);
+    }
+
+    #message.success {
+      background: rgba(39, 174, 96, 0.15);
+      color: #2ecc71;
+      border: 1px solid rgba(39, 174, 96, 0.3);
+    }
+
+    /* INFO EXTRA */
+    .info-extra {
+      margin-top: 30px;
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid #2a1e16;
+    }
+
+    .info-extra .info-title {
+      color: #b8864b;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .contact-methods {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-top: 12px;
+    }
+
+    .contact-method {
+      background: #1a1410;
+      padding: 16px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid #2a1e16;
+      transition: border-color 0.3s;
+    }
+
+    .contact-method:hover {
+      border-color: #4a2f1f;
+    }
+
+    .contact-method .method-icon {
+      font-size: 1.8rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .contact-method strong {
+      display: block;
+      color: #b8864b;
+      margin-bottom: 4px;
+      font-weight: 500;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+    }
+
+    .contact-method span,
+    .contact-method a {
+      color: #a89886;
+      font-size: 0.85rem;
+      font-weight: 300;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .contact-method a:hover {
+      color: #b8864b;
+    }
+
+    .social-links {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .social-links a {
+      color: #6b5b4a;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 300;
+      transition: color 0.3s;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+
+    .social-links a:hover {
+      color: #b8864b;
+      border-color: rgba(184, 134, 75, 0.2);
+    }
+
+    .back-home {
+      margin-top: 20px;
+      display: inline-block;
+      color: #6b5b4a;
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.3s;
+      font-weight: 300;
+    }
+
+    .back-home:hover {
+      color: #b8864b;
+    }
+
+    .back-home .arrow {
+      margin-right: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .uv-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+
+      .uv-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .uv-title {
+        font-size: 1.3rem;
+      }
+
+      .contato-container {
+        width: 92%;
+        margin-top: 30px;
+        padding: 28px 20px;
+      }
+
+      .contato-container h2 {
+        font-size: 1.7rem;
+      }
+
+      .contact-methods {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .contact-methods {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="uv-header">
+    <div class="uv-left">
+      <img src="imagem/espelhodomal.png" alt="Logo" class="logo-header" onerror="this.style.display='none'">
+      <h1 class="uv-title"><span class="accent">Dark</span> Mirror Café</h1>
+    </div>
+
+    <nav class="uv-nav">
+      <a href="home.html">Home</a>
+      <a href="cafeteria.html">Cafeteria</a>
+      <a href="livraria.html">Livraria</a>
+      <a href="characters.html">Personagens</a>
+      <a href="loja.html">Loja</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="game.html">Jogo</a>
+      <a href="contato.html" class="active">Contato</a>
+      <a href="perfil.html">Perfil</a>
+      <button onclick="handleLogout()">Sair</button>
+    </nav>
+  </header>
+
+  <div class="contato-container">
+    <span class="icon-top"></span>
+    <h2>Entre em <span class="accent">Contato</span></h2>
+    <p class="subtitle">Tem dúvidas, sugestões ou deseja fazer um pedido especial?<br>Fale conosco, e retornaremos o
+      mais breve possível.</p>
+
+    <div id="message"></div>
+
+    <form id="contatoForm">
+      <div class="form-group">
+        <label for="nome"><span class="icon-label"></span> Nome Completo *</label>
+        <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email"><span class="icon-label"></span> E-mail *</label>
+        <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="telefone"><span class="icon-label"></span> Telefone (opcional)</label>
+        <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000">
+      </div>
+
+      <div class="form-group">
+        <label for="assunto"><span class="icon-label"></span> Assunto *</label>
+        <select id="assunto" name="assunto" required>
+          <option value="">Selecione o assunto</option>
+          <option value="pedido">Pedidos e Encomendas</option>
+          <option value="sugestao">Sugestões</option>
+          <option value="reclamacao">Reclamação</option>
+          <option value="elogio">Elogio</option>
+          <option value="duvida">Dúvida</option>
+          <option value="parcerias">Parcerias</option>
+          <option value="suporte">Suporte Técnico</option>
+          <option value="outro">Outro</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="mensagem"><span class="icon-label"></span> Mensagem *</label>
+        <textarea id="mensagem" name="mensagem" placeholder="Digite sua mensagem..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit">Enviar Mensagem</button>
+    </form>
+
+    <div class="info-extra">
+      <p class="info-title">✦ Outros Canais de Atendimento ✦</p>
+
+      <div class="contact-methods">
+        <div class="contact-method">
+          <span class="method-icon"></span>
+          <strong>E-mail</strong>
+          <a href="mailto:contato@darkmirrorcafe.com">contato@darkmirrorcafe.com</a>
+        </div>
+
+        <div class="contact-method">
+          <span class="method-icon"></span>
+          <strong>WhatsApp</strong>
+          <span>+55 (18) 98823-6389</span>
+        </div>
+
+        <div class="contact-method">
+          <span class="method-icon"></span>
+          <strong>Horário</strong>
+          <span>Seg-Sex: 8h às 18h<br>Sáb-Dom: 9h às 14h</span>
+        </div>
+      </div>
+
+      <div class="social-links">
+        <a href="https://instagram.com" target="_blank">Instagram</a>
+        <a href="https://tiktok.com" target="_blank">TikTok</a>
+        <a href="https://youtube.com" target="_blank">YouTube</a>
+        <a href="https://aminoapps.com" target="_blank">Amino</a>
+      </div>
+
+      <a href="home.html" class="back-home"><span class="arrow">←</span> Voltar para a Home</a>
+    </div>
+  </div>
+
+  <script>
+    // ============================================
+    // SISTEMA DE CONTATO
+    // ============================================
+
+    function handleLogout() {
+      if (confirm('Deseja realmente sair do espelho?')) {
+        sessionStorage.clear();
+        localStorage.removeItem('currentUser');
+        window.location.href = 'login.html';
+      }
+    }
+
+    function showMessage(text, type) {
+      const msg = document.getElementById('message');
+      msg.textContent = text;
+      msg.className = 'show ' + type;
+
+      // Scroll para a mensagem
+      msg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      if (type === 'success') {
+        setTimeout(() => {
+          msg.classList.remove('show');
+        }, 5000);
+      }
+    }
+
+    function hideMessage() {
+      const msg = document.getElementById('message');
+      msg.className = '';
+      msg.textContent = '';
+    }
+
+    // Máscara de telefone simples
+    document.getElementById('telefone').addEventListener('input', function (e) {
+      let value = e.target.value.replace(/\D/g, '');
+      if (value.length > 11) value = value.slice(0, 11);
+
+      if (value.length > 10) {
+        value = value.replace(/^(\d{2})(\d{5})(\d{4}).*/, '($1) $2-$3');
+      } else if (value.length > 6) {
+        value = value.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
+      } else if (value.length > 2) {
+        value = value.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+      } else if (value.length > 0) {
+        value = value.replace(/^(\d*)/, '($1');
+      }
+
+      e.target.value = value;
+    });
+
+    // Submissão do formulário
+    document.getElementById('contatoForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      hideMessage();
+
+      const formData = {
+        nome: document.getElementById('nome').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        telefone: document.getElementById('telefone').value.trim(),
+        assunto: document.getElementById('assunto').value,
+        mensagem: document.getElementById('mensagem').value.trim(),
+      };
+
+      if (!formData.nome || !formData.email || !formData.assunto || !formData.mensagem) {
+        showMessage('Por favor, preencha todos os campos obrigatórios.', 'error');
+        return;
+      }
+
+      if (formData.mensagem.length < 10) {
+        showMessage('A mensagem deve ter pelo menos 10 caracteres.', 'error');
+        return;
+      }
+
+      // Salva no localStorage (lido pelo admin em Mensagens)
+      const mensagens = JSON.parse(localStorage.getItem('mensagens_contato') || '[]');
+      mensagens.push({
+        ...formData,
+        data: new Date().toISOString(),
+        lida: false,
+        id: Date.now()
+      });
+      localStorage.setItem('mensagens_contato', JSON.stringify(mensagens));
+
+      showMessage('✅ Mensagem enviada com sucesso! Entraremos em contato em breve.', 'success');
+      document.getElementById('contatoForm').reset();
+    });
+
+    // Limpa mensagem ao digitar
+    document.querySelectorAll('input, textarea, select').forEach(el => {
+      el.addEventListener('input', hideMessage);
+      el.addEventListener('change', hideMessage);
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home – Dark Mirror Café</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Playfair+Display:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #1a1410;
+      color: #d4c5b2;
+      min-height: 100vh;
+    }
+
+    /* HEADER — paleta escura e elegante */
+    .uv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(26, 20, 16, 0.95);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      padding: 12px 28px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #4a2f1f;
+    }
+
+    .uv-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-header {
+      height: 60px;
+      border-radius: 8px;
+    }
+
+    .uv-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: #d4c5b2;
+      letter-spacing: 1px;
+    }
+
+    .accent {
+      color: #b8864b;
+    }
+
+    .uv-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .uv-nav a {
+      text-decoration: none;
+      color: #c4b5a2;
+      font-weight: 400;
+      transition: color 0.3s ease;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    .uv-nav a:hover,
+    .uv-nav a.active {
+      color: #b8864b;
+      font-weight: 500;
+    }
+
+    .uv-nav button {
+      background: #b8864b;
+      color: #1a1410;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .uv-nav button:hover {
+      background: #d4a06a;
+      transform: scale(1.03);
+    }
+
+    /* HERO — com overlay escuro e toque místico */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #f0e6d8;
+      background-color: #1a1410;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 8, 6, 0.3);
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      margin-bottom: 12px;
+      text-shadow: 0 0 30px rgba(184, 134, 75, 0.3);
+      letter-spacing: 2px;
+    }
+
+    .hero h1 span {
+      color: #b8864b;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      margin-bottom: 24px;
+      text-shadow: 1px 1px 8px rgba(0, 0, 0, 0.6);
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    .hero .btn {
+      background: #b8864b;
+      color: #1a1410;
+      padding: 14px 32px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(184, 134, 75, 0.3);
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+    }
+
+    .hero .btn:hover {
+      background: #d4a06a;
+      transform: scale(1.05);
+      box-shadow: 0 6px 30px rgba(184, 134, 75, 0.5);
+    }
+
+    /* SEÇÕES */
+    .section {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .section h2 {
+      font-family: 'Playfair Display', serif;
+      color: #d4c5b2;
+      font-size: 2rem;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    .section h2 span {
+      color: #b8864b;
+    }
+
+    .section p {
+      color: #a89886;
+      margin-bottom: 26px;
+      font-size: 1rem;
+      font-weight: 300;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: #241d18;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      text-align: left;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid #3a2a1e;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+      border-color: #b8864b;
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: #1a1410;
+    }
+
+    .card-content {
+      padding: 18px;
+    }
+
+    .card-content h3 {
+      color: #d4c5b2;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    .card-content p {
+      font-size: 0.95rem;
+      color: #a89886;
+      margin-bottom: 10px;
+      font-weight: 300;
+    }
+
+    .card-content a {
+      color: #b8864b;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .card-content a:hover {
+      color: #d4a06a;
+      text-decoration: underline;
+    }
+
+    footer {
+      background: #100c0a;
+      color: #8a7a6a;
+      padding: 24px 0;
+      text-align: center;
+      font-size: 0.9rem;
+      margin-top: 60px;
+      border-top: 1px solid #2a1e16;
+      font-weight: 300;
+    }
+
+    footer a {
+      color: #b8864b;
+      text-decoration: none;
+      font-weight: 400;
+      margin: 0 10px;
+      transition: color 0.3s ease;
+    }
+
+    footer a:hover {
+      color: #d4a06a;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .uv-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+
+      .uv-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero {
+        height: 400px;
+      }
+
+      .uv-title {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =====================================================
+       CABEÇALHO — Dark Mirror Café
+  ====================================================== -->
+  <header class="uv-header">
+    <div class="uv-left">
+      <img src="imagem/espelhodomal.png" alt="Logo" class="logo-header" onerror="this.style.display='none'">
+      <h1 class="uv-title"><span class="accent">Dark</span> Mirror Café</h1>
+    </div>
+    <nav class="uv-nav">
+      <a href="home.html" class="active">Home</a>
+      <a href="cafeteria.html">Cafeteria</a>
+      <a href="livraria.html">Livraria</a>
+      <a href="characters.html">Personagens</a>
+      <a href="loja.html">Loja</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="game.html">Jogo</a>
+      <a href="contato.html">Contato</a>
+      <a href="perfil.html">Perfil</a>
+      <button onclick="handleLogout()">Sair</button>
+    </nav>
+  </header>
+
+  <!-- =====================================================
+       HERO
+       🖼️ Substitua data-bg pelo link da imagem de fundo
+  ====================================================== -->
+  <section class="hero" data-bg="https://i.postimg.cc/268nq6tJ/fundo-tw.png">
+    <div class="hero-content">
+      <h1>Bem-vindo ao <span>Dark Mirror</span> Café</h1>
+      <p>Onde o reflexo revela sabores encantados e histórias de outro mundo.</p>
+      <p>Alexy_Coffee - Criadora do Dark Mirror Café AU</p>
+      <button class="btn" onclick="window.location.href='cafeteria.html'">Explorar Cardápio</button>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       DESTAQUES
+  ====================================================== -->
+  <section class="section">
+    <h2>Destaques da <span>Semana</span></h2>
+    <p>Sabores que transcendem o espelho — as criações mais pedidas do nosso cardápio.</p>
+    <div class="grid">
+
+      <div class="card">
+        <img data-src="https://image.tuasaude.com/media/article/tk/av/cafe-com-leite-uma-mistura-perigosa_12061.jpg"
+          alt="Café com Leite">
+        <div class="card-content">
+          <h3>Café com Leite</h3>
+          <p>O clássico que atravessa dimensões, com arte digna de um feitiço.</p>
+          <a href="cafeteria.html">Ver detalhes</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img
+          data-src="https://www.tortarelli.com.br/wp-content/uploads/2017/07/WhatsApp-Image-2025-10-10-at-16.12.39-1-e1760361904764.jpeg"
+          alt="Cheesecake de Frutas Vermelhas">
+        <div class="card-content">
+          <h3>Cheesecake de Frutas Vermelhas</h3>
+          <p>Uma sobremesa tão vermelha quanto o sangue que corre pela história.</p>
+          <a href="cafeteria.html">Ver detalhes</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img data-src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQakmlUyxPXczz6iuZwsyjZJhGAyHTgnd9vtA&s"
+          alt="Rainha Vermelha">
+        <div class="card-content">
+          <h3>Rainha Vermelha</h3>
+          <p>Uma jovem descobre seus poderes em um mundo dividido entre sangue vermelho e prateado.</p>
+          <a href="livraria.html">Explorar Livraria</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="section">
+    <h2>Mais que uma <span>Cafeteria</span></h2>
+    <p>No Dark Mirror Café, cada xícara reflete uma história. Um espaço onde o café encontra a magia, a literatura e a
+      arte — inspirado no universo de Twisted Wonderland.</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Dark Mirror Café — Todos os direitos reservados</p>
+    <p>
+      <a href="#">Instagram</a>
+      <a href="#">YouTube</a>
+      <a href="#">Contato</a>
+    </p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Converte data-src em src para carregar imagens
+    document.querySelectorAll('img[data-src]').forEach(img => {
+      const src = img.getAttribute('data-src');
+      if (src && src !== '' && !src.startsWith('COLE_AQUI')) {
+        img.src = src;
+      } else {
+        img.src = 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&auto=format&fit=crop&q=60';
+      }
+    });
+    // Aplica data-bg no hero
+    document.querySelectorAll('[data-bg]').forEach(el => {
+      const bg = el.getAttribute('data-bg');
+      if (bg && bg !== '' && !bg.startsWith('COLE_AQUI')) {
+        el.style.backgroundImage = `url('${bg}')`;
+      }
+    });
+  </script>
+</body>
+
+</html>

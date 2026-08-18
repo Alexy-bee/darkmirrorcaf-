@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria – Diretora (Twisted Wonderland)</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #1a1410;
+            color: #d4c5b2;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        .uv-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(26, 20, 16, 0.95);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 12px 28px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #4a2f1f;
+            flex-wrap: wrap;
+        }
+
+        .uv-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-header {
+            height: 60px;
+            border-radius: 8px;
+        }
+
+        .uv-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: #d4c5b2;
+            letter-spacing: 1px;
+        }
+
+        .accent {
+            color: #b8864b;
+        }
+
+        .uv-nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .uv-nav a {
+            text-decoration: none;
+            color: #c4b5a2;
+            font-weight: 400;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        .uv-nav a:hover,
+        .uv-nav a.active {
+            color: #b8864b;
+            font-weight: 500;
+        }
+
+        .uv-nav button {
+            background: #b8864b;
+            color: #1a1410;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .uv-nav button:hover {
+            background: #d4a06a;
+            transform: scale(1.03);
+        }
+
+        /* MAIN */
+        main {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 24px;
+        }
+
+        /* HERO */
+        .director-hero {
+            text-align: center;
+            padding: 7px 20px;
+            background: #241d18;
+            border-radius: 20px;
+            border: 1px solid #4a2f1f;
+            margin-bottom: 40px;
+        }
+
+        .director-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: #d4c5b2;
+            margin-bottom: 8px;
+        }
+
+        .director-hero h1 span {
+            color: #b8864b;
+        }
+
+        .director-hero .subtitle {
+            font-size: 1rem;
+            color: #a89886;
+            margin-bottom: 16px;
+            font-weight: 300;
+        }
+
+        .director-hero .quote {
+            font-style: italic;
+            color: #b8864b;
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            border-left: 3px solid #b8864b;
+            background: rgba(184, 134, 75, 0.05);
+            border-radius: 0 12px 12px 0;
+        }
+
+        /* FILTRO DE TIPO */
+        .type-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .type-filters button {
+            background: #2a201a;
+            border: 2px solid #4a2f1f;
+            padding: 6px 18px;
+            border-radius: 30px;
+            color: #a89886;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.8rem;
+        }
+
+        .type-filters button:hover {
+            background: #4a2f1f;
+            border-color: #b8864b;
+            color: #d4c5b2;
+        }
+
+        .type-filters button.active {
+            background: #b8864b;
+            color: #1a1410;
+            border-color: #b8864b;
+            font-weight: 600;
+        }
+
+        /* DORMITÓRIOS - BOTÕES */
+        .dorm-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 32px;
+            justify-content: center;
+        }
+
+        .dorm-buttons button {
+            background: #2a201a;
+            border: 2px solid #4a2f1f;
+            padding: 8px 16px;
+            border-radius: 30px;
+            color: #a89886;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dorm-buttons button:hover {
+            background: #4a2f1f;
+            border-color: #b8864b;
+            color: #d4c5b2;
+            transform: translateY(-2px);
+        }
+
+        .dorm-buttons button.active {
+            background: #b8864b;
+            color: #1a1410;
+            border-color: #b8864b;
+            font-weight: 600;
+        }
+
+        .dorm-buttons button .dorm-icon {
+            font-size: 1rem;
+        }
+
+        .dorm-buttons button .dorm-count {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1px 8px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+        }
+
+        .dorm-buttons button.active .dorm-count {
+            background: rgba(26, 20, 16, 0.3);
+        }
+
+        /* INFO DO DORMITÓRIO ATIVO */
+        .dorm-info {
+            text-align: center;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            background: #241d18;
+            border-radius: 12px;
+            border: 1px solid #3a2a1e;
+        }
+
+        .dorm-info h2 {
+            font-family: 'Playfair Display', serif;
+            color: #b8864b;
+            font-size: 1.8rem;
+        }
+
+        .dorm-info p {
+            color: #a89886;
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+
+        /* GALERIA */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            background: #241d18;
+            border: 1px solid #3a2a1e;
+            transition: transform 0.3s, box-shadow 0.3s;
+            aspect-ratio: 3/4;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+            border-color: #b8864b;
+        }
+
+        .gallery-item img,
+        .gallery-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+            display: block;
+        }
+
+        .gallery-item:hover img,
+        .gallery-item:hover video {
+            transform: scale(1.05);
+        }
+
+        .gallery-item .video-indicator {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #fff;
+            border: 2px solid #b8864b;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .gallery-item .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(26, 20, 16, 0.95));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+
+        .gallery-item .overlay h3 {
+            font-size: 1rem;
+            color: #d4c5b2;
+            font-weight: 500;
+        }
+
+        .gallery-item .overlay p {
+            font-size: 0.8rem;
+            color: #a89886;
+        }
+
+        .gallery-item .badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(184, 134, 75, 0.9);
+            color: #1a1410;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            z-index: 2;
+        }
+
+        /* MODAL ZOOM */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            animation: modalFade 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        @keyframes modalFade {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 85vw;
+            max-height: 90vh;
+            background: #1a1410;
+            border-radius: 20px;
+            border: 1px solid #4a2f1f;
+            overflow: hidden;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-content .modal-media-wrapper {
+            width: 100%;
+            height: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0d0a08;
+            min-height: 200px;
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-content .modal-media-wrapper img,
+        .modal-content .modal-media-wrapper video,
+        .modal-content .modal-media-wrapper iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+            background: #0d0a08;
+            flex-shrink: 0;
+        }
+
+        .modal-content .modal-media-wrapper video {
+            width: 100%;
+            height: 100%;
+            background: #000;
+            max-height: 75vh;
+        }
+
+        .modal-content .modal-media-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            border: none;
+            max-height: 75vh;
+            flex-shrink: 0;
+        }
+
+        .modal-info {
+            padding: 20px 24px;
+            background: #241d18;
+            border-top: 1px solid #3a2a1e;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .modal-info .text h3 {
+            font-family: 'Playfair Display', serif;
+            color: #b8864b;
+            font-size: 1.2rem;
+        }
+
+        .modal-info .text p {
+            color: #a89886;
+            font-size: 0.9rem;
+        }
+
+        .modal-info .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-info .modal-actions button {
+            background: rgba(184, 134, 75, 0.1);
+            border: 1px solid #2a1e16;
+            color: #8a7a6a;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .modal-info .modal-actions button:hover {
+            background: #b8864b;
+            color: #1a1410;
+            border-color: #b8864b;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(26, 20, 16, 0.9);
+            border: 1px solid #4a2f1f;
+            color: #d4c5b2;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: #b8864b;
+            color: #1a1410;
+            transform: rotate(90deg);
+        }
+
+        /* Botões inferiores */
+        .modal-bottom-actions {
+            display: flex;
+            gap: 12px;
+            padding: 12px 20px 16px 20px;
+            background: #0d0a08;
+            justify-content: flex-end;
+            flex-shrink: 0;
+            border-top: 1px solid #2a1e16;
+        }
+
+        .modal-bottom-actions button {
+            background: rgba(184, 134, 75, 0.95);
+            border: none;
+            color: #1a1410;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .modal-bottom-actions button:hover {
+            background: #d4a06a;
+            transform: scale(1.03);
+        }
+
+        .modal-bottom-actions .btn-link {
+            background: rgba(184, 134, 75, 0.15);
+            color: #d4c5b2;
+            border: 1px solid #4a2f1f;
+        }
+
+        .modal-bottom-actions .btn-link:hover {
+            background: #4a2f1f;
+            border-color: #b8864b;
+        }
+
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(26, 20, 16, 0.8);
+            border: 1px solid #4a2f1f;
+            color: #d4c5b2;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .modal-nav:hover {
+            background: #b8864b;
+            color: #1a1410;
+        }
+
+        .modal-nav.prev {
+            left: 20px;
+        }
+
+        .modal-nav.next {
+            right: 20px;
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #27ae60;
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 10px;
+            z-index: 99999;
+            animation: fadeIn 0.3s ease;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            font-weight: 500;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .uv-header {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .uv-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .uv-title {
+                font-size: 1.3rem;
+            }
+
+            .director-hero h1 {
+                font-size: 2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+
+            .modal-content {
+                max-width: 95vw;
+                max-height: 95vh;
+            }
+
+            .modal-content .modal-media-wrapper img,
+            .modal-content .modal-media-wrapper video,
+            .modal-content .modal-media-wrapper iframe {
+                max-height: 55vh;
+            }
+
+            .modal-content .modal-media-wrapper iframe {
+                min-height: 250px;
+            }
+
+            .modal-nav {
+                width: 36px;
+                height: 36px;
+                font-size: 1rem;
+            }
+
+            .modal-nav.prev {
+                left: 8px;
+            }
+
+            .modal-nav.next {
+                right: 8px;
+            }
+
+            .dorm-buttons button {
+                padding: 6px 12px;
+                font-size: 0.7rem;
+            }
+
+            .modal-info {
+                flex-direction: column;
+                text-align: center;
+                padding: 12px 16px;
+            }
+
+            .modal-info .modal-actions {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .modal-bottom-actions {
+                padding: 10px 16px 14px 16px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .modal-bottom-actions button {
+                padding: 8px 14px;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .director-hero .quote {
+                font-size: 0.9rem;
+                padding: 12px;
+            }
+
+            .dorm-buttons button {
+                padding: 4px 10px;
+                font-size: 0.65rem;
+                gap: 4px;
+            }
+
+            .dorm-buttons button .dorm-icon {
+                font-size: 0.8rem;
+            }
+
+            .modal-content .modal-media-wrapper iframe {
+                min-height: 180px;
+            }
+
+            .modal-content .modal-media-wrapper img,
+            .modal-content .modal-media-wrapper video,
+            .modal-content .modal-media-wrapper iframe {
+                max-height: 45vh;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="uv-header">
+        <div class="uv-left">
+            <img src="imagem/espelhodomal.png" alt="Logo" class="logo-header"
+                onerror="this.style.display='none'">
+            <h1 class="uv-title"><span class="accent">Dark</span> Mirror Café</h1>
+        </div>
+        <nav class="uv-nav">
+            <a href="home.html">Home</a>
+            <a href="cafeteria.html">Cafeteria</a>
+            <a href="livraria.html">Livraria</a>
+            <a href="characters.html">Personagens</a>
+            <a href="loja.html">Loja</a>
+            <a href="galeria.html" class="active">Galeria</a>
+            <a href="game.html">Jogo</a>
+            <a href="contato.html">Contato</a>
+            <a href="perfil.html">Perfil</a>
+            <button onclick="handleLogout()">Sair</button>
+        </nav>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+        <!-- HERO -->
+        <section class="director-hero">
+            <h1>✦ <span>Realidade Desejada</span> ✦</h1>
+            <p class="subtitle">Twisted Wonderland — Desired Reality</p>
+            <div class="quote">
+                "Imagens e vídeos para sua Realidade Desejada de Twisted Wonderland - Créditos: @elis.shifts - TikTok"
+            </div>
+        </section>
+
+        <!-- FILTRO POR TIPO -->
+        <div class="type-filters" id="typeFilters">
+        </div>
+
+        <!-- BOTÕES DOS DORMITÓRIOS -->
+        <div class="dorm-buttons" id="dormButtons">
+            <button class="active" data-dorm="all">
+                <span class="dorm-icon"></span> Todos
+                <span class="dorm-count">0</span>
+            </button>
+            <button data-dorm="heartslabyul">
+                <span class="dorm-icon"></span> Heartslabyul
+                <span class="dorm-count">0</span>
+            </button>
+            <button data-dorm="savanaclaw">
+                <span class="dorm-icon"></span> Savanaclaw
+                <span class="dorm-count">0</span>
+            </button>
+            <button data-dorm="octavinelle">
+                <span class="dorm-icon"></span> Octavinelle
+                <span class="dorm-count">0</span>
+            </button>
+            <button data-dorm="scarabia">
+                <span class="dorm-icon"></span> Scarabia
+                <span class="dorm-count">0</span>
+            </button>
+            <button data-dorm="pomefiore">
+                <span class="dorm-icon"></span> Pomefiore
+                <span class="dorm-count">0</span>
+            </button>
+            <button data-dorm="ignihyde">
+                <span class="dorm-icon"></span> Ignihyde
+                <span class="dorm-count">0</span>
+            </button>
+            <button data-dorm="diasomnia">
+                <span class="dorm-icon"></span> Diasomnia
+                <span class="dorm-count">0</span>
+            </button>
+            <button data-dorm="ramshackle">
+                <span class="dorm-icon"></span> Ramshackle
+                <span class="dorm-count">0</span>
+            </button>
+            <button data-dorm="nightraven">
+                <span class="dorm-icon"></span> Night Raven
+                <span class="dorm-count">0</span>
+            </button>
+        </div>
+
+        <!-- INFO DO DORMITÓRIO ATIVO -->
+        <div class="dorm-info" id="dormInfo">
+            <h2>Todos os Dormitórios</h2>
+            <p>Galeria completa de Twisted Wonderland</p>
+        </div>
+
+        <!-- GALERIA -->
+        <div class="gallery-grid" id="galleryGrid"></div>
+    </main>
+
+    <!-- MODAL ZOOM -->
+    <div class="modal" id="imageModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <button class="modal-nav prev" onclick="navigateModal(-1)">‹</button>
+            <button class="modal-nav next" onclick="navigateModal(1)">›</button>
+            <div class="modal-media-wrapper">
+                <img id="modalImage" src="" alt="Imagem ampliada" style="display:none;">
+                <video id="modalVideo" controls style="display:none;width:100%;">
+                    <source id="modalVideoSource" src="" type="video/mp4">
+                    Seu navegador não suporta vídeos.
+                </video>
+                <iframe id="modalStreamable" src="" style="display:none; width:100%; border:none;"
+                    allowfullscreen></iframe>
+            </div>
+            <div class="modal-bottom-actions">
+                <button class="btn-link" onclick="openExternalLink()">🔗 Abrir Link</button>
+                <button onclick="downloadMedia()">⬇ Baixar</button>
+            </div>
+            <div class="modal-info">
+                <div class="text">
+                    <h3 id="modalTitle">Título</h3>
+                    <p id="modalDesc">Descrição da mídia</p>
+                </div>
+                <div class="modal-actions">
+                    <button onclick="closeModal()">✕ Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // GALERIA - CONECTADA COM O ADMIN (MESMA CHAVE)
+        // ============================================================
+
+        const GALERIA_KEY = 'admin_galeria';
+
+        function getDefaultGaleria() {
+            return [
+                // HEARTSLABYUL
+                { id: 1, title: 'Heartslabyul', description: 'Imagem no dormitório Heartslabyul', dorm: 'heartslabyul', type: 'streamable', url: 'https://streamable.com/e/qktjpi?', thumb: 'https://i.pinimg.com/736x/56/73/52/567352fd81a04ee4e62b9acb6da17d5d.jpg' },
+                { id: 2, title: 'Heartslabyul 2', description: 'Segunda imagem no Heartslabyul', dorm: 'heartslabyul', type: 'streamable', url: 'https://streamable.com/e/wm4toz?', thumb: 'https://i.pinimg.com/736x/56/73/52/567352fd81a04ee4e62b9acb6da17d5d.jpg' },
+                { id: 3, title: 'Heartslabyul 3', description: 'Terceira imagem no Heartslabyul', dorm: 'heartslabyul', type: 'streamable', url: 'https://streamable.com/e/m6t4pa?', thumb: 'https://i.pinimg.com/736x/56/73/52/567352fd81a04ee4e62b9acb6da17d5d.jpg' },
+                { id: 4, title: 'Heartslabyul 4', description: 'Quarta imagem no Heartslabyul', dorm: 'heartslabyul', type: 'streamable', url: 'https://streamable.com/e/r4mpfa?', thumb: 'https://i.pinimg.com/736x/56/73/52/567352fd81a04ee4e62b9acb6da17d5d.jpg' },
+                { id: 5, title: 'Heartslabyul 5', description: 'Quinta imagem no Heartslabyul', dorm: 'heartslabyul', type: 'streamable', url: 'https://streamable.com/e/txw2n5?', thumb: 'https://i.pinimg.com/736x/56/73/52/567352fd81a04ee4e62b9acb6da17d5d.jpg' },
+                // SAVANACLAW
+                { id: 6, title: 'Savanaclaw', description: 'Imagem no dormitório Savanaclaw', dorm: 'savanaclaw', type: 'image', url: 'https://i.postimg.cc/Y9fYkLYY/Whats-App-Image-2026-07-28-at-15-57-57-(3).jpg', thumb: 'https://i.pinimg.com/736x/b3/de/41/b3de41a2ebb2b6bf4a31e21eedf418b6.jpg' },
+                { id: 7, title: 'Savanaclaw 2', description: 'Segunda imagem no Savanaclaw', dorm: 'savanaclaw', type: 'image', url: 'https://i.postimg.cc/zBSK5HKj/Whats-App-Image-2026-07-28-at-15-57-57-(4).jpg', thumb: 'https://i.pinimg.com/736x/b3/de/41/b3de41a2ebb2b6bf4a31e21eedf418b6.jpg' },
+                { id: 8, title: 'Savanaclaw 3', description: 'Terceira imagem no Savanaclaw', dorm: 'savanaclaw', type: 'image', url: 'https://i.postimg.cc/85BMDfMw/Whats-App-Image-2026-07-28-at-15-57-57-(5).jpg', thumb: 'https://i.pinimg.com/736x/b3/de/41/b3de41a2ebb2b6bf4a31e21eedf418b6.jpg' },
+                { id: 9, title: 'Savanaclaw 4', description: 'Quarta imagem no Savanaclaw', dorm: 'savanaclaw', type: 'image', url: 'https://i.postimg.cc/SNt8yhYS/Whats-App-Image-2026-07-28-at-15-58-02-(4).jpg', thumb: 'https://i.pinimg.com/736x/b3/de/41/b3de41a2ebb2b6bf4a31e21eedf418b6.jpg' },
+                { id: 10, title: 'Savanaclaw 5', description: 'Quinta imagem no Savanaclaw', dorm: 'savanaclaw', type: 'image', url: 'https://i.postimg.cc/YCGF0sQH/Whats-App-Image-2026-07-28-at-15-58-02-(5).jpg', thumb: 'https://i.pinimg.com/736x/b3/de/41/b3de41a2ebb2b6bf4a31e21eedf418b6.jpg' },
+                { id: 11, title: 'Savanaclaw 6', description: 'Sexta imagem no Savanaclaw', dorm: 'savanaclaw', type: 'image', url: 'https://i.postimg.cc/Qd97CycD/Whats-App-Image-2026-07-28-at-15-58-02-(6).jpg', thumb: 'https://i.pinimg.com/736x/b3/de/41/b3de41a2ebb2b6bf4a31e21eedf418b6.jpg' },
+                { id: 12, title: 'Savanaclaw 7', description: 'Sétima imagem no Savanaclaw', dorm: 'savanaclaw', type: 'image', url: 'https://i.postimg.cc/Fsnc94kt/Whats-App-Image-2026-07-28-at-15-58-02-(2).jpg', thumb: 'https://i.pinimg.com/736x/b3/de/41/b3de41a2ebb2b6bf4a31e21eedf418b6.jpg' },
+                // OCTAVINELLE
+                { id: 13, title: 'Octavinelle', description: 'Imagem no dormitório Octavinelle', dorm: 'octavinelle', type: 'image', url: 'https://i.postimg.cc/9XbZnTWf/Whats-App-Image-2026-07-28-at-15-57-59.jpg', thumb: 'https://i.pinimg.com/736x/73/70/4a/73704a5ad1c22e3e7e5872d542a0cc06.jpg' },
+                { id: 14, title: 'Octavinelle 2', description: 'Segunda imagem no Octavinelle', dorm: 'octavinelle', type: 'image', url: 'https://i.postimg.cc/2y0WLpHd/Whats-App-Image-2026-07-28-at-15-57-59-(1).jpg', thumb: 'https://i.pinimg.com/736x/73/70/4a/73704a5ad1c22e3e7e5872d542a0cc06.jpg' },
+                { id: 15, title: 'Octavinelle 3', description: 'Terceira imagem no Octavinelle', dorm: 'octavinelle', type: 'image', url: 'https://i.postimg.cc/Xqs5BM2Q/Whats-App-Image-2026-07-28-at-15-57-59-(3).jpg', thumb: 'https://i.pinimg.com/736x/73/70/4a/73704a5ad1c22e3e7e5872d542a0cc06.jpg' },
+                { id: 16, title: 'Octavinelle 4', description: 'Quarta imagem no Octavinelle', dorm: 'octavinelle', type: 'image', url: 'https://i.postimg.cc/mZjC5Mbf/Whats-App-Image-2026-07-28-at-15-57-59-(6).jpg', thumb: 'https://i.pinimg.com/736x/73/70/4a/73704a5ad1c22e3e7e5872d542a0cc06.jpg' },
+                { id: 17, title: 'Octavinelle 5', description: 'Quinta imagem no Octavinelle', dorm: 'octavinelle', type: 'image', url: 'https://i.postimg.cc/wx2LGJ69/Whats-App-Image-2026-07-28-at-15-57-59-(7).jpg', thumb: 'https://i.pinimg.com/736x/73/70/4a/73704a5ad1c22e3e7e5872d542a0cc06.jpg' },
+                { id: 18, title: 'Octavinelle 6', description: 'Sexta imagem no Octavinelle', dorm: 'octavinelle', type: 'image', url: 'https://i.postimg.cc/Nj3HHkxb/Whats-App-Image-2026-07-28-at-15-58-03-(6).jpg', thumb: 'https://i.pinimg.com/736x/73/70/4a/73704a5ad1c22e3e7e5872d542a0cc06.jpg' },
+                { id: 19, title: 'Octavinelle 7', description: 'Sétima imagem no Octavinelle', dorm: 'octavinelle', type: 'image', url: 'https://i.postimg.cc/05nDBm9T/Whats-App-Image-2026-07-28-at-15-57-59-(4).jpg', thumb: 'https://i.pinimg.com/736x/73/70/4a/73704a5ad1c22e3e7e5872d542a0cc06.jpg' },
+                // SCARABIA
+                { id: 20, title: 'Scarabia', description: 'Imagem no dormitório Scarabia', dorm: 'scarabia', type: 'image', url: 'https://i.postimg.cc/JnmHT7v4/Whats-App-Image-2026-07-28-at-15-58.jpg', thumb: 'https://i.pinimg.com/736x/74/3d/44/743d44793322872827169608fb94710e.jpg' },
+                { id: 21, title: 'Scarabia 2', description: 'Segunda imagem no Scarabia', dorm: 'scarabia', type: 'image', url: 'https://i.postimg.cc/4N3VkddB/Whats-App-Image-2026-07-28-at-15-58-01-(2).jpg', thumb: 'https://i.pinimg.com/736x/74/3d/44/743d44793322872827169608fb94710e.jpg' },
+                { id: 22, title: 'Scarabia 3', description: 'Terceira imagem no Scarabia', dorm: 'scarabia', type: 'image', url: 'https://i.postimg.cc/dt0rP11S/Whats-App-Image-2026-07-28-at-15-58-01-(3).jpg', thumb: 'https://i.pinimg.com/736x/74/3d/44/743d44793322872827169608fb94710e.jpg' },
+                { id: 23, title: 'Scarabia 4', description: 'Quarta imagem no Scarabia', dorm: 'scarabia', type: 'image', url: 'https://i.postimg.cc/gkBRYWXs/Whats-App-Image-2026-07-28-at-15-58-01-(4).jpg', thumb: 'https://i.pinimg.com/736x/74/3d/44/743d44793322872827169608fb94710e.jpg' },
+                { id: 24, title: 'Scarabia 5', description: 'Quinta imagem no Scarabia', dorm: 'scarabia', type: 'image', url: 'https://i.postimg.cc/HkcMnhbx/Whats-App-Image-2026-07-28-at-15-58-02.jpg', thumb: 'https://i.pinimg.com/736x/74/3d/44/743d44793322872827169608fb94710e.jpg' },
+                { id: 25, title: 'Scarabia 6', description: 'Sexta imagem no Scarabia', dorm: 'scarabia', type: 'image', url: 'https://i.postimg.cc/tCmPXjZK/Whats-App-Image-2026-07-28-at-15-58-02-(1).jpg', thumb: 'https://i.pinimg.com/736x/74/3d/44/743d44793322872827169608fb94710e.jpg' },
+                // POMEFIORE
+                { id: 26, title: 'Pomefiore', description: 'Imagem no dormitório Pomefiore', dorm: 'pomefiore', type: 'image', url: 'https://i.postimg.cc/9MtZVwyH/Whats-App-Image-2026-07-28-at-15-57-57-(9).jpg', thumb: 'https://i.pinimg.com/736x/1e/d7/02/1ed702e16e0494f70d0e5e21ebdf28eb.jpg' },
+                { id: 27, title: 'Pomefiore 2', description: 'Segunda imagem no Pomefiore', dorm: 'pomefiore', type: 'image', url: 'https://i.postimg.cc/tJqPgRNS/Whats-App-Image-2026-07-28-at-15-57-57-(10).jpg', thumb: 'https://i.pinimg.com/736x/1e/d7/02/1ed702e16e0494f70d0e5e21ebdf28eb.jpg' },
+                { id: 28, title: 'Pomefiore 3', description: 'Terceira imagem no Pomefiore', dorm: 'pomefiore', type: 'image', url: 'https://i.postimg.cc/4dbVZHVM/Whats-App-Image-2026-07-28-at-15-57-57-(8).jpg', thumb: 'https://i.pinimg.com/736x/1e/d7/02/1ed702e16e0494f70d0e5e21ebdf28eb.jpg' },
+                { id: 29, title: 'Pomefiore 4', description: 'Quarta imagem no Pomefiore', dorm: 'pomefiore', type: 'image', url: 'https://i.postimg.cc/jSwf2Fyh/Whats-App-Image-2026-07-28-at-15-58-03-(3).jpg', thumb: 'https://i.pinimg.com/736x/1e/d7/02/1ed702e16e0494f70d0e5e21ebdf28eb.jpg' },
+                { id: 30, title: 'Pomefiore 5', description: 'Quinta imagem no Pomefiore', dorm: 'pomefiore', type: 'image', url: 'https://i.postimg.cc/mgvHHyS7/Whats-App-Image-2026-07-28-at-15-58-03-(4).jpg', thumb: 'https://i.pinimg.com/736x/1e/d7/02/1ed702e16e0494f70d0e5e21ebdf28eb.jpg' },
+                { id: 31, title: 'Pomefiore 6', description: 'Sexta imagem no Pomefiore', dorm: 'pomefiore', type: 'image', url: 'https://i.postimg.cc/zGsggFkn/Whats-App-Image-2026-07-28-at-15-58-03-(5).jpg', thumb: 'https://i.pinimg.com/736x/1e/d7/02/1ed702e16e0494f70d0e5e21ebdf28eb.jpg' },
+                { id: 32, title: 'Pomefiore 7', description: 'Sétima imagem no Pomefiore', dorm: 'pomefiore', type: 'image', url: 'https://i.postimg.cc/htzmv5V9/Whats-App-Image-2026-07-28-at-15-58-03-(2).jpg', thumb: 'https://i.pinimg.com/736x/1e/d7/02/1ed702e16e0494f70d0e5e21ebdf28eb.jpg' },
+                // IGNIHYDE
+                { id: 33, title: 'Ignihyde', description: 'Imagem no dormitório Ignihyde', dorm: 'ignihyde', type: 'image', url: 'https://i.postimg.cc/G3KG5Ycv/Whats-App-Image-2026-07-28-at-15-58-00-(2).jpg', thumb: 'https://i.pinimg.com/736x/83/a1/a6/83a1a6e99662cdb614d713d7f67486ec.jpg' },
+                { id: 34, title: 'Ignihyde 2', description: 'Segunda imagem no Ignihyde', dorm: 'ignihyde', type: 'image', url: 'https://i.postimg.cc/gk08FJJX/Whats-App-Image-2026-07-28-at-15-58-00.jpg', thumb: 'https://i.pinimg.com/736x/83/a1/a6/83a1a6e99662cdb614d713d7f67486ec.jpg' },
+                { id: 35, title: 'Ignihyde 3', description: 'Terceira imagem no Ignihyde', dorm: 'ignihyde', type: 'image', url: 'https://i.postimg.cc/qBwy5nk8/Whats-App-Image-2026-07-28-at-15-58-00-(1).jpg', thumb: 'https://i.pinimg.com/736x/83/a1/a6/83a1a6e99662cdb614d713d7f67486ec.jpg' },
+                { id: 36, title: 'Ignihyde 4', description: 'Quarta imagem no Ignihyde', dorm: 'ignihyde', type: 'image', url: 'https://i.postimg.cc/L4DLbfH8/Whats-App-Image-2026-07-28-at-15-57-59-(8).jpg', thumb: 'https://i.pinimg.com/736x/83/a1/a6/83a1a6e99662cdb614d713d7f67486ec.jpg' },
+                { id: 37, title: 'Ignihyde 5', description: 'Quinta imagem no Ignihyde', dorm: 'ignihyde', type: 'image', url: 'https://i.postimg.cc/28XvzDbt/Whats-App-Image-2026-07-28-at-15-58-01.jpg', thumb: 'https://i.pinimg.com/736x/83/a1/a6/83a1a6e99662cdb614d713d7f67486ec.jpg' },
+                // DIASOMNIA
+                { id: 38, title: 'Diasomnia', description: 'Imagem no dormitório Diasomnia', dorm: 'diasomnia', type: 'image', url: 'https://i.postimg.cc/fLZSHWpc/Whats-App-Image-2026-07-28-at-16-41-28.jpg', thumb: 'https://i.pinimg.com/736x/92/ef/fd/92effdda703002316125a8928dad90f6.jpg' },
+                { id: 39, title: 'Diasomnia 2', description: 'Segunda imagem no Diasomnia', dorm: 'diasomnia', type: 'image', url: 'https://i.postimg.cc/FRg3mk3L/Whats-App-Image-2026-07-28-at-15-57-57-(2).jpg', thumb: 'https://i.pinimg.com/736x/92/ef/fd/92effdda703002316125a8928dad90f6.jpg' },
+                { id: 40, title: 'Diasomnia 3', description: 'Terceira imagem no Diasomnia', dorm: 'diasomnia', type: 'image', url: 'https://i.postimg.cc/26FhmLhB/Whats-App-Image-2026-07-28-at-15-57-57-(1).jpg', thumb: 'https://i.pinimg.com/736x/92/ef/fd/92effdda703002316125a8928dad90f6.jpg' },
+                { id: 41, title: 'Diasomnia 4', description: 'Quarta imagem no Diasomnia', dorm: 'diasomnia', type: 'image', url: 'https://i.postimg.cc/JnmHT7vX/Whats-App-Image-2026-07-28-at-16-41-28-(1).jpg', thumb: 'https://i.pinimg.com/736x/92/ef/fd/92effdda703002316125a8928dad90f6.jpg' },
+                { id: 42, title: 'Diasomnia 5', description: 'Quinta imagem no Diasomnia', dorm: 'diasomnia', type: 'streamable', url: 'https://streamable.com/e/jxydlr?', thumb: 'https://i.pinimg.com/736x/92/ef/fd/92effdda703002316125a8928dad90f6.jpg' },
+                { id: 43, title: 'Diasomnia 6', description: 'Sexta imagem no Diasomnia', dorm: 'diasomnia', type: 'streamable', url: 'https://streamable.com/e/r4fiys?', thumb: 'https://i.pinimg.com/736x/92/ef/fd/92effdda703002316125a8928dad90f6.jpg' },
+                { id: 44, title: 'Diasomnia 7', description: 'Sétima imagem no Diasomnia', dorm: 'diasomnia', type: 'streamable', url: 'https://streamable.com/e/7klc39?', thumb: 'https://i.pinimg.com/736x/92/ef/fd/92effdda703002316125a8928dad90f6.jpg' },
+                { id: 45, title: 'Diasomnia 8', description: 'Oitava imagem no Diasomnia', dorm: 'diasomnia', type: 'streamable', url: 'https://streamable.com/e/av3sml?', thumb: 'https://i.pinimg.com/736x/92/ef/fd/92effdda703002316125a8928dad90f6.jpg' },
+                // RAMSHACKLE
+                { id: 46, title: 'Ramshackle', description: 'Imagem no dormitório Ramshackle', dorm: 'ramshackle', type: 'image', url: 'https://i.postimg.cc/J0rJh75S/Whats-App-Image-2026-07-28-at-15-57-57-(11).jpg', thumb: 'https://i.pinimg.com/736x/4a/01/63/4a01637801252863273560471f0b92fb.jpg' },
+                { id: 47, title: 'Ramshackle 2', description: 'Segunda imagem no Ramshackle', dorm: 'ramshackle', type: 'image', url: 'https://i.postimg.cc/T1tb58k3/Whats-App-Image-2026-07-28-at-15-57-57-(16).jpg', thumb: 'https://i.pinimg.com/736x/4a/01/63/4a01637801252863273560471f0b92fb.jpg' },
+                { id: 48, title: 'Ramshackle 3', description: 'Terceira imagem no Ramshackle', dorm: 'ramshackle', type: 'image', url: 'https://i.postimg.cc/prW8dVBM/Whats-App-Image-2026-07-28-at-15-57-57-(13).jpg', thumb: 'https://i.pinimg.com/736x/4a/01/63/4a01637801252863273560471f0b92fb.jpg' },
+                { id: 49, title: 'Ramshackle 4', description: 'Quarta imagem no Ramshackle', dorm: 'ramshackle', type: 'image', url: 'https://i.postimg.cc/HnY5LWtm/Whats-App-Image-2026-07-28-at-15-57-57-(14).jpg', thumb: 'https://i.pinimg.com/736x/4a/01/63/4a01637801252863273560471f0b92fb.jpg' },
+                { id: 50, title: 'Ramshackle 5', description: 'Quinta imagem no Ramshackle', dorm: 'ramshackle', type: 'image', url: 'https://i.postimg.cc/fy8dS4Hk/Whats-App-Image-2026-07-28-at-15-57-57-(17).jpg', thumb: 'https://i.pinimg.com/736x/4a/01/63/4a01637801252863273560471f0b92fb.jpg' },
+                // NIGHT RAVEN
+                { id: 51, title: 'Night Raven', description: 'Imagem na Night Raven College', dorm: 'nightraven', type: 'image', url: 'https://i.postimg.cc/Pq18zv69/Whats-App-Image-2026-07-28-at-15-58-03-(10).jpg', thumb: 'https://i.postimg.cc/TPnWq5kB/Whats-App-Image-2026-07-28-at-15-58-03-(9).jpg' },
+                { id: 52, title: 'Night Raven 2', description: 'Segunda imagem na Night Raven College', dorm: 'nightraven', type: 'image', url: 'https://i.postimg.cc/MpCQQmYg/Whats-App-Image-2026-07-28-at-15-58-03-(8).jpg', thumb: 'https://i.postimg.cc/TPnWq5kB/Whats-App-Image-2026-07-28-at-15-58-03-(9).jpg' },
+                { id: 53, title: 'Night Raven 3', description: 'Terceira imagem na Night Raven College', dorm: 'nightraven', type: 'image', url: 'https://i.postimg.cc/MG1jbfPv/Whats-App-Image-2026-07-28-at-15-58-04.jpg', thumb: 'https://i.postimg.cc/TPnWq5kB/Whats-App-Image-2026-07-28-at-15-58-03-(9).jpg' },
+                { id: 54, title: 'Night Raven 4', description: 'Quarta imagem na Night Raven College', dorm: 'nightraven', type: 'image', url: 'https://i.postimg.cc/R0wnQJsZ/Whats-App-Image-2026-07-28-at-15-58-04-(1).jpg', thumb: 'https://i.postimg.cc/TPnWq5kB/Whats-App-Image-2026-07-28-at-15-58-03-(9).jpg' },
+                { id: 55, title: 'Night Raven 5', description: 'Quinta imagem na Night Raven College', dorm: 'nightraven', type: 'image', url: 'https://i.postimg.cc/kg0bbvyy/Whats-App-Image-2026-07-28-at-15-58-03-(7).jpg', thumb: 'https://i.postimg.cc/TPnWq5kB/Whats-App-Image-2026-07-28-at-15-58-03-(9).jpg' }
+            ];
+        }
+
+        function getGaleria() {
+            const saved = localStorage.getItem(GALERIA_KEY);
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    if (parsed && Array.isArray(parsed) && parsed.length > 0) {
+                        return parsed;
+                    }
+                } catch (e) {}
+            }
+            // Se não houver dados ou estiver vazio, salva os padrões
+            const defaults = getDefaultGaleria();
+            localStorage.setItem(GALERIA_KEY, JSON.stringify(defaults));
+            return defaults;
+        }
+
+        // ============================================================
+        // INFORMAÇÕES DOS DORMITÓRIOS
+        // ============================================================
+
+        const dormInfoData = {
+            all: { name: 'Todos os Dormitórios', desc: 'Galeria completa de Twisted Wonderland' },
+            heartslabyul: { name: 'Heartslabyul', desc: 'Dormitório baseado na Rainha de Copas — Regras rígidas e elegância.' },
+            savanaclaw: { name: 'Savanaclaw', desc: 'Dormitório baseado no Rei Leão — Força bruta e espírito de luta.' },
+            octavinelle: { name: 'Octavinelle', desc: 'Dormitório baseado na Pequena Sereia — Astúcia e negócios.' },
+            scarabia: { name: 'Scarabia', desc: 'Dormitório baseado em Aladdin — Paixão e determinação.' },
+            pomefiore: { name: 'Pomefiore', desc: 'Dormitório baseado em Branca de Neve — Beleza e perfeição.' },
+            ignihyde: { name: 'Ignihyde', desc: 'Dormitório baseado em Hércules — Tecnologia e inovação.' },
+            diasomnia: { name: 'Diasomnia', desc: 'Dormitório baseado em A Bela Adormecida — Mistério e poder.' },
+            ramshackle: { name: 'Ramshackle', desc: 'Dormitório abandonado — Um lar para os que buscam um novo começo.' },
+            nightraven: { name: 'Night Raven College', desc: 'A prestigiada academia de magia — Onde lendas são criadas.' }
+        };
+
+        // ============================================================
+        // FUNÇÕES DA GALERIA
+        // ============================================================
+
+        let currentDorm = 'all';
+        let currentType = 'all';
+        let currentIndex = 0;
+        let filteredImages = [];
+        let currentExternalUrl = '';
+
+        function renderGallery(dorm = 'all', type = 'all') {
+            const grid = document.getElementById('galleryGrid');
+            if (!grid) return;
+            
+            const allImages = getGaleria();
+            
+            filteredImages = allImages.filter(img => {
+                const matchDorm = dorm === 'all' || img.dorm === dorm;
+                const matchType = type === 'all' || img.type === type;
+                return matchDorm && matchType;
+            });
+
+            // Atualizar contadores nos botões
+            updateCounters(allImages);
+
+            // Atualizar info do dormitório
+            const info = dormInfoData[dorm] || dormInfoData.all;
+            const infoEl = document.getElementById('dormInfo');
+            if (infoEl) {
+                infoEl.innerHTML = `
+                    <h2>${info.name}</h2>
+                    <p>${info.desc}</p>
+                `;
+            }
+
+            grid.innerHTML = '';
+
+            if (filteredImages.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column:1/-1;text-align:center;padding:60px;color:#6b5b4a;">
+                        <p style="font-size:1.2rem;">Nenhuma mídia encontrada neste dormitório</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredImages.forEach((img, index) => {
+                const item = document.createElement('div');
+                item.className = 'gallery-item';
+                const dormDisplay = img.dorm.charAt(0).toUpperCase() + img.dorm.slice(1);
+
+                let mediaContent = '';
+                if (img.type === 'streamable' || img.type === 'video') {
+                    const thumbUrl = img.thumb || img.url || 'https://via.placeholder.com/300x400/2a1e16/6b5b4a?text=?';
+                    mediaContent = `
+                        <img src="${thumbUrl}" alt="${img.title}" loading="lazy">
+                        <div class="video-indicator">▶</div>
+                    `;
+                } else {
+                    const imgUrl = img.thumb || img.url || 'https://via.placeholder.com/300x400/2a1e16/6b5b4a?text=?';
+                    mediaContent = `<img src="${imgUrl}" alt="${img.title}" loading="lazy">`;
+                }
+
+                item.innerHTML = `
+                    ${mediaContent}
+                    <div class="badge">${dormDisplay}</div>
+                    <div class="overlay">
+                        <h3>${img.title}</h3>
+                        <p>${img.description || 'Sem descrição'}</p>
+                    </div>
+                `;
+                item.onclick = () => openModal(index);
+                grid.appendChild(item);
+            });
+        }
+
+        function updateCounters(allImages) {
+            document.querySelectorAll('.dorm-buttons button').forEach(btn => {
+                const dorm = btn.dataset.dorm;
+                const count = dorm === 'all' ?
+                    allImages.length :
+                    allImages.filter(img => img.dorm === dorm).length;
+                const countSpan = btn.querySelector('.dorm-count');
+                if (countSpan) countSpan.textContent = count;
+            });
+        }
+
+        function openModal(index) {
+            currentIndex = index;
+            const img = filteredImages[index];
+            if (!img) return;
+
+            const imageEl = document.getElementById('modalImage');
+            const videoEl = document.getElementById('modalVideo');
+            const sourceEl = document.getElementById('modalVideoSource');
+            const streamableEl = document.getElementById('modalStreamable');
+
+            currentExternalUrl = '';
+
+            // Reset - esconde tudo e para os vídeos
+            imageEl.style.display = 'none';
+            videoEl.style.display = 'none';
+            streamableEl.style.display = 'none';
+            streamableEl.src = '';
+            videoEl.pause();
+
+            // Verifica o tipo de mídia
+            if (img.type === 'streamable') {
+                // Vídeo do Streamable
+                streamableEl.style.display = 'block';
+                streamableEl.src = img.url;
+                document.getElementById('modalTitle').textContent = img.title;
+                document.getElementById('modalDesc').textContent = img.description || 'Sem descrição';
+            }
+            else if (img.type === 'video') {
+                if (img.isExternal) {
+                    currentExternalUrl = img.url;
+                    imageEl.style.display = 'block';
+                    imageEl.src = img.thumb || img.url;
+                    document.getElementById('modalTitle').textContent = img.title;
+                    document.getElementById('modalDesc').textContent = (img.description || '') + ' (Clique em "Abrir Link" para assistir)';
+                } else {
+                    videoEl.style.display = 'block';
+                    sourceEl.src = img.url;
+                    videoEl.load();
+                    document.getElementById('modalTitle').textContent = img.title;
+                    document.getElementById('modalDesc').textContent = img.description || 'Sem descrição';
+                }
+            }
+            else {
+                // Imagem
+                imageEl.style.display = 'block';
+                imageEl.src = img.url || img.thumb || 'https://via.placeholder.com/800x600/2a1e16/6b5b4a?text=?';
+                document.getElementById('modalTitle').textContent = img.title;
+                document.getElementById('modalDesc').textContent = img.description || 'Sem descrição';
+            }
+
+            document.getElementById('imageModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+
+            const video = document.getElementById('modalVideo');
+            if (video) video.pause();
+
+            const streamable = document.getElementById('modalStreamable');
+            if (streamable) streamable.src = '';
+        }
+
+        function navigateModal(direction) {
+            if (filteredImages.length === 0) return;
+            const newIndex = (currentIndex + direction + filteredImages.length) % filteredImages.length;
+            openModal(newIndex);
+        }
+
+        function downloadMedia() {
+            const img = filteredImages[currentIndex];
+            if (!img) return;
+
+            if (img.type === 'streamable') {
+                window.open(img.url, '_blank');
+                showToast('🔗 Abrindo vídeo do Streamable');
+                return;
+            }
+
+            if (img.isExternal) {
+                window.open(img.url, '_blank');
+                showToast(`🔗 Abrindo "${img.title}" em nova aba`);
+                return;
+            }
+
+            const link = document.createElement('a');
+            link.href = img.url || img.thumb;
+            link.download = `${img.title.replace(/\s+/g, '_')}.${img.type === 'video' ? 'mp4' : 'jpg'}`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast(`⬇ "${img.title}" baixado!`);
+        }
+
+        function openExternalLink() {
+            const img = filteredImages[currentIndex];
+            if (img && img.type === 'streamable') {
+                window.open(img.url, '_blank');
+                showToast('🔗 Abrindo vídeo do Streamable');
+            } else if (currentExternalUrl) {
+                window.open(currentExternalUrl, '_blank');
+                showToast('🔗 Abrindo link externo');
+            }
+        }
+
+        function showToast(msg) {
+            const existing = document.querySelector('.toast');
+            if (existing) existing.remove();
+
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2800);
+        }
+
+        function handleLogout() {
+            if (confirm('Deseja realmente sair?')) {
+                sessionStorage.clear();
+                localStorage.removeItem('currentUser');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // ============================================================
+        // EVENTOS
+        // ============================================================
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Criar botões de tipo dinamicamente
+            const typeFilters = document.getElementById('typeFilters');
+            const types = [
+                { value: 'all', label: 'Todos' },
+                { value: 'image', label: 'Imagens' },
+                { value: 'streamable', label: 'Vídeos' },
+            ];
+            typeFilters.innerHTML = types.map(t => 
+                `<button class="${t.value === 'all' ? 'active' : ''}" data-type="${t.value}">${t.label}</button>`
+            ).join('');
+
+            renderGallery('all', 'all');
+
+            // Botões de tipo
+            document.querySelectorAll('.type-filters button').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('.type-filters button').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentType = this.dataset.type;
+                    renderGallery(currentDorm, currentType);
+                });
+            });
+
+            // Botões dos dormitórios
+            document.querySelectorAll('.dorm-buttons button').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('.dorm-buttons button').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentDorm = this.dataset.dorm;
+                    renderGallery(currentDorm, currentType);
+                });
+            });
+
+            // Fechar modal com ESC
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeModal();
+                if (e.key === 'ArrowLeft' && document.getElementById('imageModal').classList.contains('active')) {
+                    navigateModal(-1);
+                }
+                if (e.key === 'ArrowRight' && document.getElementById('imageModal').classList.contains('active')) {
+                    navigateModal(1);
+                }
+            });
+
+            // Fechar modal clicando fora
+            document.getElementById('imageModal').addEventListener('click', function (e) {
+                if (e.target === this) closeModal();
+            });
+        });
+
+        // Expor funções globalmente
+        window.openModal = openModal;
+        window.closeModal = closeModal;
+        window.navigateModal = navigateModal;
+        window.downloadMedia = downloadMedia;
+        window.openExternalLink = openExternalLink;
+        window.handleLogout = handleLogout;
+        window.renderGallery = renderGallery;
+        window.getGaleria = getGaleria;
+    </script>
+
+</body>
+
+</html>
